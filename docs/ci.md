@@ -45,7 +45,12 @@ hilang, skrip keluar dengan kode 2 agar kerusakan struktur ketahuan.
 
 `check_docs.py` juga memeriksa tautan relatif di semua berkas markdown: target harus ada. Tautan
 eksternal (`http`, `mailto`) tidak diperiksa dan tidak diklaim valid, dan pemeriksaan berjalan
-tanpa jaringan. Isi blok kode berpagar diabaikan supaya contoh di dokumentasi tidak dianggap tautan.
+tanpa jaringan.
+
+Bentuk yang didukung: `[teks](path)`, `![gambar](path)`, `[teks](<path dengan spasi.md>)`,
+`[teks](path(1).md)`, `[teks](path "judul")`, `[teks](path#jangkar)`, dan referensi `[teks][ref]`
+dengan definisi `[ref]: path`. Isi blok kode berpagar dan kode inline diabaikan. Referensi singkat
+`[teks]` dan tautan HTML `<a href>` tidak diperiksa.
 
 ## Pindai rahasia
 

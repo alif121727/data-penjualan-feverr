@@ -42,7 +42,6 @@ PATTERNS = (
 # Berkas yang sengaja memuat pola di atas (dokumentasi pola, bukan rahasia).
 SKIP_PATHS = {
     "scripts/check_secrets.py",
-    "tests/test_check_secrets.py",
     ".gitignore",
 }
 SKIP_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".zip", ".pdf", ".pyc")

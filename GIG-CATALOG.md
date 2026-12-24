@@ -45,7 +45,7 @@ Catatan: Fiverr MCP tidak punya tool tulis Gig, jadi publikasi tetap manual di d
 ### 2. Gig draft hasil konversi produk Gumroad
 
 Dibuat oleh `scripts/import_gumroad.py`; harga dari basis kategori riset Fiverr, bukan harga Gumroad.
-Rincian: `GUMROAD-TO-FIVERR-REPORT.md`.
+Rincian: [`reports/history/GUMROAD-TO-FIVERR-REPORT.md`](reports/history/GUMROAD-TO-FIVERR-REPORT.md).
 
 ### 3. Contoh format
 

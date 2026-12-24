@@ -10,7 +10,7 @@ jaringan, tanpa token.
 | --- | --- | --- |
 | Tes unit | `python3 -m unittest discover -s tests` | ada tes gagal |
 | Validasi katalog | `python3 scripts/validate_gigs.py` | ada Gig berstatus FAIL |
-| Konsistensi dokumen | `python3 scripts/check_docs.py` | blok otomatis di dokumen tidak sama dengan data Gig |
+| Konsistensi dokumen | `python3 scripts/check_docs.py` | blok otomatis tidak sama dengan data Gig, atau ada tautan lokal mati |
 | Pindai rahasia | `python3 scripts/check_secrets.py` | ada baris menyerupai kredensial |
 
 ## Blok dokumen otomatis
@@ -40,6 +40,17 @@ python3 scripts/check_docs.py --fix
 
 Skrip menulis ulang isi blok dari data, meninggalkan bagian lain berkas apa adanya. Bila penanda
 hilang, skrip keluar dengan kode 2 agar kerusakan struktur ketahuan.
+
+## Tautan lokal
+
+`check_docs.py` juga memeriksa tautan relatif di semua berkas markdown: target harus ada. Tautan
+eksternal (`http`, `mailto`) tidak diperiksa dan tidak diklaim valid, dan pemeriksaan berjalan
+tanpa jaringan.
+
+Bentuk yang didukung: `[teks](path)`, `![gambar](path)`, `[teks](<path dengan spasi.md>)`,
+`[teks](path(1).md)`, `[teks](path "judul")`, `[teks](path#jangkar)`, dan referensi `[teks][ref]`
+dengan definisi `[ref]: path`. Isi blok kode berpagar dan kode inline diabaikan. Referensi singkat
+`[teks]` dan tautan HTML `<a href>` tidak diperiksa.
 
 ## Pindai rahasia
 

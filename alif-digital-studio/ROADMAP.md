@@ -1,13 +1,13 @@
 # ROADMAP — ALIF DIGITAL STUDIO
 
-Basis: `AUDIT-REPORT.md` (2026-12-24). Urutan tidak boleh dilompati: setiap fase hanya
+Basis: [`../reports/history/AUDIT-REPORT.md`](../reports/history/AUDIT-REPORT.md) (2026-12-24). Urutan tidak boleh dilompati: setiap fase hanya
 dimulai setelah fase sebelumnya berstatus COMPLETE atau pemilik menerima status PARTIAL
 dengan blocker yang jelas.
 
 ---
 
 ## Phase 0 — Audit · **COMPLETE**
-Bukti: `AUDIT-REPORT.md`, `DESIGN-SYSTEM.md` (outline), `BRAND-GUIDELINES.md`, dokumen ini.
+Bukti: `../reports/history/AUDIT-REPORT.md`, `DESIGN-SYSTEM.md` (outline), `BRAND-GUIDELINES.md`, dokumen ini.
 
 ## Phase 1 — Design foundation · berikutnya
 Keluaran:

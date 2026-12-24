@@ -319,6 +319,24 @@ class CollabTests(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("gagal menulis log", out)
 
+    def test_append_log_uses_windows_lock(self):
+        from types import SimpleNamespace
+
+        qid = self.make_question()
+        lock_calls = []
+        fake_msvcrt = SimpleNamespace(
+            LK_LOCK=1,
+            LK_UNLCK=2,
+            locking=lambda fd, mode, count: lock_calls.append((mode, count)),
+        )
+        with mock.patch.object(collab.os, "name", "nt"), mock.patch.dict(
+            "sys.modules", {"msvcrt": fake_msvcrt}
+        ):
+            collab.append_log(self.root, f"WINDOWS-LOCK-{qid}")
+        self.assertEqual(lock_calls, [(fake_msvcrt.LK_LOCK, 1), (fake_msvcrt.LK_UNLCK, 1)])
+        log = sorted(collab.paths(self.root)["logs"].glob("*.log"))[0].read_text(encoding="utf-8")
+        self.assertIn(f"WINDOWS-LOCK-{qid}", log)
+
     def test_append_log_keeps_existing_lines(self):
         self.make_question()
         collab.append_log(self.root, "BARIS-UJI-SATU")

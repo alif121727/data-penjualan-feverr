@@ -17,6 +17,7 @@ Jawaban ChatGPT tidak pernah diperlakukan sebagai izin pemilik.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import json
 import os
 import re
@@ -553,31 +554,45 @@ def cmd_list(args: argparse.Namespace) -> int:
     return EXIT_OK
 
 
-def append_log(root: Path, line: str) -> None:
-    """Tambah satu baris; append + kunci eksklusif supaya dua proses tidak menghapus baris lain.
+@contextmanager
+def exclusive_file_lock(lock_path: Path):
+    """Kunci lintas proses pada POSIX dan Windows; kegagalan lock tidak dilewati."""
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    with lock_path.open("a+b") as lock_file:
+        if os.name == "nt":
+            import msvcrt
 
-    Bridge mengikuti invariant satu penulis per pertanyaan, tetapi kunci ini menjaga log tetap utuh
-    bila dua proses menulis pertanyaan berbeda pada saat yang sama.
-    """
+            lock_file.seek(0, os.SEEK_END)
+            if lock_file.tell() == 0:
+                lock_file.write(b"\\0")
+                lock_file.flush()
+            lock_file.seek(0)
+            msvcrt.locking(lock_file.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield
+            finally:
+                lock_file.seek(0)
+                msvcrt.locking(lock_file.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
+def append_log(root: Path, line: str) -> None:
+    """Tambah satu baris di bawah lock lintas proses pada Windows dan POSIX."""
     layout = paths(root)
     layout["logs"].mkdir(parents=True, exist_ok=True)
     log = layout["logs"] / f"{datetime.now(JAKARTA).strftime('%Y-%m-%d')}.log"
-    payload = f"{now_iso()} | {line}\n"
-    with log.open("a", encoding="utf-8") as handle:
-        try:
-            import fcntl
-
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-        except (ImportError, OSError):
-            pass
-        handle.write(payload)
-        handle.flush()
-        try:
-            import fcntl
-
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
-        except (ImportError, OSError):
-            pass
+    payload = f"{now_iso()} | {line}\\n"
+    with exclusive_file_lock(log.with_suffix(log.suffix + ".lock")):
+        with log.open("a", encoding="utf-8") as handle:
+            handle.write(payload)
+            handle.flush()
 
 
 def log_has(root: Path, question_id: str, status: str) -> bool:

@@ -1,24 +1,24 @@
 {
-  "slug": "pembersih-data-csv",
+  "slug": "perapi-nama-file-massal",
   "status": "draft",
-  "title": "Pembersih Data CSV — pasang & sesuaikan",
-  "category": "Programming & Tech > Data Processing",
+  "title": "Perapi Nama File Massal — pasang & sesuaikan",
+  "category": "Programming & Tech > Scripts & Utilities",
   "tags": [
-    "data cleaning",
-    "csv",
     "python",
-    "rapikan data",
-    "otomasi"
+    "otomasi",
+    "skrip python",
+    "excel otomatis",
+    "alat kerja"
   ],
   "character_counts": {
-    "title": 39,
-    "description": 994,
+    "title": 44,
+    "description": 958,
     "tags": [
-      13,
-      3,
       6,
+      7,
       12,
-      7
+      14,
+      10
     ]
   },
   "packages": [
@@ -32,14 +32,14 @@
     {
       "tier": "standard",
       "name": "Standard",
-      "price_usd": 45,
+      "price_usd": 40,
       "delivery_days": 4,
       "revisions": 2
     },
     {
       "tier": "premium",
       "name": "Premium",
-      "price_usd": 80,
+      "price_usd": 70,
       "delivery_days": 6,
       "revisions": 4
     }
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T16:52:08+00:00"
 }

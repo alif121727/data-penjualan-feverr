@@ -1,9 +1,9 @@
 # GIG-CATALOG
 
-Diperbarui: 2026-12-24. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig; kelayakan ditentukan `scripts/validate_gigs.py`.
+Diperbarui: 2026-12-25. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig; kelayakan ditentukan `scripts/validate_gigs.py`.
 Status: `draft` -> `ready` (lolos validasi, menunggu publikasi manual) -> `live` (tayang di Fiverr).
 
-Total: **17 Gig** (4 ready, 13 draft).
+Total: **17 Gig** (6 ready, 11 draft).
 
 ## Daftar Gig
 
@@ -11,20 +11,20 @@ Total: **17 Gig** (4 ready, 13 draft).
 | --- | --- | --- | --- | --- | --- |
 | `kas-usaha-web-app` | ready | $55 | $90 | $160 | Gumroad |
 | `omnidesk-ai` | ready | $55 | $90 | $160 | Gumroad |
+| `pembersih-data-csv` | ready | $25 | $45 | $80 | Gumroad |
 | `penggabung-pemecah-pdf` | ready | $25 | $45 | $80 | Gumroad |
+| `perapi-nama-file-massal` | ready | $25 | $40 | $70 | Gumroad |
 | `skrip-otomasi-laporan` | ready | $25 | $45 | $85 | portofolio |
 | `audit-kesehatan-spreadsheet` | draft | $35 | $55 | $100 | Gumroad |
 | `kalkulator-hpp-harga-jual` | draft | $35 | $55 | $100 | Gumroad |
 | `pencatat-kas-usaha` | draft | $35 | $55 | $100 | Gumroad |
 | `rekap-absensi-jam-kerja` | draft | $35 | $55 | $100 | Gumroad |
 | `generator-invoice-kwitansi-offline` | draft | $25 | $45 | $80 | Gumroad |
-| `pembersih-data-csv` | draft | $25 | $45 | $80 | Gumroad |
 | `pembuat-backup-zip-terjadwal` | draft | $25 | $40 | $70 | Gumroad |
 | `pemeriksa-duplikat-file` | draft | $25 | $40 | $70 | Gumroad |
 | `pemeriksa-tautan-massal` | draft | $25 | $40 | $70 | Gumroad |
 | `pengarsip-otomatis-folder` | draft | $25 | $40 | $70 | Gumroad |
 | `pengoptimal-gambar-massal` | draft | $25 | $45 | $80 | Gumroad |
-| `perapi-nama-file-massal` | draft | $25 | $40 | $70 | Gumroad |
 | `generator-slip-gaji` | draft | $19 | $39 | $69 | - |
 
 ## Catatan per kelompok

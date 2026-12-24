@@ -1,0 +1,80 @@
+{
+  "week": {
+    "start": "2026-12-25",
+    "end": "2026-12-31",
+    "timezone": "Asia/Jakarta",
+    "run_at": "00:00"
+  },
+  "goal": "Tutup semua 13 Gig draft menjadi ready: brief spesifik, requirements/FAQ per produk, listing dibangun ulang, QA PASS, validator OK.",
+  "rules": {
+    "daily_target": 2,
+    "gates": [
+      "validate_gigs --slug <slug>",
+      "unittest discover -s tests"
+    ],
+    "no_publish": "Promosi ke live tetap manual oleh pemilik di dashboard Fiverr",
+    "stop_on_fail": "Gig dengan FAIL tidak dipromosikan; dicatat sebagai blocker di laporan harian"
+  },
+  "days": [
+    {
+      "date": "2026-12-25",
+      "theme": "Data cleaning",
+      "slugs": [
+        "pembersih-data-csv",
+        "perapi-nama-file-massal"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "theme": "Rapikan berkas",
+      "slugs": [
+        "pemeriksa-duplikat-file",
+        "pengarsip-otomatis-folder"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "theme": "Cadangan & tautan",
+      "slugs": [
+        "pembuat-backup-zip-terjadwal",
+        "pemeriksa-tautan-massal"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "theme": "Gambar & dokumen",
+      "slugs": [
+        "pengoptimal-gambar-massal",
+        "generator-invoice-kwitansi-offline"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "theme": "Payroll & harga",
+      "slugs": [
+        "generator-slip-gaji",
+        "kalkulator-hpp-harga-jual"
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "theme": "Spreadsheet & kas",
+      "slugs": [
+        "audit-kesehatan-spreadsheet",
+        "pencatat-kas-usaha"
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "theme": "Absensi + penutupan minggu",
+      "slugs": [
+        "rekap-absensi-jam-kerja"
+      ],
+      "extra": [
+        "ringkasan minggu",
+        "pemeriksaan katalog akhir",
+        "usulan 3 Gig baru untuk minggu berikutnya"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 - Status di repo: `draft`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-24 15:20 UTC
+- Dibuat: 2026-12-24 16:52 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -79,23 +79,28 @@ Paket + kustomisasi lanjutan + pendampingan
 
 ## 6. Requirements (ditanyakan ke pembeli)
 
-1. Sebutkan sistem operasi dan versi Python/Excel yang dipakai
-2. Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya
-3. Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)
+1. Sistem operasi dan versi Python (atau minta dipasangkan sekalian)
+2. Jumlah file dan contoh 10 nama lama beserta nama tujuan yang diinginkan
+3. Aturan penomoran: jumlah digit, nomor awal, posisi nomor di depan/belakang
+4. Apakah perlu cadangan nama lama sebelum perubahan dijalankan
 
 ## 7. FAQ
 
-**Apakah ini produk baru atau alat yang sudah jadi?**
+**Apakah ada risiko nama file rusak?**
 
-Ini Perapi Nama File Massal, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya.
+Tidak, selama pratinjau dibaca dulu. Tanpa izin eksekusi, alat hanya menampilkan rencana perubahan.
 
-**Data saya dikirim ke server?**
+**Bisa mengganti nama di banyak subfolder?**
 
-Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga.
+Bisa, dibatasi pada folder yang Anda sebutkan. Folder lain tidak disentuh.
 
-**Bisa minta fitur tambahan?**
+**Apakah isi file ikut berubah?**
 
-Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu.
+Tidak. Alat ini hanya mengubah nama file, bukan isi dokumen.
+
+**Bisa pakai daftar nama dari Excel?**
+
+Bisa pada paket Premium: daftar nama dibaca dari Excel lalu dipetakan ke file sesuai urutan.
 
 ## 8. Gambar
 

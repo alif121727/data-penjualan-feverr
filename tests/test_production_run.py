@@ -1,0 +1,172 @@
+"""Uji `scripts/production_run.py`: jadwal mingguan + promosi Gig yang benar-benar siap."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import production_run  # noqa: E402
+
+BRIEF = (
+    "# Brief Produk: Uji\n\n"
+    "## Pembeli yang dituju\n"
+    "Pemilik usaha kecil yang merapikan data penjualan tiap minggu dan tidak ingin menulis skrip.\n\n"
+    "## Masalah yang diselesaikan\n"
+    "Rekap manual memakan waktu dan hasilnya berbeda antar minggu, sehingga sulit dibandingkan.\n\n"
+    "## Isi paket\n- Alat siap pakai\n- Panduan pemakaian\n- Uji pada contoh data pembeli\n\n"
+    "## Batas\nTidak termasuk pembuatan aplikasi baru dari nol atau hosting di cloud.\n"
+)
+
+
+def gig_payload(slug: str, requirements: list[str] | None = None, faq: list[dict] | None = None) -> dict:
+    return {
+        "slug": slug,
+        "status": "draft",
+        "title": "Alat Uji Untuk Produksi Harian",
+        "category": "Programming & Tech > Scripts & Utilities",
+        "tags": ["uji", "alat", "otomasi"],
+        "description": "Alat uji siap pakai untuk merapikan pekerjaan berulang di komputer sendiri. " * 2,
+        "packages": {
+            "basic": {"name": "Basic", "description": "Paket dasar", "price_usd": 25, "delivery_days": 3, "revisions": 1},
+            "standard": {"name": "Standard", "description": "Paket menengah", "price_usd": 40, "delivery_days": 4, "revisions": 2},
+        },
+        "requirements": requirements or [f"Kebutuhan khusus {slug} satu?", f"Kebutuhan khusus {slug} dua?"],
+        "faq": faq or [{"q": f"Pertanyaan khusus {slug}?", "a": "Jawaban khusus untuk gig ini."}],
+        "images": {},
+    }
+
+
+def build_root(tmp: Path, slugs: list[str], schedule_days: list[dict], *, brief: bool = True,
+               qa: str | None = "PASS", shared: bool = False) -> Path:
+    root = tmp
+    (root / "config").mkdir(parents=True)
+    shutil.copy(ROOT / "config" / "fiverr.json", root / "config" / "fiverr.json")
+    (root / "config" / "production-schedule.json").write_text(
+        json.dumps({"days": schedule_days}, ensure_ascii=False), encoding="utf-8"
+    )
+    (root / "reports" / "quality").mkdir(parents=True)
+    for slug in slugs:
+        folder = root / "gigs" / "drafts" / slug
+        folder.mkdir(parents=True)
+        requirements = ["Pertanyaan generik satu?", "Pertanyaan generik dua?"] if shared else None
+        faq = [{"q": "Pertanyaan generik sama?", "a": "Jawaban generik."}] if shared else None
+        (folder / "gig.json").write_text(json.dumps(gig_payload(slug, requirements, faq), ensure_ascii=False), encoding="utf-8")
+        if brief:
+            (folder / "brief.md").write_text(BRIEF, encoding="utf-8")
+        if qa:
+            (root / "reports" / "quality" / f"2026-12-25-qa-{slug}.md").write_text(
+                f"# Laporan QA — {slug}\n\nSTATUS: **{qa}**\n", encoding="utf-8"
+            )
+    return root
+
+
+class ScheduleTests(unittest.TestCase):
+    def test_repo_schedule_is_wellformed(self):
+        schedule = production_run.load_schedule(ROOT)
+        self.assertEqual(production_run.check_schedule(schedule), [])
+        slugs = [slug for day in schedule["days"] for slug in day["slugs"]]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for slug in slugs:
+            self.assertIsNotNone(production_run.gig_dir(ROOT, slug), f"{slug} tidak ada di folder Gig")
+
+    def test_gap_between_days_is_invalid(self):
+        schedule = {"days": [{"date": "2026-12-25", "slugs": []}, {"date": "2026-12-27", "slugs": []}]}
+        self.assertTrue(any("bukan 1 hari" in problem for problem in production_run.check_schedule(schedule)))
+
+    def test_duplicate_slug_is_invalid(self):
+        schedule = {
+            "days": [
+                {"date": "2026-12-25", "slugs": ["a"]},
+                {"date": "2026-12-26", "slugs": ["a"]},
+            ]
+        }
+        self.assertTrue(any("dua kali" in problem for problem in production_run.check_schedule(schedule)))
+
+    def test_unknown_date_reports_config_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}])
+            code = production_run.main(["--root", str(root), "--date", "2026-12-28"])
+        self.assertEqual(code, production_run.CONFIG_ERROR)
+
+
+class RunDayTests(unittest.TestCase):
+    def test_promotes_gig_when_every_check_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}])
+            run = production_run.run_day(root, "2026-12-25")
+            result = run["results"][0]
+            self.assertEqual(result["problems"], [])
+            self.assertTrue(result["promoted"])
+            self.assertTrue((root / "gigs" / "approved" / "uji-satu" / "gig.json").exists())
+            gig = json.loads((root / "gigs" / "approved" / "uji-satu" / "gig.json").read_text())
+            self.assertEqual(gig["status"], "ready")
+
+    def test_second_run_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}])
+            production_run.run_day(root, "2026-12-25")
+            second = production_run.run_day(root, "2026-12-25")
+        self.assertEqual(second["results"][0]["promoted"], "sudah")
+        self.assertEqual(second["results"][0]["problems"], [])
+
+    def test_missing_brief_blocks_promotion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}], brief=False)
+            run = production_run.run_day(root, "2026-12-25")
+            still_draft = (root / "gigs" / "drafts" / "uji-satu" / "gig.json").exists()
+        self.assertFalse(run["results"][0]["promoted"])
+        self.assertTrue(any("brief.md" in problem for problem in run["results"][0]["problems"]))
+        self.assertTrue(still_draft, "Gig yang belum siap tidak boleh pindah folder")
+
+    def test_placeholder_brief_blocks_promotion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}])
+            (root / "gigs" / "drafts" / "uji-satu" / "brief.md").write_text(BRIEF + "\nHarga: `<harga>`\n", encoding="utf-8")
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertTrue(any("placeholder" in problem for problem in run["results"][0]["problems"]))
+
+    def test_generic_requirements_block_promotion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(
+                Path(tmp),
+                ["uji-satu", "uji-dua", "uji-tiga"],
+                [{"date": "2026-12-25", "slugs": ["uji-satu", "uji-dua", "uji-tiga"]}],
+                shared=True,
+            )
+            run = production_run.run_day(root, "2026-12-25")
+        for result in run["results"]:
+            self.assertTrue(any("generik" in problem for problem in result["problems"]), result)
+            self.assertFalse(result["promoted"])
+
+    def test_qa_without_pass_blocks_promotion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}], qa="GAGAL")
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertTrue(any("PASS" in problem for problem in run["results"][0]["problems"]))
+
+    def test_missing_qa_report_blocks_promotion(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}], qa=None)
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertTrue(any("laporan QA" in problem for problem in run["results"][0]["problems"]))
+
+    def test_report_written_and_dry_run_changes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}])
+            run = production_run.run_day(root, "2026-12-25", dry_run=True)
+            self.assertEqual(run["results"][0]["promoted"], "rencana")
+            self.assertTrue((root / "gigs" / "drafts" / "uji-satu" / "gig.json").exists())
+            path = production_run.write_report(root, run)
+            self.assertTrue(path.exists())
+            self.assertIn("uji-satu", path.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

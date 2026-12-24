@@ -1,0 +1,65 @@
+name: Production harian
+
+# 00:00 Asia/Jakarta = 17:00 UTC hari sebelumnya.
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Tanggal jadwal (YYYY-MM-DD). Kosong = hari ini Asia/Jakarta."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: production-harian
+  cancel-in-progress: false
+
+jobs:
+  jalankan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Periksa jadwal
+        run: python3 scripts/production_run.py --check-schedule
+
+      - name: Jalankan target hari ini
+        id: run
+        run: |
+          set +e
+          python3 scripts/production_run.py ${DATE:+--date "$DATE"}
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+        env:
+          DATE: ${{ inputs.date }}
+
+      - name: Gate katalog
+        run: |
+          python3 scripts/validate_gigs.py
+          python3 -m unittest discover -s tests
+
+      - name: Simpan laporan
+        run: |
+          git config user.name "openhands"
+          git config user.email "openhands@all-hands.dev"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore(produksi): laporan harian $(date -u +%Y-%m-%d)"
+          git push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gagal bila ada blocker
+        if: steps.run.outputs.status != '0'
+        run: |
+          echo "Ada Gig yang belum siap; lihat reports/production/."
+          exit 1

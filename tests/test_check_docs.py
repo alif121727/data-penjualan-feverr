@@ -91,5 +91,46 @@ class CheckDocsTests(unittest.TestCase):
         self.assertTrue(problems)
 
 
+class MarkerPairTests(unittest.TestCase):
+    """Blok wajib tepat satu pasang penanda; ganda atau terbalik = BROKEN."""
+
+    def test_duplicate_summary_block_is_broken(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            text = (root / "GIG-CATALOG.md").read_text(encoding="utf-8")
+            (root / "GIG-CATALOG.md").write_text(text + f"\n{SUMMARY}\n", encoding="utf-8")
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.BROKEN)
+        self.assertTrue(any("tepat satu pasang" in p for p in problems), problems)
+
+    def test_duplicate_table_block_is_broken(self):
+        stale = f"{check_docs.TABLE_BEGIN}\n| lama |\n{check_docs.TABLE_END}"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            text = (root / "GIG-CATALOG.md").read_text(encoding="utf-8")
+            (root / "GIG-CATALOG.md").write_text(text + f"\n{stale}\n", encoding="utf-8")
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.BROKEN)
+        self.assertTrue(any("GIG-TABLE" in p and "tepat satu pasang" in p for p in problems), problems)
+
+    def test_reversed_markers_are_broken(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "README.md").write_text(
+                f"# Repo\n\n{check_docs.SUMMARY_END}\nTotal: **1 Gig** (1 ready, 0 draft).\n"
+                f"{check_docs.SUMMARY_BEGIN}\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.BROKEN)
+        self.assertTrue(any("urutan penanda salah" in p for p in problems), problems)
+
+    def test_single_pair_still_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+
+
 if __name__ == "__main__":
     unittest.main()

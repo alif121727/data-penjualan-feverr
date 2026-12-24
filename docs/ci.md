@@ -29,6 +29,9 @@ Total: **17 Gig** (4 ready, 13 draft).
 <!-- END:GIG-TABLE -->
 ```
 
+Setiap blok wajib punya **tepat satu** pasangan penanda. Blok ganda, penanda kurang, atau urutan
+terbalik menghasilkan status BROKEN (exit 2), bukan lolos diam-diam.
+
 Jangan mengedit isi blok dengan tangan. Setelah menambah atau mempromosikan Gig:
 
 ```bash
@@ -40,10 +43,11 @@ hilang, skrip keluar dengan kode 2 agar kerusakan struktur ketahuan.
 
 ## Pindai rahasia
 
-`scripts/check_secrets.py` membaca berkas yang terlacak git, mencocokkan pola kredensial
-(`ghp_`, `gho_`, `github_pat_`, `gAAAAA`, `sk-`, private key PEM, dan penugasan `api_key` /
-`access_token` / `password` bernilai panjang), lalu **hanya mencetak `path:baris`** — nilai yang
-cocok tidak pernah ditulis ke log. Bila ada temuan, hapus nilainya dari berkas (pakai secret
+`scripts/check_secrets.py` membaca berkas yang terlacak git, mencocokkan pola kredensial — token
+GitHub (`ghp_`, `gho_`, `github_pat_`), token Gumroad (`gAAAAA`), kunci gaya OpenAI (`sk-`),
+AWS access key (`AKIA`/`ASIA`), token Slack (`xox[baprs]-`), JWT tiga bagian, private key PEM, dan
+penugasan `api_key` / `access_token` / `password` bernilai panjang — lalu **hanya mencetak
+`path:baris`**; nilai yang cocok tidak pernah ditulis ke log. Bila ada temuan, hapus nilainya dari berkas (pakai secret
 lingkungan) lalu jalankan ulang.
 
 ## Status di repo ini (2026-12-24)

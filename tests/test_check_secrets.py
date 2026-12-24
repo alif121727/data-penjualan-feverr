@@ -48,6 +48,52 @@ class CheckSecretsTests(unittest.TestCase):
             hits = check_secrets.scan(root)
         self.assertEqual(len(hits), 1)
 
+    def test_detects_aws_key_synthesised_at_runtime(self):
+        fake = "AKIA" + "Q" * 16
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "aws.env").write_text(f"AWS_ACCESS_KEY_ID={fake}\n", encoding="utf-8")
+            hits = check_secrets.scan(root)
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                code = check_secrets.main(["--root", tmp])
+        self.assertEqual(code, 1)
+        self.assertEqual(hits, [("aws.env", 1)])
+        self.assertNotIn(fake, buffer.getvalue())
+
+    def test_detects_slack_token_synthesised_at_runtime(self):
+        fake = "xoxb-" + "123456789012" + "-" + "abcdefghijklmnop"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "slack.txt").write_text(f"SLACK_TOKEN={fake}\n", encoding="utf-8")
+            hits = check_secrets.scan(root)
+        self.assertEqual([rel for rel, _ in hits], ["slack.txt"])
+
+    def test_detects_jwt_synthesised_at_runtime(self):
+        header = "eyJ" + "hbGciOiJIUzI1NiJ9"
+        payload = "eyJ" + "zdWIiOiIxMjM0NTY3ODkwIn0"
+        signature = "dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U"
+        fake = f"{header}.{payload}.{signature}"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "session.json").write_text('{"jwt": "%s"}\n' % fake, encoding="utf-8")
+            hits = check_secrets.scan(root)
+            buffer = io.StringIO()
+            with contextlib.redirect_stdout(buffer):
+                check_secrets.main(["--root", tmp])
+        self.assertEqual([rel for rel, _ in hits], ["session.json"])
+        self.assertNotIn(fake, buffer.getvalue())
+
+    def test_plain_words_are_not_flagged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "notes.md").write_text(
+                "AKIA bukan kunci. xoxb- juga bukan. Token disimpan di secret lingkungan.\n",
+                encoding="utf-8",
+            )
+            hits = check_secrets.scan(root)
+        self.assertEqual(hits, [])
+
     def test_skip_list_protects_scanner_itself(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

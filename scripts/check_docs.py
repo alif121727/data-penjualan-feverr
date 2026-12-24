@@ -10,6 +10,9 @@ Blok yang diperiksa ditandai penanda HTML di dalam markdown:
     ...
     <!-- END:GIG-TABLE -->
 
+Setiap blok wajib memiliki **tepat satu** pasangan penanda; blok ganda atau urutan terbalik
+dianggap rusak (BROKEN), bukan lolos.
+
     python3 scripts/check_docs.py            # exit 1 kalau dokumen tidak sinkron
     python3 scripts/check_docs.py --fix      # tulis ulang blok dari data
     python3 scripts/check_docs.py --root .   # untuk pengujian
@@ -91,6 +94,19 @@ def extract_block(text: str, begin: str, end: str) -> str | None:
     return text[start:stop].strip("\n")
 
 
+def marker_pair_problem(text: str, begin: str, end: str) -> str | None:
+    """Kembalikan alasan bila pasangan penanda tidak tepat satu dan berurutan benar."""
+    begins = text.count(begin)
+    ends = text.count(end)
+    if begins == 0 or ends == 0:
+        return f"penanda {begin} ... {end} tidak ditemukan"
+    if begins != 1 or ends != 1:
+        return f"penanda {begin} ... {end} harus tepat satu pasang (ditemukan {begins} begin, {ends} end)"
+    if text.index(end) < text.index(begin):
+        return f"urutan penanda salah: {end} muncul sebelum {begin}"
+    return None
+
+
 def replace_block(text: str, begin: str, end: str, new_body: str) -> str:
     start = text.find(begin)
     stop = text.find(end, start)
@@ -105,10 +121,11 @@ def check_file(path: Path, blocks: dict[str, str]) -> tuple[list[str], int]:
     text = path.read_text(encoding="utf-8")
     updated = text
     for (begin, end), expected in blocks.items():
-        current = extract_block(text, begin, end)
-        if current is None:
-            problems.append(f"{path.name}: penanda {begin} ... {end} tidak ditemukan")
+        flaw = marker_pair_problem(text, begin, end)
+        if flaw is not None:
+            problems.append(f"{path.name}: {flaw}")
             continue
+        current = extract_block(text, begin, end)
         if current != expected:
             problems.append(f"{path.name}: isi blok {begin} tidak sinkron dengan data Gig")
             updated = replace_block(updated, begin, end, expected)
@@ -141,9 +158,10 @@ def run(root: Path, fix: bool = False) -> tuple[int, list[str]]:
         blocks = {}
         for key in wanted:
             begin, end, expected = builders[key]
-            if extract_block(text, begin, end) is None:
+            flaw = marker_pair_problem(text, begin, end)
+            if flaw is not None:
                 broken = True
-                problems.append(f"{filename}: penanda {begin} ... {end} tidak ditemukan")
+                problems.append(f"{filename}: {flaw}")
                 continue
             blocks[(begin, end)] = expected
         if not blocks:

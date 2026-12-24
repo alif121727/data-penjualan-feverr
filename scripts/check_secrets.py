@@ -4,6 +4,11 @@
     python3 scripts/check_secrets.py --root .   # untuk pengujian
 
 Keluaran hanya `path:baris` supaya nilai rahasia tidak bocor ke log CI.
+
+Cakupan pola: token GitHub (`ghp_`, `gho_`, `github_pat_`), token Gumroad (`gAAAAA`), kunci gaya
+OpenAI (`sk-`), AWS access key (`AKIA`/`ASIA`), token Slack (`xox[baprs]-`), JWT tiga bagian,
+private key PEM, dan penugasan `api_key`/`access_token`/`password` bernilai panjang. Pola di luar
+daftar ini tidak dideteksi; daftar sengaja konservatif agar tidak membanjiri positif palsu.
 """
 
 from __future__ import annotations
@@ -27,6 +32,10 @@ PATTERNS = (
     re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
     re.compile(r"gAAAAA[A-Za-z0-9_\-]{20,}"),
     re.compile(r"sk-[A-Za-z0-9]{20,}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"ASIA[0-9A-Z]{16}"),
+    re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}"),
+    re.compile(r"eyJ[A-Za-z0-9_\-]{8,}\.eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}"),
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
 )
 

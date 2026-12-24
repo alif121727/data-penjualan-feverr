@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "ai/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tes unit
+        run: python3 -m unittest discover -s tests
+
+      - name: Validasi katalog Gig
+        run: python3 scripts/validate_gigs.py
+
+      - name: Konsistensi dokumen
+        run: python3 scripts/check_docs.py
+
+      - name: Pindai rahasia
+        run: python3 scripts/check_secrets.py

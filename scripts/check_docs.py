@@ -251,9 +251,17 @@ def local_link_targets(text: str) -> list[str]:
 
 def check_links(root: Path) -> list[str]:
     problems = []
+    resolved_root = root.resolve()
     for path in iter_markdown_files(root):
         for target in local_link_targets(path.read_text(encoding="utf-8")):
             resolved = (path.parent / target).resolve()
+            try:
+                resolved.relative_to(resolved_root)
+            except ValueError:
+                problems.append(
+                    f"{path.relative_to(root).as_posix()}: tautan keluar dari repo ke '{target}'"
+                )
+                continue
             if not resolved.exists():
                 problems.append(f"{path.relative_to(root).as_posix()}: tautan mati ke '{target}'")
     return problems

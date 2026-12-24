@@ -158,6 +158,19 @@ class LinkCheckTests(unittest.TestCase):
         self.assertEqual(code, check_docs.MISMATCH)
         self.assertTrue(any("tautan mati" in p and "docs/tidak-ada.md" in p for p in problems), problems)
 
+    def test_link_to_existing_file_outside_repo_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            root = build_repo(parent / "repo")
+            (parent / "outside.md").write_text("# outside\\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                f"# Repo\\n\\n{SUMMARY}\\n\\n[keluar](../outside.md)\\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.MISMATCH)
+        self.assertTrue(any("keluar dari repo" in p and "../outside.md" in p for p in problems), problems)
+
     def test_external_and_anchor_links_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = build_repo(Path(tmp))

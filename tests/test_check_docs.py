@@ -162,9 +162,9 @@ class LinkCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             parent = Path(tmp)
             root = build_repo(parent / "repo")
-            (parent / "outside.md").write_text("# outside\\n", encoding="utf-8")
+            (parent / "outside.md").write_text("# outside\n", encoding="utf-8")
             (root / "README.md").write_text(
-                f"# Repo\\n\\n{SUMMARY}\\n\\n[keluar](../outside.md)\\n",
+                f"# Repo\n\n{SUMMARY}\n\n[keluar](../outside.md)\n",
                 encoding="utf-8",
             )
             code, problems = check_docs.run(root)

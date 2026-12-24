@@ -3,10 +3,13 @@
 Diperbarui: 2026-12-24. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig; kelayakan ditentukan `scripts/validate_gigs.py`.
 Status: `draft` -> `ready` (lolos validasi, menunggu publikasi manual) -> `live` (tayang di Fiverr).
 
+<!-- BEGIN:GIG-SUMMARY (auto) -->
 Total: **17 Gig** (4 ready, 13 draft).
+<!-- END:GIG-SUMMARY -->
 
 ## Daftar Gig
 
+<!-- BEGIN:GIG-TABLE (auto) -->
 | Gig | Status | Basic | Standard | Premium | Asal |
 | --- | --- | --- | --- | --- | --- |
 | `kas-usaha-web-app` | ready | $55 | $90 | $160 | Gumroad |
@@ -26,6 +29,7 @@ Total: **17 Gig** (4 ready, 13 draft).
 | `pengoptimal-gambar-massal` | draft | $25 | $45 | $80 | Gumroad |
 | `perapi-nama-file-massal` | draft | $25 | $40 | $70 | Gumroad |
 | `generator-slip-gaji` | draft | $19 | $39 | $69 | - |
+<!-- END:GIG-TABLE -->
 
 ## Catatan per kelompok
 

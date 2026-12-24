@@ -74,7 +74,7 @@ python3 scripts/promote_gig.py --slug <slug> --to live
 ## Tes
 
 ```bash
-python3 -m unittest discover -s tests                                      # 55 tes repo
+python3 -m unittest discover -s tests                                      # semua tes repo
 python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 tes portofolio
 ```
 
@@ -85,3 +85,12 @@ python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 
 - `www.fiverr.com` diblokir dari sandbox (403) → riset memakai MCP, bukan scraping.
 - Tidak ada `zip`/`unzip` di image; pakai modul `zipfile` Python.
 - Repo wajib privat: `data/inbox.json` dan `data/orders.json` dapat memuat data pembeli.
+
+## Ringkasan katalog (otomatis)
+
+<!-- BEGIN:GIG-SUMMARY (auto) -->
+Total: **17 Gig** (4 ready, 13 draft).
+<!-- END:GIG-SUMMARY -->
+
+Angka di atas dihasilkan dari `gigs/*/*/gig.json`. Jangan diedit tangan: jalankan `python3 scripts/check_docs.py --fix`.
+

@@ -1,5 +1,10 @@
 # Checklist kualitas Gig
 
+## Pemeriksaan otomatis
+- [ ] `python3 scripts/check_docs.py` → dokumen sinkron (setelah ubah status Gig: `--fix`)
+- [ ] `python3 scripts/check_secrets.py` → tidak ada pola rahasia
+- [ ] CI hijau pada branch (lihat `docs/ci.md`)
+
 ## Sebelum status `ready`
 - [ ] `python3 scripts/validate_gigs.py --slug <slug>` → OK (tanpa FAIL)
 - [ ] Judul ≤ 80 karakter, menyebut hasil untuk pembeli

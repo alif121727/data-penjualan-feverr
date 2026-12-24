@@ -1,6 +1,6 @@
 # Ringkasan Data Penjualan Fiverr
 
-Diperbarui: 2026-12-24T14:33:43+00:00
+Diperbarui: 2026-12-24T14:44:34+00:00
 
 ## Koneksi Fiverr
 
@@ -14,7 +14,10 @@ Diperbarui: 2026-12-24T14:33:43+00:00
 
 ## Katalog produk
 
-Belum ada produk di products/. Tambah brief lewat scripts/new_product.py.
+| Gig | Status | Lokasi | Harga (USD) | Validasi |
+| --- | --- | --- | --- | --- |
+| generator-slip-gaji | draft | gigs/drafts/generator-slip-gaji | basic:19, standard:39, premium:69 | OK |
+| skrip-otomasi-laporan | ready | gigs/approved/skrip-otomasi-laporan | basic:25, standard:45, premium:85 | OK |
 
 ## Inbox dan order
 
@@ -23,4 +26,5 @@ Belum ada produk di products/. Tambah brief lewat scripts/new_product.py.
 
 ## Aksi berikutnya
 
-- Belum ada produk. Tambah brief ke inbox/ lalu jalankan scripts/new_product.py.
+- Publikasikan manual di dashboard Fiverr: skrip-otomasi-laporan
+- Lengkapi draft: generator-slip-gaji

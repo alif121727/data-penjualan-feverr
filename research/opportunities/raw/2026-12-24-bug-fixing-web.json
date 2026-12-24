@@ -1,0 +1,350 @@
+{
+  "topic": "bug-fixing-web",
+  "category_focus": "Programming & Tech / Bug Fixing",
+  "brief": "fix bugs and errors in existing javascript react website",
+  "collected_at": "2026-12-24T14:39:43+00:00",
+  "source": "Fiverr MCP: find_freelancers + get_freelancer_overview (data publik)",
+  "sellers": [
+    {
+      "username": "sameer1234560",
+      "reviews": {
+        "average": 4.9,
+        "total": 208,
+        "communication": 4.9,
+        "quality": 4.9,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "develop scalable mern stack data driven websites",
+          "slug": "develop-mern-stack-data-driven-websites",
+          "category": "Software Development",
+          "starting_price_usd": 60.0,
+          "rating": 4.9,
+          "rating_count": 3
+        },
+        {
+          "title": "build webscraper for web scraping and web automation",
+          "slug": "do-web-scraping-data-mining-from-any-website",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 11
+        },
+        {
+          "title": "be your front end web developer with react and material ui",
+          "slug": "built-your-front-end-with-react-and-material-ui",
+          "category": "Software Development",
+          "starting_price_usd": 40.0,
+          "rating": 4.9,
+          "rating_count": 168
+        },
+        {
+          "title": "build a custom full stack web app using react and nodejs",
+          "slug": "be-your-full-stack-developer",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 4.8,
+          "rating_count": 20
+        },
+        {
+          "title": "fix the bugs and errors in your javascript react nodejs code",
+          "slug": "develop-your-mern-stack-applications-in-cheap-rate",
+          "category": "Software Development",
+          "starting_price_usd": 35.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "develop your android and ios mobile app using react native",
+          "slug": "develop-your-android-and-ios-mobile-app-using-react-native",
+          "category": "Mobile App Development",
+          "starting_price_usd": 200.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "convert your react website to nextjs",
+          "slug": "convert-your-reactjs-project-to-nextjs",
+          "category": "Software Development",
+          "starting_price_usd": 20.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "your frontend react, nextjs, typescript developer with tailwindcss",
+          "slug": "your-reactjs-nextjs-typescript-developer-with-tailwind-css",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "be your backend developer using nestjs or expressjs",
+          "slug": "your-backend-developer-using-nestjs-or-expressjs",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix merge and stabilize your ai built web app",
+          "slug": "fix-merge-and-stabilize-your-ai-built-web-app",
+          "category": "Software Development",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 1
+        }
+      ]
+    },
+    {
+      "username": "atiqasef",
+      "reviews": {
+        "average": 5,
+        "total": 48,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "fix woocommerce shipping issues and set up accurate rates",
+          "slug": "setup-woocommerce-shipping-or-fixing",
+          "category": "Website Maintenance",
+          "starting_price_usd": 25.0,
+          "rating": 5,
+          "rating_count": 38
+        },
+        {
+          "title": "design or redesign wordpress website, wordpress or blog website",
+          "slug": "design-or-redesign-wordpress-website-using-elementor-or-elementor-pro",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "fix wordpress issues, wordpress bugs, and elementor errors in 2 hours",
+          "slug": "fix-wordpress-issues-bug-fix-critical-error-elementor-issue-divi-expert-help",
+          "category": "Website Maintenance",
+          "starting_price_usd": 20.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix javascript and react errors, bugs, and crashes professionally",
+          "slug": "fix-javascript-and-react-errors-bugs-and-crashes-professionally",
+          "category": "Website Maintenance",
+          "starting_price_usd": 20.0,
+          "rating": 5,
+          "rating_count": 4
+        },
+        {
+          "title": "setup woocommerce store with advanced shipping, tax and dynamic pricing",
+          "slug": "setup-woocommerce-store-with-advanced-shipping-tax-and-dynamic-pricing",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build a fast, modern single page application using react and next js",
+          "slug": "build-a-fast-modern-single-page-application-using-react-and-next-js",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build a custom woocommerce customer retention and win back email plugin",
+          "slug": "build-a-custom-woocommerce-customer-retention-and-win-back-email-plugin",
+          "category": "Software Development",
+          "starting_price_usd": 75.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "set up woocommerce eu vat US sales tax and cross border tax compliance",
+          "slug": "set-up-woocommerce-eu-vat-us-tax-and-cross-border-landed-cost-at-checkout",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "mshahab64",
+      "reviews": {
+        "average": 5,
+        "total": 122,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "build custom ai website with responsive frontend and secure backend",
+          "slug": "create-a-custom-coded-website",
+          "category": "Website Development",
+          "starting_price_usd": 200.0,
+          "rating": 5,
+          "rating_count": 78
+        },
+        {
+          "title": "create a custom web application",
+          "slug": "create-custom-web-application",
+          "category": "Software Development",
+          "starting_price_usd": 200.0,
+          "rating": 5,
+          "rating_count": 27
+        },
+        {
+          "title": "build a shopify store, shopify website, a shopify dropshipping store",
+          "slug": "create-a-custom-coded-ecommerce-website",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "fix bugs in react nextjs PHP laravel wordpress shopify and nodejs",
+          "slug": "help-you-fix-wordpress-php-javascript-database-bugs",
+          "category": "Software Development",
+          "starting_price_usd": 25.0,
+          "rating": 5,
+          "rating_count": 8
+        },
+        {
+          "title": "integrate apis and automate workflows",
+          "slug": "integrate-apis-and-automate-workflows",
+          "category": "Website Development",
+          "starting_price_usd": 200.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build an ai chatbot using openai, claude, or gemini for your website or CRM",
+          "slug": "build-an-ai-chatbot-using-openai-claude-or-gemini-for-your-website-or-crm",
+          "category": "Chatbot Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "huzaifa___iqbal",
+      "reviews": {
+        "average": 4.9,
+        "total": 19,
+        "communication": 5,
+        "quality": 4.9,
+        "value": 4.8
+      },
+      "gigs": [
+        {
+          "title": "create gsap scrolltrigger animations for your website",
+          "slug": "animate-your-website-using-gsap-locomotive-scroll",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 7
+        },
+        {
+          "title": "fix bugs and errors in your reactjs or nextjs website",
+          "slug": "fix-bugs-and-errors-in-your-react-js-or-next-js-website",
+          "category": "Website Maintenance",
+          "starting_price_usd": 100.0,
+          "rating": 4.9,
+          "rating_count": 10
+        },
+        {
+          "title": "optimize website speed and improve core web vitals",
+          "slug": "optimize-website-speed-and-improve-core-web-vitals",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix wordpress bugs, woocommerce issues and elementor errors",
+          "slug": "fix-wordpress-bugs-woocommerce-issues-and-elementor-errors",
+          "category": "Website Maintenance",
+          "starting_price_usd": 25.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix shopify bugs, liquid errors and theme issues",
+          "slug": "fix-shopify-bugs-liquid-errors-and-theme-issues",
+          "category": "Website Maintenance",
+          "starting_price_usd": 25.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "do wordpress speed optimization and speed up wordpress website",
+          "slug": "do-wordpress-speed-optimization-and-speed-up-wordpress-website",
+          "category": "Website Maintenance",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "xvil0000",
+      "reviews": {
+        "average": 4.9,
+        "total": 52,
+        "communication": 4.9,
+        "quality": 4.9,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "develop custom websites as a full stack web developer",
+          "slug": "convert-psd-figma-xd-to-a-responsive-html-css-or-bootstrap",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 8
+        },
+        {
+          "title": "fix website bugs, code errors and responsive issues",
+          "slug": "fix-responsiveness-and-animation-bugs-html-css-bootstrap-js-jquery",
+          "category": "Software Development",
+          "starting_price_usd": 5.0,
+          "rating": 4.8,
+          "rating_count": 36
+        },
+        {
+          "title": "design, develop, or redesign wordpress websites",
+          "slug": "design-redesign-develop-customize-your-wordpress-website",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 8
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "sellers": 5,
+    "gigs": 33,
+    "price_min_usd": 5.0,
+    "price_median_usd": 75.0,
+    "price_max_usd": 200.0,
+    "median_reviews": 52,
+    "average_rating": 4.94,
+    "categories": {
+      "Website Development": 11,
+      "Website Maintenance": 10,
+      "Software Development": 9,
+      "Data Scraping": 1,
+      "Mobile App Development": 1,
+      "Chatbot Development": 1
+    }
+  }
+}

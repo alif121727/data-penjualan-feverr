@@ -19,6 +19,10 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gig_paths import GIG_ROOTS  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHROMIUM = "/usr/bin/chromium"
 COVER = (1280, 769)
@@ -43,18 +47,18 @@ def build_html(title: str, eyebrow: str, bullets: list[str], price: str, footer:
   html, body {{ width: {width}px; height: {height}px; }}
   body {{
     font-family: "DejaVu Sans", Arial, sans-serif;
-    background: radial-gradient(120% 120% at 15% 0%, #14304a 0%, #0b1a29 55%, #060e16 100%);
-    color: #f4f8fb; padding: {int(height * 0.09)}px {int(width * 0.07)}px;
+    background: radial-gradient(120% 120% at 15% 0%, #145347 0%, #0F3D33 55%, #092C25 100%);
+    color: #FCFBF8; padding: {int(height * 0.09)}px {int(width * 0.07)}px;
     display: flex; flex-direction: column; justify-content: space-between;
   }}
-  .eyebrow {{ font-size: {int(height * 0.028)}px; letter-spacing: .22em; text-transform: uppercase; color: #4ee1a0; }}
+  .eyebrow {{ font-size: {int(height * 0.028)}px; letter-spacing: .22em; text-transform: uppercase; color: #F2C94C; }}
   h1 {{ font-size: {int(height * 0.085)}px; line-height: 1.1; margin-top: {int(height * 0.03)}px; max-width: 92%; }}
   ul {{ list-style: none; margin-top: {int(height * 0.04)}px; }}
-  li {{ font-size: {int(height * 0.033)}px; color: #b9cfe0; margin-bottom: {int(height * 0.018)}px; padding-left: {int(height * 0.055)}px; position: relative; }}
-  li::before {{ content: "->"; position: absolute; left: 0; color: #4ee1a0; font-weight: 700; }}
+  li {{ font-size: {int(height * 0.033)}px; color: #DCE4DA; margin-bottom: {int(height * 0.018)}px; padding-left: {int(height * 0.055)}px; position: relative; }}
+  li::before {{ content: "->"; position: absolute; left: 0; color: #D9B75B; font-weight: 700; }}
   .bottom {{ display: flex; align-items: center; justify-content: space-between; }}
-  .price {{ background: #1dbf73; color: #062014; font-weight: 700; font-size: {int(height * 0.036)}px; padding: {int(height * 0.018)}px {int(height * 0.035)}px; border-radius: 999px; }}
-  .footer {{ font-size: {int(height * 0.024)}px; color: #7f97ab; letter-spacing: .12em; text-transform: uppercase; }}
+  .price {{ background: #F2C94C; color: #0F3D33; font-weight: 700; font-size: {int(height * 0.036)}px; padding: {int(height * 0.018)}px {int(height * 0.035)}px; border-radius: 999px; }}
+  .footer {{ font-size: {int(height * 0.024)}px; color: #82968D; letter-spacing: .12em; text-transform: uppercase; }}
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@ def make_images(out_dir: Path, title: str, eyebrow: str, bullets: list[str], pri
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Render cover dan thumbnail Gig Fiverr")
     parser.add_argument("--root", default=str(ROOT))
-    parser.add_argument("--slug", default=None, help="Simpan ke products/<slug>/assets/")
+    parser.add_argument("--slug", default=None, help="Simpan ke folder Gig (gigs/<status>/<slug>/assets/)")
     parser.add_argument("--out-dir", default=None)
     parser.add_argument("--title", required=True)
     parser.add_argument("--eyebrow", default="FILE SIAP PAKAI")
@@ -128,7 +132,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.out_dir:
         out_dir = Path(args.out_dir)
     elif args.slug:
-        out_dir = Path(args.root) / "products" / args.slug / "assets"
+        root = Path(args.root)
+        matches = [root / gig_root / args.slug for gig_root in GIG_ROOTS if (root / gig_root / args.slug).is_dir()]
+        if not matches:
+            parser.error(f"Gig '{args.slug}' tidak ditemukan di gigs/")
+        out_dir = matches[0] / "assets"
     else:
         parser.error("pakai --slug atau --out-dir")
 

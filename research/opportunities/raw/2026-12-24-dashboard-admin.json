@@ -1,0 +1,379 @@
+{
+  "topic": "dashboard-admin",
+  "category_focus": "Programming & Tech",
+  "brief": "build an admin dashboard web app with login, charts, and data tables",
+  "collected_at": "2026-12-24T14:39:16+00:00",
+  "source": "Fiverr MCP: find_freelancers + get_freelancer_overview (data publik)",
+  "sellers": [
+    {
+      "username": "arcastro7",
+      "reviews": {
+        "average": 5,
+        "total": 40,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "create an admin dashboard with keepa API",
+          "slug": "create-an-admin-dashboard-with-keepa-api",
+          "category": "Software Development",
+          "starting_price_usd": 500.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "build a python flask admin dashboard",
+          "slug": "build-a-python-flask-web-application",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 13
+        },
+        {
+          "title": "create a python script",
+          "slug": "create-a-python-script",
+          "category": "Software Development",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 24
+        },
+        {
+          "title": "create a web application",
+          "slug": "create-a-web-application",
+          "category": "Website Development",
+          "starting_price_usd": 300.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "extract data from websites, pdfs, excel, and online sources",
+          "slug": "extract-data-from-websites-pdfs-excel-and-online-sources",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "create a custom customer relationship management system",
+          "slug": "create-a-custom-customer-relationship-management-system",
+          "category": "Website Development",
+          "starting_price_usd": 1000.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "mardoumeyassine",
+      "reviews": {
+        "average": 4.9,
+        "total": 18,
+        "communication": 4.9,
+        "quality": 4.9,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "build a full stack web app and API with nextjs",
+          "slug": "build-your-next-fullstack-web-application",
+          "category": "Software Development",
+          "starting_price_usd": 120.0,
+          "rating": 4.9,
+          "rating_count": 8
+        },
+        {
+          "title": "build a fast nextjs or react website or landing page",
+          "slug": "build-a-dynamic-web-app-api-using-java",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "integrate third party apis and webhooks into your app",
+          "slug": "build-a-dynamic-web-app-api-using-asp-net",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build an admin portal or management system with nextjs",
+          "slug": "develop-a-custom-php-website-or-application",
+          "category": "Software Development",
+          "starting_price_usd": 140.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "build your web app or dashboard with react and fastapi",
+          "slug": "build-a-dynamic-web-app-api-using-python",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "integrate ai into your app",
+          "slug": "build-a-custom-ai-conversational-chatbot-with-chatgpt",
+          "category": "Software Development",
+          "starting_price_usd": 90.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "fix and finish your web app and deploy it live",
+          "slug": "fix-and-finish-your-web-app-and-deploy-it-live",
+          "category": "Software Development",
+          "starting_price_usd": 90.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build windows desktop software in c sharp and dot net",
+          "slug": "build-windows-desktop-software-in-c-sharp-and-dot-net",
+          "category": "Software Development",
+          "starting_price_usd": 120.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "yinla_dev",
+      "reviews": {
+        "average": 5,
+        "total": 28,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "build an admin panel, dashboard in reactjs laravel PHP node tailwind css sass",
+          "slug": "design-and-develop-admin-panel-in-laravel-php",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 15
+        },
+        {
+          "title": "design or redesign responsive and unique figma website",
+          "slug": "build-nft-crypto-website-and-mobile-app-ui-ux-design",
+          "category": "Website Design",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 5
+        },
+        {
+          "title": "create trucking, logistics dispatch, freight website with live tracking system",
+          "slug": "create-trucking-logistics-dispatch-freight-website-with-live-tracking-system",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "create nft marketplace nft minting website and smart contract",
+          "slug": "create-nft-marketplace-nft-minting-website-and-smart-contract",
+          "category": "NFT Development",
+          "starting_price_usd": 1500.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "design and develop your custom mvp saas website or app",
+          "slug": "develop-your-custom-saas-website-or-app-with-fullstack-development-launch-mvp",
+          "category": "Software Development",
+          "starting_price_usd": 500.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "design a modern and minimal website UI, dashboard UI, mobile app UI",
+          "slug": "design-a-modern-and-minimal-website-ui-dashboard-ui-mobile-app-ui-and-saas-ui",
+          "category": "UX Design",
+          "starting_price_usd": 250.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "create responsive modern wordpress website or web design",
+          "slug": "create-responsive-wordpress-website-or-web-design-landing-page-saas-web-design",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "design a modern and unique website or landing page in figma",
+          "slug": "design-a-modern-and-unique-website-or-landing-page-in-figma",
+          "category": "Website Design",
+          "starting_price_usd": 80.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "dynamohtech24",
+      "reviews": {
+        "average": 4.5,
+        "total": 40,
+        "communication": 4.5,
+        "quality": 4.6,
+        "value": 4.5
+      },
+      "gigs": [
+        {
+          "title": "create memecoin website, solana memecoin website within 24 hours",
+          "slug": "design-memecoin-tokenomics-and-roadmap",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 4.7,
+          "rating_count": 19
+        },
+        {
+          "title": "build crypto airdrop, crypto presale website, token website, icon website",
+          "slug": "crypto-airdrop-crypto-presale-website-token-website-icon-website",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 4.4,
+          "rating_count": 12
+        },
+        {
+          "title": "build and launch your mvp with bubble io web app development",
+          "slug": "do-a-bubble-io-developer-job-bubble-mvp-bubble-website-bubble-app",
+          "category": "Website Development",
+          "starting_price_usd": 70.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build n8n ai automation workflows for your small business",
+          "slug": "be-your-claude-code-expert-for-ai-assisted-development-projects",
+          "category": "Software Development",
+          "starting_price_usd": 40.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build ai powered leads qualification with automated workflow",
+          "slug": "build-ai-powered-website-with-automated-lead-generation-system",
+          "category": "Software Development",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "integrate whatsapp with your odoo erp for automated messaging",
+          "slug": "integrate-whatsapp-with-your-odoo-erp-for-automated-messaging",
+          "category": "Software Development",
+          "starting_price_usd": 40.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix and deploy your claude code, base44 or lovable app",
+          "slug": "fix-and-deploy-your-claude-code-base44-or-lovable-app",
+          "category": "Vibe Coding",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "automate data sync between databases, sheets and apps with n8n and ai",
+          "slug": "automate-data-sync-between-databases-sheets-and-apps-with-n8n-and-ai",
+          "category": "AI Development",
+          "starting_price_usd": 90.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "scrape any website and deliver clean data in excel, CSV or google sheets",
+          "slug": "scrape-any-website-and-deliver-clean-data-in-excel-csv-or-google-sheets",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build a custom business web app with dashboard, login and database",
+          "slug": "build-a-custom-business-web-app-with-dashboard-login-and-database",
+          "category": "Website Development",
+          "starting_price_usd": 150.0,
+          "rating": 5,
+          "rating_count": 1
+        }
+      ]
+    },
+    {
+      "username": "bilalshazim",
+      "reviews": {
+        "average": 5,
+        "total": 1,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "design responsive data visualization dashboards or looker studio templates",
+          "slug": "create-html-dashboard-and-admin-pannel",
+          "category": "Data Analytics",
+          "starting_price_usd": 60.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "design a responsive HTML CSS admin panel and dashboard",
+          "slug": "develop-a-responsive-html-supply-chain-and-logistics-dashboard",
+          "category": "Data Visualization",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "develop a custom admin panel and saas dashboard frontend",
+          "slug": "develop-a-custom-admin-panel-and-saas-dashboard-frontend",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "customize, edit, or fix bugs in your HTML, bootstrap, or react dashboard",
+          "slug": "customize-edit-or-fix-bugs-in-your-html-bootstrap-or-react-dashboard-templat",
+          "category": "Website Maintenance",
+          "starting_price_usd": 20.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "sellers": 5,
+    "gigs": 36,
+    "price_min_usd": 20.0,
+    "price_median_usd": 90.0,
+    "price_max_usd": 1500.0,
+    "median_reviews": 28,
+    "average_rating": 4.88,
+    "categories": {
+      "Software Development": 15,
+      "Website Development": 10,
+      "Data Scraping": 2,
+      "Website Design": 2,
+      "NFT Development": 1,
+      "UX Design": 1,
+      "Vibe Coding": 1,
+      "AI Development": 1,
+      "Data Analytics": 1,
+      "Data Visualization": 1,
+      "Website Maintenance": 1
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Validator paket listing Fiverr.
+"""Validator draft Gig Fiverr (gigs/drafts, gigs/approved, gigs/published).
 
 Aturan diambil dari config/fiverr.json supaya mudah disesuaikan.
 Exit code 1 kalau ada temuan FAIL, 0 kalau hanya WARN/tanpa temuan.
@@ -14,6 +14,10 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from gig_paths import GIG_ROOTS, STATUS_FOLDER, iter_gig_files  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "fiverr.json"
@@ -176,20 +180,20 @@ def validate_all(root: Path | None = None, config: dict | None = None) -> dict[s
         root_config = root / "config" / "fiverr.json"
         config = load_config(root_config if root_config.exists() else CONFIG_PATH)
     results: dict[str, dict] = {}
-    products_dir = root / "products"
-    if not products_dir.is_dir():
-        return results
-    for gig_path in sorted(products_dir.glob("*/gig.json")):
-        slug = gig_path.parent.name
+    for product_dir, gig_root in iter_gig_files(root):
+        slug = product_dir.name
         try:
-            gig = load_json(gig_path)
+            gig = load_json(product_dir / "gig.json")
         except (OSError, json.JSONDecodeError) as exc:
-            results[slug] = {"gig": {}, "issues": [_issue(FAIL, "gig.json", f"tidak bisa dibaca: {exc}")]}
+            results[slug] = {"gig": {}, "issues": [_issue(FAIL, "gig.json", f"tidak bisa dibaca: {exc}")], "path": f"{gig_root}/{slug}"}
             continue
-        issues = validate_gig(gig, config, base_dir=gig_path.parent)
+        issues = validate_gig(gig, config, base_dir=product_dir)
         if str(gig.get("slug") or "") != slug:
             issues.append(_issue(FAIL, "slug", f"slug di gig.json ({gig.get('slug')}) beda dengan nama folder ({slug})"))
-        results[slug] = {"gig": gig, "issues": issues}
+        expected = STATUS_FOLDER.get(gig.get("status"))
+        if expected and expected != gig_root:
+            issues.append(_issue(WARN, "status", f"status '{gig.get('status')}' sebaiknya berada di {expected}/ (sekarang {gig_root}/)"))
+        results[slug] = {"gig": gig, "issues": issues, "path": f"{gig_root}/{slug}"}
     return results
 
 
@@ -203,8 +207,8 @@ def worst_level(issues: list[dict]) -> str:
 
 def format_table(results: dict[str, dict]) -> str:
     if not results:
-        return "Belum ada produk di products/. Tambah brief lewat scripts/new_product.py."
-    lines = ["| Produk | Status | Harga (USD) | Validasi |", "| --- | --- | --- | --- |"]
+        return "Belum ada Gig di gigs/. Tambah ide lewat scripts/new_product.py."
+    lines = ["| Gig | Status | Lokasi | Harga (USD) | Validasi |", "| --- | --- | --- | --- | --- |"]
     for slug, entry in sorted(results.items()):
         gig = entry["gig"]
         prices = [
@@ -213,7 +217,7 @@ def format_table(results: dict[str, dict]) -> str:
             if isinstance(pkg, dict) and pkg.get("price_usd")
         ]
         lines.append(
-            f"| {slug} | {gig.get('status', '-')} | {', '.join(prices) or '-'} | {worst_level(entry['issues'])} |"
+            f"| {slug} | {gig.get('status', '-')} | {entry.get('path', '-')} | {', '.join(prices) or '-'} | {worst_level(entry['issues'])} |"
         )
     return "\n".join(lines)
 

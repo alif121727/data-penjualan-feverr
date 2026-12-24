@@ -1,0 +1,411 @@
+{
+  "topic": "website-umkm",
+  "category_focus": "Website Development",
+  "brief": "build a responsive company profile website for a small business",
+  "collected_at": "2026-12-24T14:39:10+00:00",
+  "source": "Fiverr MCP: find_freelancers + get_freelancer_overview (data publik)",
+  "sellers": [
+    {
+      "username": "topdevtek",
+      "reviews": {
+        "average": 4.8,
+        "total": 26,
+        "communication": 4.8,
+        "quality": 4.9,
+        "value": 4.6
+      },
+      "gigs": [
+        {
+          "title": "compile wowonder timeline and messenger android apps",
+          "slug": "compile-wowonder-timeline-and-messenger-android-apps",
+          "category": "Mobile App Development",
+          "starting_price_usd": 220.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "setup wowonder the ultimate PHP social network platform",
+          "slug": "setup-wowonder-the-ultimate-php-social-network-platform",
+          "category": "Software Development",
+          "starting_price_usd": 120.0,
+          "rating": 5,
+          "rating_count": 7
+        },
+        {
+          "title": "compile wowonder timeline and messenger apps",
+          "slug": "compile-wowonder-timeline-and-messenger-ios-apps",
+          "category": "Mobile App Development",
+          "starting_price_usd": 100.0,
+          "rating": 3,
+          "rating_count": 4
+        },
+        {
+          "title": "compile wowonder combined chat and timeline android application",
+          "slug": "compile-wowonder-combined-chat-and-timeline-android-application",
+          "category": "Mobile App Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "setup,manage and troubleshoot your cpanel plesk vps server",
+          "slug": "setup-manage-and-troubleshoot-your-cpanel-plesk-dedicated-and-vps-server",
+          "category": "Support & IT",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "create corporate and company website",
+          "slug": "create-corporate-and-company-website",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "install any codecanyon and themeforest source codes scripts",
+          "slug": "install-any-codecanyon-and-themeforest-script",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 4.8,
+          "rating_count": 6
+        },
+        {
+          "title": "install and configure colibriplus",
+          "slug": "install-and-configure-colibriplus",
+          "category": "Website Maintenance",
+          "starting_price_usd": 120.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "develop custom android ios apps websites web3 solutions and deploy servers",
+          "slug": "develop-custom-android-ios-apps-websites-web3-solutions-and-deploy-servers",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "install, customize, fix bugs, and build apps for sngine",
+          "slug": "install-customize-fix-bugs-and-build-apps-for-sngine",
+          "category": "Software Development",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "adreesbasheer",
+      "reviews": {
+        "average": 5,
+        "total": 279,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "fix wordpress issues, bugs, woocommerce errors, elementor, and wpbakery issues",
+          "slug": "fix-html-css-javascript-and-wordpress-errors",
+          "category": "Website Maintenance",
+          "starting_price_usd": 20.0,
+          "rating": 5,
+          "rating_count": 237
+        },
+        {
+          "title": "build a custom business website for your company",
+          "slug": "develop-a-professional-website-for-your-business",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 26
+        }
+      ]
+    },
+    {
+      "username": "talha130",
+      "reviews": {
+        "average": 5,
+        "total": 62,
+        "communication": 4.9,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "build a responsive wordpress website for your small business",
+          "slug": "build-responsive-wordpress-website-design",
+          "category": "Website Development",
+          "starting_price_usd": 125.0,
+          "rating": 4.9,
+          "rating_count": 46
+        },
+        {
+          "title": "build a wordpress ecommerce store with woocommerce",
+          "slug": "create-and-recreate-responsive-wordpress-website",
+          "category": "Website Development",
+          "starting_price_usd": 125.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "provide monthly local SEO and on page optimization for your website",
+          "slug": "do-monthly-local-seo-service-for-website-rankings",
+          "category": "Search Engine Optimization (SEO)",
+          "starting_price_usd": 150.0,
+          "rating": 5,
+          "rating_count": 5
+        },
+        {
+          "title": "design or redesign a website for your construction company",
+          "slug": "design-construction-website-roofing-website-logistics-website-trucking-website",
+          "category": "Website Development",
+          "starting_price_usd": 80.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "help set up and approve your walmart marketplace seller account",
+          "slug": "create-or-approve-walmart-seller-account-manage-your-walmart-account",
+          "category": "E-Commerce Management",
+          "starting_price_usd": 150.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "design a business website for your walmart marketplace application",
+          "slug": "design-or-redesign-professional-website-for-walmart-marketplace-approval",
+          "category": "Website Development",
+          "starting_price_usd": 200.0,
+          "rating": 5,
+          "rating_count": 5
+        },
+        {
+          "title": "manage walmart marketplace listings and orders as your virtual assistant",
+          "slug": "be-your-walmart-expert-for-dropshipping-wfs-fbm-as-virtual-assistant",
+          "category": "E-Commerce Management",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build a wordpress real estate website with idx mls integration",
+          "slug": "design-or-redesign-professional-real-estate-website-in-wordpress-with-idx-mls",
+          "category": "Website Development",
+          "starting_price_usd": 120.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "design a wordpress website for your medical or dental practice",
+          "slug": "design-healthcare-website-dental-website-and-medical-website",
+          "category": "Website Development",
+          "starting_price_usd": 85.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "design a responsive wordpress website for your law firm",
+          "slug": "design-seo-friendly-and-responsive-lawyer-attorney-and-law-firm-website",
+          "category": "Website Development",
+          "starting_price_usd": 130.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "joseph_techhhhh",
+      "reviews": {
+        "average": 5,
+        "total": 33,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "build shopify store design shopify website design shopify store website redesign",
+          "slug": "build-shopify-website-design-shopify-store-design-shopify-website-store-redesign",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 7
+        },
+        {
+          "title": "cleaning service website booking koala website house cleaning office cleaning",
+          "slug": "build-cleaning-service-website-with-bookingkoala-integration",
+          "category": "Website Design",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 7
+        },
+        {
+          "title": "build basic website startup website small business website company website",
+          "slug": "basic-website-simple-startup-small-business-wordpress-website-company-website",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 13
+        },
+        {
+          "title": "build gohighlevel website gohighlevel landing page gohighlevel sales funnel",
+          "slug": "build-gohighlevel-website-gohighlevel-landing-page-gohighlevel-sales-funnel",
+          "category": "Email Marketing",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do kajabi website design kajabi landing page kajabi online course website kajabi",
+          "slug": "do-kajabi-website-design-kajabi-landing-page-kajabi-online-course-website-kajabi",
+          "category": "Website Design",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "copy clone convert hostinger ai, replit, durable, lovable or wix to wordpress",
+          "slug": "migrate-wordpress-wix-woocommerce-website-to-shopify-shopify-migration-pro",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build ai mobile app development ai mobile app ai app developer flutter developer",
+          "slug": "build-ai-mobile-app-development-ai-mobile-app-ai-app-developer-flutter-developer",
+          "category": "AI Development",
+          "starting_price_usd": 250.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build mobile app development app developer flutter react native ai app creation",
+          "slug": "build-mobile-app-development-app-developer-flutter-react-native-ai-app-creation",
+          "category": "Mobile App Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "3d pixar style ai animation video ai storytelling 3d ai cartoon disney animation",
+          "slug": "3d-pixar-style-ai-animation-video-ai-storytelling-3d-ai-cartoon-disney-animation-1842",
+          "category": "Video Art Creation",
+          "starting_price_usd": 25.0,
+          "rating": 5,
+          "rating_count": 5
+        }
+      ]
+    },
+    {
+      "username": "freshlytechh",
+      "reviews": {
+        "average": 4.9,
+        "total": 79,
+        "communication": 5,
+        "quality": 4.9,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "meme coin website memecoin website meme coin website crypto meme pepe website",
+          "slug": "meme-coin-website-memecoin-website-meme-coin-website-crypto-meme-pepe-website",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 4
+        },
+        {
+          "title": "design recruitment website job portal job board recruitment agency website",
+          "slug": "design-recruitment-website-job-portal-job-board-recruitment-agency-website",
+          "category": "Website Design",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 3
+        },
+        {
+          "title": "cleaning service website with booking koala, booking koala website bookingkoala",
+          "slug": "cleaning-service-website-with-booking-koala-booking-koala-website-bookingkoala",
+          "category": "Website Design",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 23
+        },
+        {
+          "title": "wordpress website on bluehost siteground hostinger godaddy hostgator namecheap",
+          "slug": "wordpress-website-on-bluehost-siteground-hostinger-godaddy-hostgator-namecheap",
+          "category": "Website Maintenance",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 10
+        },
+        {
+          "title": "gohighlevel website ghl sales funnel a2p 10dlc gohighlevel n8n automation expert",
+          "slug": "build-gohighlevel-website-gohighlevel-landing-page-sales-funnel-a2p-10dlc-expert",
+          "category": "Email Marketing",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 11
+        },
+        {
+          "title": "build basic website startup website small business website company website",
+          "slug": "build-basic-website-startup-website-small-business-website-company-website",
+          "category": "Website Design",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 24
+        },
+        {
+          "title": "build ai agents ai automation n8n workflow zapier automation make com vapi ai",
+          "slug": "build-ai-agents-ai-automation-n8n-workflow-zapier-automation-make-com-vapi-ai",
+          "category": "Software Development",
+          "starting_price_usd": 25.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "wix clone, fix wix, wix migration, wix mobile responsive, wix update, wix SEO",
+          "slug": "wix-clone-fix-wix-wix-migration-wix-mobile-responsive-wix-update-wix-seo",
+          "category": "Website Design",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "build mobile app development app developer flutter react native ai app creation",
+          "slug": "build-mobile-app-development-app-developer-flutter-react-native-ai-app-creation",
+          "category": "Mobile App Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 1
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "sellers": 5,
+    "gigs": 40,
+    "price_min_usd": 20.0,
+    "price_median_usd": 82.5,
+    "price_max_usd": 250.0,
+    "median_reviews": 62,
+    "average_rating": 4.94,
+    "categories": {
+      "Website Development": 11,
+      "Website Maintenance": 6,
+      "Website Design": 6,
+      "Mobile App Development": 5,
+      "Software Development": 4,
+      "E-Commerce Management": 2,
+      "Email Marketing": 2,
+      "Support & IT": 1,
+      "Search Engine Optimization (SEO)": 1,
+      "AI Development": 1,
+      "Video Art Creation": 1
+    }
+  }
+}

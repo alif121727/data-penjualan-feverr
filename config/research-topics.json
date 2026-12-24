@@ -1,0 +1,35 @@
+{
+  "note": "Topik riset pasar. Tiap topik dijalankan lewat Fiverr MCP (find_freelancers + get_freelancer_overview). Data yang tersimpan adalah data publik dari Fiverr, bukan scraping.",
+  "topics": [
+    {
+      "slug": "website-umkm",
+      "brief": "build a responsive company profile website for a small business",
+      "category_focus": "Website Development"
+    },
+    {
+      "slug": "dashboard-admin",
+      "brief": "build an admin dashboard web app with login, charts, and data tables",
+      "category_focus": "Programming & Tech"
+    },
+    {
+      "slug": "otomasi-excel-python",
+      "brief": "automate excel spreadsheet reports with python script",
+      "category_focus": "Programming & Tech / Data"
+    },
+    {
+      "slug": "ui-ux-landing-page",
+      "brief": "design a modern landing page ui in figma",
+      "category_focus": "Graphics & Design / UI UX"
+    },
+    {
+      "slug": "game-godot",
+      "brief": "develop a 2d game prototype in godot engine",
+      "category_focus": "Programming & Tech / Game Development"
+    },
+    {
+      "slug": "bug-fixing-web",
+      "brief": "fix bugs and errors in existing javascript react website",
+      "category_focus": "Programming & Tech / Bug Fixing"
+    }
+  ]
+}

@@ -1,92 +1,86 @@
-# data-penjualan-feverr
+# data-penjualan-feverr — ALIF DIGITAL STUDIO × Fiverr
 
-Repo privat untuk menyiapkan dan memantau produk digital yang dijual di **Fiverr**.
-Isinya: brief produk, paket listing siap tempel, gambar Gig, data inbox/order,
-dan laporan.
+Repo privat untuk menjalankan bisnis jasa digital di **Fiverr**: riset pasar, portofolio,
+draft Gig, data inbox/order, dan laporan operasional.
 
-## Status koneksi Fiverr
+Pemilik: `alif121727`. Bahasa materi: Indonesia. Mata uang listing: USD.
 
-Server MCP resmi Fiverr: `https://mcp.fiverr.com/mcp` (transport HTTP).
+## Mulai di sini
 
-- Koneksi anonim **sudah aktif**: 23-25 tool terbaca (cari freelancer, lihat profil,
-  daftar Gig dan review seller).
-- Tool yang butuh login (`list_conversations`, `list_orders`, `send_message`, dst.)
-  menjawab `Authentication required` selama belum ada login Fiverr (OAuth).
-- Login dilakukan pemilik akun lewat OpenHands: **Settings > MCP servers / Integrations >
-  Fiverr > Connect**, di browser yang sudah login Fiverr. Setelah itu jalankan
-  `python3 scripts/sync_fiverr.py`; inbox dan order akan ikut tersimpan.
-- Server Fiverr MCP **tidak punya tool untuk membuat, mengubah, atau menerbitkan Gig**.
-  Publikasi Gig tetap manual di dashboard Fiverr; repo ini yang menyiapkan semua
-  materi (judul, deskripsi, tag, harga paket, requirements, FAQ, gambar).
+| Dokumen | Isi |
+| --- | --- |
+| `AUDIT-REPORT.md` | Hasil audit lingkungan (Phase 0) |
+| `BUSINESS_PROFILE.md` | Identitas, palet warna, layanan yang dijual, batasan |
+| `BUSINESS_STRATEGY.md` | Sasaran 4 minggu + aturan produksi |
+| `GIG-CATALOG.md` | Status setiap Gig dan antrean berikutnya |
+| `docs/integrations/fiverr.md` | Kemampuan & batas Fiverr MCP |
+| `reports/market-research/` | Laporan riset pasar (data publik Fiverr) |
+| `reports/quality/` | Laporan QA per Gig |
+| `reports/summary.md` | Ringkasan otomatis: koneksi, katalog, inbox/order |
 
 ## Struktur
 
 ```
-config/fiverr.json          batas karakter/harga, daftar tool, status produk
-templates/brief.md          formulir brief produk (diisi pemilik)
-templates/gig.json          kerangka listing
-products/index.json         daftar produk di repo
-products/<slug>/brief.md    detail produk dari pemilik
-products/<slug>/gig.json    listing final (sumber kebenaran)
-products/<slug>/listing.md  teks siap tempel ke editor Gig (hasil build)
-products/<slug>/listing.json ringkasan mesin: harga, jumlah karakter, hasil validasi
-products/<slug>/assets/     cover 1280x769 + thumbnail 550x370
-inbox/                      tempat menaruh brief baru sebelum diproses
-data/inbox.json             percakapan Fiverr (perlu login)
-data/orders.json            order sebagai pembeli (perlu login)
-data/sync-status.json       status koneksi tiap kali sync
-reports/summary.md          ringkasan katalog + koneksi + aksi berikutnya
-examples/                   satu contoh lengkap sebagai referensi format
-tests/                      tes unit (35 tes, tanpa jaringan keluar)
+config/fiverr.json            batas karakter/harga, daftar tool, status
+config/research-topics.json   topik riset pasar
+templates/                    brief, gig.json, struktur deskripsi, pesan, delivery
+inbox/                        brief produk baru dari pemilik
+research/trends|competitors|opportunities/   hasil riset (raw + skor)
+gigs/drafts|approved|published/<slug>/       draft -> siap -> tayang
+gigs/index.json               daftar Gig
+portfolio/websites|dashboards|ui-ux|automation|games/   proyek bukti kerja
+client-projects/              proyek pesanan klien (per ID)
+reports/{daily,weekly,monthly,quality,market-research}/
+docs/                         checklist kualitas + dokumentasi integrasi
+data/                         hasil sync Fiverr (inbox, order, status)
+archive/                      materi yang sudah tidak dipakai
+scripts/  tests/
 ```
 
-## Alur menambah produk
+## Alur membuat Gig
 
 ```bash
-python3 scripts/new_product.py --slug generator-slip-gaji --title "Generator Slip Gaji Otomatis"
-# isi products/generator-slip-gaji/brief.md, lalu lengkapi gig.json
-python3 scripts/validate_gigs.py --slug generator-slip-gaji
-python3 scripts/build_listing.py --slug generator-slip-gaji
-python3 scripts/make_gig_image.py --slug generator-slip-gaji \
-  --eyebrow 'ALAT EXCEL' --title 'Generator Slip Gaji Otomatis' \
-  --bullet 'Hitung gaji dan potongan otomatis' --price 'Mulai $19'
-python3 scripts/sync_fiverr.py
+python3 scripts/new_product.py --slug <slug> --title "<judul>"
+# isi gigs/drafts/<slug>/brief.md, lengkapi gigs/drafts/<slug>/gig.json
+python3 scripts/validate_gigs.py --slug <slug>          # harus OK
+python3 scripts/build_listing.py --slug <slug>          # listing.md siap tempel
+python3 scripts/make_gig_image.py --slug <slug> --eyebrow '...' --title '...' \
+  --bullet '...' --price 'Mulai $25'
+python3 scripts/promote_gig.py --slug <slug> --to ready  # pindah ke gigs/approved
 ```
 
-Brief bisa juga ditaruh dulu di `inbox/<nama>.md`, lalu
-`python3 scripts/new_product.py --slug <slug> --title "<judul>" --brief inbox/<nama>.md`.
+Publikasi Gig dilakukan **manual** oleh pemilik di dashboard Fiverr; setelah tayang:
+
+```bash
+python3 scripts/promote_gig.py --slug <slug> --to live
+```
 
 ## Skrip
 
 | Skrip | Fungsi |
 | --- | --- |
 | `scripts/fiverr_mcp.py` | Klien MCP stdlib: `doctor`, `tools`, `call <tool> '<json>'` |
-| `scripts/sync_fiverr.py` | Tarik inbox/order lewat MCP, tulis `data/` + `reports/summary.md` |
-| `scripts/new_product.py` | Buat kerangka `products/<slug>/` dan daftarkan di `index.json` |
-| `scripts/validate_gigs.py` | Cek judul, deskripsi, tag, paket, harga, FAQ, requirements, gambar |
+| `scripts/sync_fiverr.py` | Tarik inbox/order, tulis `data/` + `reports/summary.md` |
+| `scripts/market_research.py` | Riset pasar via MCP → `research/opportunities/` |
+| `scripts/score_opportunities.py` | Skor kelayakan peluang (bobot tetap) |
+| `scripts/new_product.py` | Scaffold Gig baru dari template |
+| `scripts/validate_gigs.py` | Validasi judul/deskripsi/tag/paket/FAQ/gambar |
 | `scripts/build_listing.py` | Hasilkan `listing.md` + `listing.json` |
-| `scripts/make_gig_image.py` | Render cover 1280x769 dan thumbnail 550x370 via Chromium |
-
-Contoh cepat memanggil Fiverr MCP:
-
-```bash
-python3 scripts/fiverr_mcp.py doctor
-python3 scripts/fiverr_mcp.py call find_freelancers '{"query":"excel macro"}'
-```
-
-Token OAuth opsional: `--token` atau env `FIVERR_ACCESS_TOKEN`. Token tidak pernah
-ditulis ke file atau laporan.
+| `scripts/make_gig_image.py` | Render cover 1280x769 + thumb 550x370 (Chromium) |
+| `scripts/promote_gig.py` | Pindah Gig antar status, tolak bila masih FAIL |
+| `scripts/gig_paths.py` | Lokasi Gig, katalog, baca/tulis `gig.json` |
 
 ## Tes
 
 ```bash
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests                                      # 50 tes repo
+python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 tes portofolio
 ```
 
-## Aturan data
+## Batasan keras
 
-- Repo ini privat karena `data/inbox.json` dan `data/orders.json` bisa memuat nama,
-  username, dan isi percakapan pembeli. Jangan pernah membuat repo ini publik atau
-  menyalin isinya ke tempat publik.
-- `data/` dihasilkan skrip; jangan diedit manual.
-- Jangan menyimpan token, cookie, atau kredensial di repo.
+- Fiverr MCP hanya bisa **membaca**; tidak ada tool membuat/mengubah/menerbitkan Gig.
+- Login Fiverr (OAuth) harus diselesaikan pemilik; tanpa itu inbox/order kosong.
+- `www.fiverr.com` diblokir dari sandbox (403) → riset memakai MCP, bukan scraping.
+- Tidak ada `zip`/`unzip` di image; pakai modul `zipfile` Python.
+- Repo wajib privat: `data/inbox.json` dan `data/orders.json` dapat memuat data pembeli.

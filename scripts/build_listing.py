@@ -1,8 +1,8 @@
-"""Bangun paket listing siap-tempel dari products/<slug>/gig.json.
+"""Bangun paket listing siap-tempel dari gigs/<status>/<slug>/gig.json.
 
-Hasil per produk:
-  products/<slug>/listing.md   ringkasan teks siap copy-paste ke editor Gig
-  products/<slug>/listing.json data terstruktur untuk dipakai skrip lain
+Hasil per Gig (ditulis di folder yang sama dengan gig.json):
+  listing.md    teks siap copy-paste ke editor Gig
+  listing.json  data terstruktur untuk dipakai skrip lain
 
     python3 scripts/build_listing.py --slug generator-slip-gaji
     python3 scripts/build_listing.py --all
@@ -169,8 +169,10 @@ def build_listing_payload(gig: dict, issues: list[dict] | None = None) -> dict:
     }
 
 
-def write_listing(root: Path, slug: str, gig: dict, issues: list[dict], config: dict) -> dict:
-    product_dir = root / "products" / slug
+def write_listing(root: Path, entry: dict, config: dict) -> dict:
+    product_dir = root / entry["path"]
+    gig = entry["gig"]
+    issues = entry["issues"]
     markdown_path = product_dir / "listing.md"
     json_path = product_dir / "listing.json"
     markdown_path.write_text(build_listing_markdown(gig, config, issues), encoding="utf-8")
@@ -192,18 +194,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.slug:
         if args.slug not in results:
-            print(f"Produk '{args.slug}' tidak ditemukan di {root / 'products'}", file=sys.stderr)
+            print(f"Gig '{args.slug}' tidak ditemukan di {root / 'gigs'}", file=sys.stderr)
             return 1
         targets = {args.slug: results[args.slug]}
     elif args.all or len(results) == 1:
         targets = results
     else:
-        print("Pilih --slug <slug> atau --all untuk semua produk.", file=sys.stderr)
+        print("Pilih --slug <slug> atau --all untuk semua Gig.", file=sys.stderr)
         print(format_table(results))
         return 1
 
     for slug, entry in targets.items():
-        written = write_listing(root, slug, entry["gig"], entry["issues"], config)
+        written = write_listing(root, entry, config)
         print(f"{slug}: listing.md + listing.json ditulis (validasi {written['validation']})")
     return 0
 

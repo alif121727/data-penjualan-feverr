@@ -108,11 +108,12 @@ class ValidateAllTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "config").mkdir()
+            (root / "gigs" / "drafts").mkdir(parents=True)
             (root / "config" / "fiverr.json").write_text(json.dumps(load_config()), encoding="utf-8")
-            good = root / "products" / "produk-a"
-            good.mkdir(parents=True)
+            good = root / "gigs" / "drafts" / "produk-a"
+            good.mkdir(parents=True, exist_ok=True)
             (good / "gig.json").write_text(json.dumps(sample_gig(slug="produk-b")), encoding="utf-8")
-            broken = root / "products" / "produk-c"
+            broken = root / "gigs" / "drafts" / "produk-c"
             broken.mkdir(parents=True)
             (broken / "gig.json").write_text("{bukan json", encoding="utf-8")
 

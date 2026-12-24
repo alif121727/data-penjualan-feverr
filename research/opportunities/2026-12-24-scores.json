@@ -1,0 +1,49 @@
+{
+  "assessed_at": "2026-12-24",
+  "basis": "research/opportunities/raw/2026-12-24-*.json (Fiverr MCP, data publik)",
+  "scale": "skor 0-100 per faktor; faktor risk = skor risiko (100 berarti risiko sangat rendah)",
+  "opportunities": [
+    {
+      "slug": "otomasi-excel-python",
+      "name": "Otomasi laporan Excel dengan skrip Python",
+      "scores": {"demand": 88, "competition": 62, "capability": 92, "margin": 52, "speed": 88, "differentiation": 78, "risk": 78},
+      "evidence": "5 seller / 43 Gig, harga awal $5-$200, median $40, median review 154 dan rating rata-rata 4.86 (pesanan banyak, harga rata-rata rendah).",
+      "notes": "Permintaan jelas dan berulang; keunggulan yang bisa dijual: dokumentasi Bahasa Indonesia, hasil rapi, batas revisi tegas."
+    },
+    {
+      "slug": "website-umkm",
+      "name": "Website company profile UMKM responsif",
+      "scores": {"demand": 85, "competition": 45, "capability": 88, "margin": 74, "speed": 62, "differentiation": 58, "risk": 60},
+      "evidence": "5 seller / 40 Gig, harga $20-$250 median $82.5, median review 62, rating rata-rata 4.94 (persaingan keras, kualitas tinggi).",
+      "notes": "Nilai transaksi lebih besar tetapi seller lama sangat mapan di rating dan jumlah review."
+    },
+    {
+      "slug": "dashboard-admin",
+      "name": "Dashboard admin / panel data berbasis web",
+      "scores": {"demand": 78, "competition": 58, "capability": 80, "margin": 82, "speed": 55, "differentiation": 76, "risk": 45},
+      "evidence": "5 seller / 36 Gig, harga $20-$1500 median $90, median review 28 (permintaan menengah, tiket besar).",
+      "notes": "Cocok untuk paket bertingkat, tetapi risiko revisi dan lingkup membengkak paling tinggi."
+    },
+    {
+      "slug": "bug-fixing-web",
+      "name": "Perbaikan bug website JavaScript/React",
+      "scores": {"demand": 80, "competition": 50, "capability": 82, "margin": 66, "speed": 82, "differentiation": 40, "risk": 58},
+      "evidence": "5 seller / 33 Gig, harga $20-$250 median $75, median review 62.",
+      "notes": "Cepat dikerjakan tetapi sulit diferensiasi dan rawan masalah di luar kendali (kode klien)."
+    },
+    {
+      "slug": "ui-ux-landing-page",
+      "name": "Desain UI landing page",
+      "scores": {"demand": 82, "competition": 42, "capability": 55, "margin": 70, "speed": 60, "differentiation": 50, "risk": 55},
+      "evidence": "5 seller / 36 Gig, harga $5-$1495 median $75, median review 160.",
+      "notes": "Kemampuan desain visual bukan kekuatan utama; butuh investasi portofolio desain."
+    },
+    {
+      "slug": "game-godot",
+      "name": "Prototipe game 2D Godot",
+      "scores": {"demand": 55, "competition": 72, "capability": 68, "margin": 40, "speed": 35, "differentiation": 82, "risk": 30},
+      "evidence": "5 seller / 13 Gig, harga $5-$150 median $30, rating rata-rata 4.86 (pasokan paling sedikit, tiket paling kecil).",
+      "notes": "Niche menarik, tetapi harga rendah dan waktu pengerjaan paling lama; risiko lingkup tinggi."
+    }
+  ]
+}

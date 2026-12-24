@@ -1,0 +1,447 @@
+{
+  "topic": "otomasi-excel-python",
+  "category_focus": "Programming & Tech / Data",
+  "brief": "automate excel spreadsheet reports with python script",
+  "collected_at": "2026-12-24T14:39:23+00:00",
+  "source": "Fiverr MCP: find_freelancers + get_freelancer_overview (data publik)",
+  "sellers": [
+    {
+      "username": "ricardotrejo598",
+      "reviews": {
+        "average": 5,
+        "total": 18,
+        "communication": 4.9,
+        "quality": 5,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "build microsoft fabric etl pipelines and lakehouses as a certified engineer",
+          "slug": "do-etl-microsoft-fabric-pipelines-and-notebooks",
+          "category": "Data Engineering",
+          "starting_price_usd": 110.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "build and optimize microsoft power automate flows for your business",
+          "slug": "create-power-complex-automate-flows-for-recurrent-tasks",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 6
+        },
+        {
+          "title": "design azure and power platform solution architecture for your project",
+          "slug": "provide-solutions-architecture-review-for-power-platform",
+          "category": "Software Development",
+          "starting_price_usd": 150.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build python automation scripts, bots and ai agents for repetitive tasks",
+          "slug": "automate-your-tasks-and-build-custom-python-scripts",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "develop a custom wordpress plugin with rest api or crm integration",
+          "slug": "develop-a-custom-wordpress-plugin-for-your-business-needs",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "fix broken power automate flows and build approval workflows",
+          "slug": "fix-power-automate-flows-and-build-approval-workflows",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "automate sharepoint workflows and approvals with power automate",
+          "slug": "automate-sharepoint-and-microsoft-365-workflows",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": 4.3,
+          "rating_count": 1
+        },
+        {
+          "title": "automate excel reports and data cleanup with python",
+          "slug": "automate-excel-reports-and-data-cleanup-with-python",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build python api integrations and automated data sync",
+          "slug": "build-python-api-integrations-and-data-sync-scripts",
+          "category": "Software Development",
+          "starting_price_usd": 120.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "build azure logic apps, azure functions and api integrations",
+          "slug": "build-azure-logic-apps-and-api-integrations-for-your-business",
+          "category": "Software Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "nachtigal4",
+      "reviews": {
+        "average": 4.7,
+        "total": 522,
+        "communication": 4.7,
+        "quality": 4.7,
+        "value": 4.7
+      },
+      "gigs": [
+        {
+          "title": "do any photoshop editing and manipulation",
+          "slug": "do-any-photoshop-work-within-a-day",
+          "category": "Image Editing",
+          "starting_price_usd": 30.0,
+          "rating": 4,
+          "rating_count": 9
+        },
+        {
+          "title": "do your python programming projects and tasks",
+          "slug": "write-a-python-script",
+          "category": "Software Development",
+          "starting_price_usd": 200.0,
+          "rating": 4.8,
+          "rating_count": 17
+        },
+        {
+          "title": "compose and produce music of any genre",
+          "slug": "compose-and-produce-music-of-any-genre",
+          "category": "Music Production",
+          "starting_price_usd": 40.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do any statistical analysis",
+          "slug": "do-any-statistical-analysis",
+          "category": "Data Analytics",
+          "starting_price_usd": 60.0,
+          "rating": 4.7,
+          "rating_count": 14
+        },
+        {
+          "title": "translate english to slovene or slovene to english",
+          "slug": "translate-anything-from-english-to-slovene",
+          "category": "Translation",
+          "starting_price_usd": 5.0,
+          "rating": 4.8,
+          "rating_count": 184
+        },
+        {
+          "title": "help you with your math problem",
+          "slug": "help-you-with-your-math-problem",
+          "category": "Online Tutoring",
+          "starting_price_usd": 30.0,
+          "rating": 4.8,
+          "rating_count": 17
+        },
+        {
+          "title": "tutor you in data science",
+          "slug": "tutor-you-in-data-science",
+          "category": "Online Coding Lessons",
+          "starting_price_usd": 90.0,
+          "rating": 5,
+          "rating_count": 56
+        },
+        {
+          "title": "design amazing and modern bar or restaurant menu",
+          "slug": "design-amazing-and-modern-bar-or-restaurant-menu",
+          "category": "Menu Design",
+          "starting_price_usd": 40.0,
+          "rating": 4.4,
+          "rating_count": 8
+        },
+        {
+          "title": "design a modern business logo",
+          "slug": "design-a-modern-business-logo",
+          "category": "Logo Design",
+          "starting_price_usd": 30.0,
+          "rating": 4.8,
+          "rating_count": 2
+        },
+        {
+          "title": "design amazing flyer, poster or brochure",
+          "slug": "design-amazing-flyer-poster-or-brochure",
+          "category": "Flyer Design",
+          "starting_price_usd": 20.0,
+          "rating": 4,
+          "rating_count": 6
+        }
+      ]
+    },
+    {
+      "username": "inzamamfs",
+      "reviews": {
+        "average": 4.7,
+        "total": 154,
+        "communication": 4.7,
+        "quality": 4.7,
+        "value": 4.7
+      },
+      "gigs": [
+        {
+          "title": "do data cleaning, deduplication, and merging of CRM, excel, and CSV files",
+          "slug": "data-cleaning-data-analysis-and-data-visualization-on-excel",
+          "category": "Data Cleaning",
+          "starting_price_usd": 50.0,
+          "rating": 4.7,
+          "rating_count": 93
+        },
+        {
+          "title": "do excel automation with macros, vba and google apps script",
+          "slug": "help-with-formulas-pivot-table-charts-and-templates-on-excel-and-google-sheet",
+          "category": "Data Processing",
+          "starting_price_usd": 30.0,
+          "rating": 4.9,
+          "rating_count": 37
+        },
+        {
+          "title": "do web scraping and data extraction from javascript heavy sites",
+          "slug": "do-web-scraping-data-extraction-and-data-collection-for-any-website",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": 4.6,
+          "rating_count": 24
+        },
+        {
+          "title": "do google map scraping for local business leads with verified emails",
+          "slug": "scrape-google-maps-business-leads-with-emails-and-phone-numbers",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do b2b lead generation and build a verified prospect list",
+          "slug": "build-a-targeted-b2b-contact-list-with-verified-business-emails",
+          "category": "Lead Generation",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do bulk product upload to shopify or woocommerce from supplier catalogs",
+          "slug": "do-bulk-product-upload-to-shopify-or-woocomerce-from-supplier-catalogs",
+          "category": "E-Commerce Management",
+          "starting_price_usd": 50.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "design, redesign, or develop a wordpress website or woocommerce store",
+          "slug": "build-a-woocommerce-website-or-online-store-in-wordpress",
+          "category": "Website Development",
+          "starting_price_usd": 200.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build a modern small business website or landing page using ai",
+          "slug": "build-a-modern-small-business-website-or-landing-page-using-ai",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build a shopify store with products uploaded and ready to sell",
+          "slug": "build-a-shopify-store-with-products-uploaded-and-ready-to-sell",
+          "category": "Website Development",
+          "starting_price_usd": 200.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "ansakhan318",
+      "reviews": {
+        "average": 5,
+        "total": 10,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "setup, clean and manage your quickbooks, xero or odoo and enterprise accounting",
+          "slug": "do-professional-bookkeeping-in-quickbooks-xero-or-odoo",
+          "category": "Accounting",
+          "starting_price_usd": 25.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "automate your corporate financial workflows and API integrations with python",
+          "slug": "automate-your-financial-data-processing-by-using-python",
+          "category": "Software Development",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 9
+        },
+        {
+          "title": "write high converting SEO b2b fintech finance and blockchain content",
+          "slug": "write-seo-finance-articles-blogs-and-business-content",
+          "category": "Articles & Blog Posts",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "write professional finance case studies, acadmic research reports or assignment",
+          "slug": "help-with-finance-case-studies-acadmic-research-and-assignment",
+          "category": "Accounting",
+          "starting_price_usd": 20.0,
+          "rating": 5,
+          "rating_count": 1
+        }
+      ]
+    },
+    {
+      "username": "shahneel93",
+      "reviews": {
+        "average": 4.9,
+        "total": 613,
+        "communication": 5,
+        "quality": 4.9,
+        "value": 4.9
+      },
+      "gigs": [
+        {
+          "title": "design professional word templates, reports and fillable documents",
+          "slug": "do-appealing-technical-writing-charts-tables-other-documentations-on-the-go",
+          "category": "Technical Writing",
+          "starting_price_usd": 20.0,
+          "rating": 4.9,
+          "rating_count": 56
+        },
+        {
+          "title": "fix broken excel formulas, errors and slow spreadsheets",
+          "slug": "do-vlookup-and-add-pivot-tables-on-your-excel-spreadsheets",
+          "category": "Data Processing",
+          "starting_price_usd": 15.0,
+          "rating": 4.9,
+          "rating_count": 54
+        },
+        {
+          "title": "create interactive and professional dashboards in power bi from your excel data",
+          "slug": "create-interactive-dashboards-and-reports-in-microsoft-excel",
+          "category": "Data Visualization",
+          "starting_price_usd": 20.0,
+          "rating": 4.9,
+          "rating_count": 42
+        },
+        {
+          "title": "expertly do your excel tasks like data entry, cleaning, formula, lookup, match",
+          "slug": "expertly-manage-excel-tasks-like-data-entry-cleaning-formulas-merge-lookups",
+          "category": "Data Formatting",
+          "starting_price_usd": 15.0,
+          "rating": 4.9,
+          "rating_count": 264
+        },
+        {
+          "title": "automate your excel sheets with macro and vba",
+          "slug": "be-your-competent-virtual-assistant-for-your-excel-tasks",
+          "category": "Data Processing",
+          "starting_price_usd": 25.0,
+          "rating": 4.9,
+          "rating_count": 23
+        },
+        {
+          "title": "clean, merge and deduplicate large excel and csv file",
+          "slug": "do-your-data-processing-and-graphical-representations-in-excel-and-google-sheets",
+          "category": "Data Cleaning",
+          "starting_price_usd": 15.0,
+          "rating": 5,
+          "rating_count": 16
+        },
+        {
+          "title": "do bulk renaming of your files and folders",
+          "slug": "do-bulk-renaming-of-your-files-and-folders",
+          "category": "Support & IT",
+          "starting_price_usd": 15.0,
+          "rating": 4.8,
+          "rating_count": 2
+        },
+        {
+          "title": "create custom excel sheets with formulas, formatting, functions and graphs",
+          "slug": "create-custom-excel-sheets-with-formulas-formatting-functions-and-graphs",
+          "category": "Data Processing",
+          "starting_price_usd": 10.0,
+          "rating": 4.9,
+          "rating_count": 55
+        },
+        {
+          "title": "build an excel quote, invoice and inventory system for your business",
+          "slug": "create-professional-tables-in-excel-and-google-sheets",
+          "category": "Data Formatting",
+          "starting_price_usd": 25.0,
+          "rating": 5,
+          "rating_count": 15
+        },
+        {
+          "title": "automate reports from excel to word, pdf, powerpoint and outlook",
+          "slug": "create-professional-excel-vba-user-forms",
+          "category": "Data Processing",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 6
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "sellers": 5,
+    "gigs": 43,
+    "price_min_usd": 5.0,
+    "price_median_usd": 40.0,
+    "price_max_usd": 200.0,
+    "median_reviews": 154,
+    "average_rating": 4.86,
+    "categories": {
+      "Software Development": 11,
+      "Data Processing": 5,
+      "Website Development": 3,
+      "Data Cleaning": 2,
+      "Data Scraping": 2,
+      "Accounting": 2,
+      "Data Formatting": 2,
+      "Data Engineering": 1,
+      "Image Editing": 1,
+      "Music Production": 1,
+      "Data Analytics": 1,
+      "Translation": 1,
+      "Online Tutoring": 1,
+      "Online Coding Lessons": 1,
+      "Menu Design": 1,
+      "Logo Design": 1,
+      "Flyer Design": 1,
+      "Lead Generation": 1,
+      "E-Commerce Management": 1,
+      "Articles & Blog Posts": 1,
+      "Technical Writing": 1,
+      "Data Visualization": 1,
+      "Support & IT": 1
+    }
+  }
+}

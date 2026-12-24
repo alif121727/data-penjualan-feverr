@@ -49,8 +49,14 @@
     "thumb": "assets/gig-thumb-550x370.png"
   },
   "validation": {
-    "level": "OK",
-    "issues": []
+    "level": "WARN",
+    "issues": [
+      {
+        "level": "WARN",
+        "field": "status",
+        "message": "status 'ready' sebaiknya berada di gigs/approved/ (sekarang gigs/drafts/)"
+      }
+    ]
   },
-  "generated_at": "2026-12-24T14:30:52+00:00"
+  "generated_at": "2026-12-24T14:38:30+00:00"
 }

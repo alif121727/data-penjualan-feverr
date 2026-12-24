@@ -1,21 +1,21 @@
 {
-  "slug": "kas-usaha-web-app",
-  "status": "draft",
-  "title": "Kas Usaha Web App + PWA — pasang & sesuaikan",
-  "category": "Programming & Tech > Website Development",
+  "slug": "penggabung-pemecah-pdf",
+  "status": "ready",
+  "title": "Penggabung & Pemecah PDF — pasang & sesuaikan",
+  "category": "Programming & Tech > Scripts & Utilities",
   "tags": [
-    "web app",
-    "aplikasi web",
-    "self hosted",
     "python",
-    "dashboard"
+    "otomasi",
+    "generate pdf",
+    "dokumen",
+    "skrip python"
   ],
-  "description": "Kas Usaha Web App + PWA sudah jadi dan teruji: aplikasi web siap pasang yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- index.html , styles.css , core.js , app.js — aplikasi lengkap tanpa build step.\n- manifest.webmanifest + sw.js — PWA dan cache offline.\n- icons/ — ikon 192, 512, maskable, Apple touch, dan favicon.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $160). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+  "description": "Penggabung & Pemecah PDF sudah jadi dan teruji: alat pembuat dokumen siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- info — jumlah halaman, ukuran berkas, metadata, dan ukuran halaman.\n- gabung — gabungkan beberapa PDF sesuai urutan yang Anda tentukan.\n- --outline — buat bookmark per berkas masukan saat menggabung.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $80). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
   "packages": {
     "basic": {
       "name": "Basic",
       "description": "Paket siap pakai + pemasangan",
-      "price_usd": 55,
+      "price_usd": 25,
       "delivery_days": 3,
       "revisions": 1,
       "features": [
@@ -27,7 +27,7 @@
     "standard": {
       "name": "Standard",
       "description": "Paket + penyesuaian data kerja Anda",
-      "price_usd": 90,
+      "price_usd": 45,
       "delivery_days": 4,
       "revisions": 2,
       "features": [
@@ -39,7 +39,7 @@
     "premium": {
       "name": "Premium",
       "description": "Paket + kustomisasi lanjutan + pendampingan",
-      "price_usd": 160,
+      "price_usd": 80,
       "delivery_days": 6,
       "revisions": 4,
       "features": [
@@ -58,7 +58,7 @@
   "faq": [
     {
       "q": "Apakah ini produk baru atau alat yang sudah jadi?",
-      "a": "Ini Kas Usaha Web App + PWA, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+      "a": "Ini Penggabung & Pemecah PDF, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
     },
     {
       "q": "Data saya dikirim ke server?",
@@ -75,16 +75,16 @@
   },
   "metadata": {
     "created_at": "2026-12-24T15:18:18+00:00",
-    "updated_at": "",
-    "source": "gumroad:kas-usaha-web-app",
-    "source_url": "https://aliffadilah.gumroad.com/l/kas-usaha-web-app",
-    "gumroad_price_idr_cents": 7900000,
+    "updated_at": "2026-12-24T15:27:44+00:00",
+    "source": "gumroad:penggabung-pemecah-pdf",
+    "source_url": "https://aliffadilah.gumroad.com/l/penggabung-pemecah-pdf",
+    "gumroad_price_idr_cents": 5900000,
     "gumroad_published": true,
     "gumroad_files": [
-      "DISCLAIMER.txt",
-      "LICENSE.txt",
-      "README.md"
+      "atur_pdf.py",
+      "README.md",
+      "CARA-PAKAI.md"
     ],
-    "pricing_basis": "web-app: $90 (median riset Fiverr)"
+    "pricing_basis": "document: $45 (median riset Fiverr)"
   }
 }

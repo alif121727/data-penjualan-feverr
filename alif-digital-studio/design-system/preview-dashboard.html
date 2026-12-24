@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIF Digital Studio - Preview Dashboard</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="../components/ui.css">
+</head>
+<body>
+
+<!-- ============ BAGIAN 2: DASHBOARD (gelap) ============ -->
+<div class="shell" id="dashboard">
+  <aside class="sidebar">
+    <div class="brandmark">
+      <strong>ALIF DIGITAL</strong>
+      <span>Studio workspace</span>
+    </div>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#dashboard" aria-current="page">Overview</a>
+      <a href="#dashboard">Products</a>
+      <a href="#dashboard">Market research</a>
+      <a href="#dashboard">Client projects</a>
+      <a href="#dashboard">Documentation</a>
+    </nav>
+    <div style="margin-top: auto">
+      <span class="badge badge-ok">Sistem online</span>
+    </div>
+  </aside>
+
+  <div style="min-width: 0">
+    <div class="topbar">
+      <div class="crumbs"><span>Workspace</span><span aria-hidden="true">/</span><span>Overview</span></div>
+      <div class="row" style="gap: var(--space-3)">
+        <span class="badge badge-demo">DEMO</span>
+        <button class="btn btn-secondary btn-sm">24 Des 2026</button>
+      </div>
+    </div>
+
+    <main class="main">
+      <header>
+        <h1 style="margin-bottom: var(--space-2)">Selamat sore.</h1>
+        <p class="muted" style="margin: 0; color: var(--text-on-dark-muted)">Ringkasan studio dalam satu layar.</p>
+      </header>
+
+      <section class="grid grid-4">
+        <div class="card">
+          <span class="metric-label">Produk tayang</span>
+          <span class="data">15</span>
+          <span class="metric-foot">Sumber: katalog Gumroad, 24 Des 2026</span>
+        </div>
+        <div class="card">
+          <span class="metric-label">Gig siap review</span>
+          <span class="data">1</span>
+          <span class="metric-foot">Sumber: gigs/index.json</span>
+        </div>
+        <div class="card">
+          <span class="metric-label">Draf Gig</span>
+          <span class="data">16</span>
+          <span class="metric-foot">Sumber: gigs/drafts</span>
+        </div>
+        <div class="card">
+          <span class="metric-label">Proyek klien</span>
+          <span class="data">—</span>
+          <span class="metric-foot">Belum ada data: login Fiverr belum terbaca</span>
+        </div>
+      </section>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Produksi</h2>
+            <p class="card-note">Bukti per tahap</p>
+          </div>
+          <div class="stack">
+            <div>
+              <div class="row" style="justify-content: space-between"><span>Design system</span><span class="caption">100%</span></div>
+              <div class="progress" role="img" aria-label="Design system 100 persen"><span style="width: 100%"></span></div>
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between"><span>Dashboard</span><span class="caption">0%</span></div>
+              <div class="progress" role="img" aria-label="Dashboard 0 persen"><span style="width: 0%"></span></div>
+            </div>
+            <div>
+              <div class="row" style="justify-content: space-between"><span>Website publik</span><span class="caption">0%</span></div>
+              <div class="progress progress-gold" role="img" aria-label="Website publik 0 persen"><span style="width: 0%"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Aktivitas terakhir</h2>
+            <p class="card-note">Nyata, dari repo</p>
+          </div>
+          <ul style="list-style: none; padding: 0; margin: 0" class="stack">
+            <li class="row" style="justify-content: space-between"><span>15 Gig hasil konversi Gumroad</span><span class="badge badge-info">draf</span></li>
+            <li class="row" style="justify-content: space-between"><span>Gig otomasi laporan disetujui</span><span class="badge badge-ok">ready</span></li>
+            <li class="row" style="justify-content: space-between"><span>Phase 0 audit selesai</span><span class="badge badge-ok">selesai</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Tampilan tab dan aksi</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true">Ringkasan</button>
+          <button role="tab" aria-selected="false">Riwayat</button>
+          <button role="tab" aria-selected="false">Catatan</button>
+        </div>
+        <div class="row" style="margin-top: var(--space-4)">
+          <button class="btn btn-gold">Ajukan review</button>
+          <button class="btn btn-secondary">Ekspor JSON</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+
+</body>
+</html>

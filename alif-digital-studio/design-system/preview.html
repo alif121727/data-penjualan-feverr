@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIF Digital Studio — Preview Design System</title>
+<link rel="stylesheet" href="./tokens.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="../components/ui.css">
+</head>
+<body>
+
+<!-- ============ BAGIAN 1: PUBLIK (terang) ============ -->
+<main class="container" style="padding-block: var(--space-8)">
+
+  <header style="margin-bottom: var(--space-8)">
+    <p class="caption" style="letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: var(--space-3)">
+      Alat kerja digital · Indonesia
+    </p>
+    <h1 style="font-size: var(--text-display); max-width: 20ch; margin-bottom: var(--space-4)">
+      Alat kerja yang rapi, cepat dipakai.
+    </h1>
+    <p class="muted" style="max-width: 56ch">
+      Preview komponen design system ALIF Digital Studio. Semua warna, spasi, dan tipografi
+      di halaman ini berasal dari <code>design-system/tokens.css</code> — tidak ada nilai acak.
+    </p>
+    <div class="row" style="margin-top: var(--space-5)">
+      <a class="btn btn-primary" href="#komponen">Lihat komponen</a>
+      <a class="btn btn-secondary" href="./preview-dashboard.html">Contoh dashboard</a>
+    </div>
+  </header>
+
+  <section id="komponen" class="stack" style="margin-bottom: var(--space-8)">
+    <h2>Warna dan status</h2>
+    <div class="grid grid-4">
+      <div class="card"><span class="metric-label">Forest</span><span class="data">#0F3D33</span></div>
+      <div class="card"><span class="metric-label">Cream</span><span class="data">#F5F0E6</span></div>
+      <div class="card"><span class="metric-label">Gold</span><span class="data">#F2C94C</span></div>
+      <div class="card"><span class="metric-label">Graphite</span><span class="data">#171C1B</span></div>
+    </div>
+    <div class="row">
+      <span class="badge badge-ok">Selesai</span>
+      <span class="badge badge-warn">Menunggu review</span>
+      <span class="badge badge-danger">Terblokir</span>
+      <span class="badge badge-info">Berjalan</span>
+      <span class="badge badge-demo">DEMO</span>
+      <span class="badge">Arsip</span>
+    </div>
+  </section>
+
+  <section class="stack" style="margin-bottom: var(--space-8)">
+    <h2>Tipografi</h2>
+    <div class="card stack">
+      <p style="font-size: var(--text-h1); font-weight: var(--weight-bold); margin: 0">Judul halaman (H1)</p>
+      <p style="font-size: var(--text-h2); font-weight: var(--weight-semibold); margin: 0">Judul bagian (H2)</p>
+      <p style="font-size: var(--text-h3); font-weight: var(--weight-semibold); margin: 0">Judul kartu (H3)</p>
+      <p style="margin: 0">Teks badan standar. Panjang baris dijaga di bawah 68 karakter agar tetap nyaman dibaca pada layar lebar maupun ponsel.</p>
+      <p class="caption" style="margin: 0">Caption 13px untuk metadata dan label kecil.</p>
+    </div>
+  </section>
+
+  <section class="stack" style="margin-bottom: var(--space-8)">
+    <h2>Tombol dan formulir</h2>
+    <div class="card stack">
+      <div class="row">
+        <button class="btn btn-primary">Simpan draf</button>
+        <button class="btn btn-secondary">Batal</button>
+        <button class="btn btn-gold">Setujui</button>
+        <button class="btn btn-ghost">Lihat detail</button>
+        <button class="btn btn-primary" disabled>Nonaktif</button>
+        <button class="btn btn-primary btn-sm">Kecil</button>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <label for="nama">Nama produk</label>
+          <input class="input" id="nama" placeholder="Mis. Audit Kesehatan Spreadsheet">
+          <p class="hint">Dipakai pada judul halaman produk.</p>
+        </div>
+        <div>
+          <label for="harga">Harga (USD)</label>
+          <input class="input" id="harga" value="abc" aria-invalid="true" aria-describedby="harga-error">
+          <p class="field-error" id="harga-error">Harga harus angka antara 5 dan 995.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" style="margin-bottom: var(--space-8)">
+    <h2>Tabel dan keadaan kosong</h2>
+    <div class="card">
+      <div class="card-head">
+        <h3 class="card-title">Katalog produk</h3>
+        <p class="card-note">Sumber: products/index.json</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Produk</th><th>Status</th><th class="numeric">Harga</th><th class="numeric">Gig</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>OmniDesk AI</td><td><span class="badge badge-ok">Tayang</span></td><td class="numeric">Rp149.000</td><td class="numeric">1</td></tr>
+            <tr><td>Audit Kesehatan Spreadsheet</td><td><span class="badge badge-ok">Tayang</span></td><td class="numeric">Rp79.000</td><td class="numeric">1</td></tr>
+            <tr><td>Analisis Pemakaian Disk</td><td><span class="badge badge-warn">Draf</span></td><td class="numeric">Rp59.000</td><td class="numeric">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="empty">
+      <strong>Belum ada data</strong>
+      <span>Metrik penjualan belum tersedia: sumber data belum terhubung.</span>
+    </div>
+  </section>
+
+</main>
+
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "slug": "omnidesk-ai",
-  "status": "draft",
+  "status": "ready",
   "title": "OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan",
   "category": "Programming & Tech > Website Development",
   "tags": [
@@ -75,7 +75,7 @@
   },
   "metadata": {
     "created_at": "2026-12-24T15:18:18+00:00",
-    "updated_at": "",
+    "updated_at": "2026-12-24T15:27:44+00:00",
     "source": "gumroad:omnidesk-ai",
     "source_url": "https://aliffadilah.gumroad.com/l/omnidesk-ai",
     "gumroad_price_idr_cents": 14900000,

@@ -83,6 +83,9 @@
     "created_at": "2026-12-24T14:42:24+00:00",
     "updated_at": "2026-12-24T14:44:30+00:00",
     "source": "portfolio/automation/laporan-excel",
-    "research": "research/opportunities/raw/2026-12-24-otomasi-excel-python.json"
+    "research": "research/opportunities/raw/2026-12-24-otomasi-excel-python.json",
+    "approved_by": "owner",
+    "approved_at": "2026-12-24T15:21:21+00:00",
+    "approval_note": "Pemilik menyetujui isi listing 2026-12-24; menunggu publikasi manual di dashboard Fiverr."
   }
 }

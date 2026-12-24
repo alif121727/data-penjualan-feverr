@@ -1,0 +1,65 @@
+{
+  "mcp": {
+    "url": "https://mcp.fiverr.com/mcp",
+    "transport": "http",
+    "server_name": "fiverr",
+    "scopes": ["inbox_read", "order_read", "checkout_read"],
+    "public_tools": [
+      "find_freelancers",
+      "get_freelancer_overview",
+      "get_seller_profile",
+      "get_seller_reviews_summary",
+      "list_seller_gigs",
+      "list_seller_reviews"
+    ],
+    "signed_in_tools": [
+      "list_conversations",
+      "get_conversation",
+      "send_message",
+      "manage_conversation",
+      "list_orders",
+      "get_order",
+      "list_deliveries",
+      "get_order_requirements",
+      "submit_order_requirements",
+      "request_revision",
+      "accept_delivery",
+      "create_checkout",
+      "get_checkout_status"
+    ],
+    "no_gig_write_tools": "Server Fiverr MCP tidak punya tool untuk membuat/mengubah/menerbitkan Gig. Paket listing dibuat di repo lalu dipublikasikan manual di dashboard Fiverr."
+  },
+  "limits": {
+    "title_min": 10,
+    "title_max": 80,
+    "description_min": 120,
+    "description_max": 1200,
+    "tags_max": 5,
+    "tag_max_len": 20,
+    "packages_max": 3,
+    "package_name_max": 30,
+    "package_description_max": 100,
+    "price_min_usd": 5,
+    "price_max_usd": 995,
+    "delivery_days_min": 1,
+    "delivery_days_max": 90,
+    "revisions_max": 9,
+    "faq_max": 10,
+    "faq_question_max": 80,
+    "faq_answer_max": 300,
+    "requirements_max": 10,
+    "image": {
+      "width": 1280,
+      "height": 769,
+      "thumb_width": 550,
+      "thumb_height": 370,
+      "min_width": 712,
+      "min_height": 430
+    }
+  },
+  "limits_note": "Angka di atas adalah batas aman berdasarkan panduan pembuatan Gig Fiverr. Kalau Fiverr mengubah batasnya, cukup ubah file ini; validator membaca nilai dari sini.",
+  "statuses": ["draft", "ready", "live", "paused"],
+  "package_order": ["basic", "standard", "premium"],
+  "currency": "USD",
+  "fee_note": "Harga di repo adalah harga yang dilihat pembeli sebagai harga paket. Fiverr memotong komisi penjual 20% dan menambahkan biaya layanan pembeli."
+}

@@ -1,0 +1,31 @@
+{
+  "slug": "<slug>",
+  "status": "draft",
+  "title": "",
+  "category": "Programming & Tech > Software Development > Desktop Applications",
+  "tags": [],
+  "description": "",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "",
+      "price_usd": 0,
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": []
+    }
+  },
+  "requirements": [],
+  "faq": [
+    {"q": "Bagaimana cara saya menerima file?", "a": "File dikirim lewat halaman order Fiverr dalam bentuk arsip ZIP setelah pembayaran dikonfirmasi."}
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "",
+    "updated_at": "",
+    "source": ""
+  }
+}

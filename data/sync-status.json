@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-24T14:30:28+00:00",
+  "server": "https://mcp.fiverr.com/mcp",
+  "connected": true,
+  "authenticated": false,
+  "tools": [
+    "accept_delivery",
+    "create_checkout",
+    "finalize_attachment_upload",
+    "find_freelancers",
+    "get_attachment_upload_policy",
+    "get_checkout_status",
+    "get_conversation",
+    "get_freelancer_overview",
+    "get_order",
+    "get_order_requirements",
+    "get_seller_profile",
+    "get_seller_reviews_summary",
+    "list_conversations",
+    "list_deliveries",
+    "list_orders",
+    "list_seller_gigs",
+    "list_seller_reviews",
+    "manage_conversation",
+    "open_attachment_upload",
+    "request_revision",
+    "send_message",
+    "submit_feedback",
+    "submit_order_requirements"
+  ],
+  "signed_in_tools_available": [],
+  "notes": [
+    "list_conversations: butuh login Fiverr (OAuth).",
+    "list_orders: butuh login Fiverr (OAuth)."
+  ],
+  "server_info": {
+    "version": "1.0.0",
+    "name": "Fiverr-MCP"
+  }
+}

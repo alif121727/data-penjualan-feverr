@@ -1,0 +1,62 @@
+{
+  "slug": "generator-slip-gaji",
+  "status": "ready",
+  "title": "Generator Slip Gaji Otomatis dari Excel ke PDF",
+  "category": "Programming & Tech > Software Development > Desktop Applications",
+  "tags": ["slip gaji", "excel otomatis", "payroll", "gaji karyawan", "pdf slip"],
+  "description": "Alat Excel siap pakai untuk membuat slip gaji bulanan tanpa hitung manual. Isi satu sheet data karyawan, alat ini menghitung gaji pokok, tunjangan, potongan, dan pajak sesuai rumus yang sudah disiapkan, lalu mencetak slip per karyawan dalam format PDF.\n\nYang Anda dapat:\n- File Excel dengan rumus gaji, potongan, dan rekap bulanan\n- Template slip siap cetak (A4, 2 slip per halaman)\n- Panduan singkat cara mengisi dan mencetak\n- Contoh data untuk latihan\n\nCocok untuk usaha kecil, toko, klinik, dan kantor yang masih menghitung gaji dengan kalkulator. Semua dihitung di komputer Anda, data tidak dikirim ke mana pun.",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "File Excel + panduan, sampai 10 karyawan",
+      "price_usd": 19,
+      "delivery_days": 2,
+      "revisions": 1,
+      "features": ["Rumus gaji dan potongan", "Cetak PDF per karyawan"]
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Basic + rekap tahunan dan contoh data",
+      "price_usd": 39,
+      "delivery_days": 3,
+      "revisions": 2,
+      "features": ["Rekap 12 bulan", "Contoh data latihan", "Panduan PDF"]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Standard + penyesuaian komponen gaji",
+      "price_usd": 69,
+      "delivery_days": 5,
+      "revisions": 3,
+      "features": ["Penyesuaian komponen gaji", "Sampai 50 karyawan", "Sesi tanya jawab 30 menit"]
+    }
+  },
+  "requirements": [
+    "Berapa jumlah karyawan yang akan dihitung?",
+    "Komponen gaji apa saja yang dipakai (tunjangan, potongan, lembur)?",
+    "Apakah ada format slip gaji yang harus diikuti?"
+  ],
+  "faq": [
+    {
+      "q": "Apakah file bisa dibuka di Google Sheets?",
+      "a": "Bisa. Rumus kompatibel, tetapi pencetakan PDF paling rapi di Excel desktop."
+    },
+    {
+      "q": "Apakah data gaji saya dikirim ke internet?",
+      "a": "Tidak. Semua perhitungan berjalan lokal di file Excel Anda."
+    },
+    {
+      "q": "Bagaimana jika komponen gaji saya berbeda?",
+      "a": "Pilih paket Premium; komponen gaji akan disesuaikan dengan kebutuhan Anda."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-24T00:00:00+00:00",
+    "updated_at": "2026-12-24T00:00:00+00:00",
+    "source": "contoh referensi, bukan produk asli"
+  }
+}

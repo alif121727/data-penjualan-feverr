@@ -1,0 +1,56 @@
+{
+  "slug": "generator-slip-gaji",
+  "status": "ready",
+  "title": "Generator Slip Gaji Otomatis dari Excel ke PDF",
+  "category": "Programming & Tech > Software Development > Desktop Applications",
+  "tags": [
+    "slip gaji",
+    "excel otomatis",
+    "payroll",
+    "gaji karyawan",
+    "pdf slip"
+  ],
+  "character_counts": {
+    "title": 46,
+    "description": 616,
+    "tags": [
+      9,
+      14,
+      7,
+      13,
+      8
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 19,
+      "delivery_days": 2,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 39,
+      "delivery_days": 3,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 69,
+      "delivery_days": 5,
+      "revisions": 3
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T14:30:52+00:00"
+}

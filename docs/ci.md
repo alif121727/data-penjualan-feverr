@@ -46,6 +46,26 @@ hilang, skrip keluar dengan kode 2 agar kerusakan struktur ketahuan.
 cocok tidak pernah ditulis ke log. Bila ada temuan, hapus nilainya dari berkas (pakai secret
 lingkungan) lalu jalankan ulang.
 
+## Status di repo ini (2026-12-24)
+
+Workflow sudah terpasang, tetapi **job tidak pernah mulai**: setiap run selesai dalam ~6 detik
+dengan `conclusion: failure` dan `steps: 0`, tanpa log (BlobNotFound). Uji pembanding dengan
+workflow minimal (`echo ok`) di branch terpisah memberi hasil sama, jadi penyebabnya bukan isi
+workflow, melainkan setelan Actions di tingkat repo/akun (Actions nonaktif atau batas menit/biaya
+habis pada repo privat).
+
+Yang perlu dilakukan pemilik agar CI benar-benar berjalan:
+
+1. GitHub → repo → **Settings → Actions → General** → izinkan Actions ("Allow all actions").
+2. **Settings → Billing** (akun) → pastikan menit Actions tersedia dan spending limit tidak nol.
+3. Setelah itu buka PR terkait → tab **Checks** → jalankan ulang (`Re-run jobs`).
+
+Sampai itu beres, gate dijalankan manual dengan satu perintah:
+
+```bash
+python3 scripts/check_docs.py && python3 scripts/check_secrets.py && python3 scripts/validate_gigs.py && python3 -m unittest discover -s tests
+```
+
 ## Menjalankan lokal
 
 ```bash

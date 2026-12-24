@@ -10,7 +10,7 @@ satu identitas visual (Neo-Minimal Luxury × Futuristic SaaS).
 
 | Dokumen | Isi |
 | --- | --- |
-| `AUDIT-REPORT.md` | Audit lingkungan, katalog, aset, dan batasan teknis |
+| `../reports/history/AUDIT-REPORT.md` | Audit lingkungan, katalog, aset, dan batasan teknis |
 | `BRAND-GUIDELINES.md` | Nama, palet, tipografi, nada tulisan, larangan visual |
 | `DESIGN-SYSTEM.md` | Outline design system + nilai token yang sudah ditetapkan |
 | `ROADMAP.md` | Phase 0-7, kriteria selesai, dan blocker aktif |
@@ -50,4 +50,4 @@ fondasi desain disetujui.
 
 ## Langkah berikutnya
 Phase 1 — design foundation (`design-system/`, `components/`, `preview.html`).
-Lihat `ROADMAP.md` untuk kriteria selesai dan `AUDIT-REPORT.md` §7 untuk blocker data.
+Lihat `ROADMAP.md` untuk kriteria selesai dan [`../reports/history/AUDIT-REPORT.md`](../reports/history/AUDIT-REPORT.md) §7 untuk blocker data.

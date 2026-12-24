@@ -14,6 +14,12 @@ Setiap blok wajib memiliki **tepat satu** pasangan penanda; blok ganda atau urut
 dianggap rusak (BROKEN), bukan lolos.
 
     python3 scripts/check_docs.py            # exit 1 kalau dokumen tidak sinkron
+
+Selain blok angka, skrip ini memeriksa **tautan lokal** di semua berkas markdown: setiap tautan
+relatif harus menunjuk berkas/direktori yang ada. Tautan eksternal (http, mailto) tidak diperiksa
+dan tidak diklaim valid — pemeriksaan berjalan tanpa jaringan.
+
+    python3 scripts/check_docs.py            # exit 1 kalau dokumen tidak sinkron atau tautan mati
     python3 scripts/check_docs.py --fix      # tulis ulang blok dari data
     python3 scripts/check_docs.py --root .   # untuk pengujian
 
@@ -24,8 +30,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -137,7 +145,46 @@ def check_file(path: Path, blocks: dict[str, str]) -> tuple[list[str], int]:
 TARGETS = (
     ("GIG-CATALOG.md", ("summary", "table")),
     ("README.md", ("summary",)),
+    ("STATUS.md", ("summary",)),
 )
+
+LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+FENCE_PATTERN = re.compile(r"```.*?```", re.DOTALL)
+SKIP_DIRS = {".git", "__pycache__", ".openhands", "node_modules", ".mypy_cache", ".pytest_cache"}
+EXTERNAL_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#", "data:")
+
+
+def iter_markdown_files(root: Path) -> list[Path]:
+    files = []
+    for path in sorted(root.rglob("*.md")):
+        if any(part in SKIP_DIRS for part in path.relative_to(root).parts):
+            continue
+        files.append(path)
+    return files
+
+
+def local_link_targets(text: str) -> list[str]:
+    """Tautan relatif saja; tautan eksternal dan jangkar murni diabaikan."""
+    stripped = FENCE_PATTERN.sub("", text)
+    targets = []
+    for raw in LINK_PATTERN.findall(stripped):
+        target = raw.split("#", 1)[0].strip()
+        if target.startswith("<") and target.endswith(">"):
+            target = target[1:-1].strip()
+        if not target or target.startswith(EXTERNAL_PREFIXES):
+            continue
+        targets.append(unquote(target))
+    return targets
+
+
+def check_links(root: Path) -> list[str]:
+    problems = []
+    for path in iter_markdown_files(root):
+        for target in local_link_targets(path.read_text(encoding="utf-8")):
+            resolved = (path.parent / target).resolve()
+            if not resolved.exists():
+                problems.append(f"{path.relative_to(root).as_posix()}: tautan mati ke '{target}'")
+    return problems
 
 
 def run(root: Path, fix: bool = False) -> tuple[int, list[str]]:
@@ -178,6 +225,8 @@ def run(root: Path, fix: bool = False) -> tuple[int, list[str]]:
                 if extract_block(text, begin, end) != expected:
                     problems.append(f"{filename}: blok {begin} tidak sinkron (jalankan --fix)")
 
+    problems.extend(check_links(root))
+
     if broken:
         return BROKEN, problems
     return (MISMATCH if problems else OK), problems
@@ -196,7 +245,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.quiet:
         if code == OK:
             rows = collect_gigs(Path(args.root))
-            print(f"dokumen sinkron: {len(rows)} Gig ({summary_block(rows)})")
+            links = sum(len(local_link_targets(p.read_text(encoding="utf-8"))) for p in iter_markdown_files(Path(args.root)))
+            print(f"dokumen sinkron: {len(rows)} Gig ({summary_block(rows)}), {links} tautan lokal valid")
         elif args.fix and code != BROKEN:
             print("dokumen diperbarui dari data Gig")
     return code

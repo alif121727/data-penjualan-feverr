@@ -9,7 +9,8 @@ Pemilik: `alif121727`. Bahasa materi: Indonesia. Mata uang listing: USD.
 
 | Dokumen | Isi |
 | --- | --- |
-| `AUDIT-REPORT.md` | Hasil audit lingkungan (Phase 0) |
+| [`STATUS.md`](STATUS.md) | Kondisi repo sekarang: katalog, blocker, prioritas |
+| [`reports/history/`](reports/history/README.md) | Riwayat fase 0-7 (7 laporan, isi utuh) |
 | `BUSINESS_PROFILE.md` | Identitas, palet warna, layanan yang dijual, batasan |
 | `BUSINESS_STRATEGY.md` | Sasaran 4 minggu + aturan produksi |
 | `GIG-CATALOG.md` | Status setiap Gig dan antrean berikutnya |
@@ -30,7 +31,7 @@ gigs/drafts|approved|published/<slug>/       draft -> siap -> tayang
 gigs/index.json               daftar Gig
 portfolio/websites|dashboards|ui-ux|automation|games/   proyek bukti kerja
 client-projects/              proyek pesanan klien (per ID)
-reports/{daily,weekly,monthly,quality,market-research}/
+reports/{daily,weekly,monthly,quality,market-research}/ + reports/history/   riwayat fase
 docs/                         checklist kualitas + dokumentasi integrasi
 data/                         hasil sync Fiverr (inbox, order, status)
 archive/                      materi yang sudah tidak dipakai

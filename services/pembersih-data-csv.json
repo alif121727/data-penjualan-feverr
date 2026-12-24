@@ -1,0 +1,22 @@
+{
+  "slug": "pembersih-data-csv",
+  "name": "Pembersih Data CSV",
+  "category": "data-cleanup",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/pembersih-data-csv",
+    "price_display": "Rp29.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "pembersih-data-csv",
+    "category": "Programming & Tech > Data Processing",
+    "price_usd": {
+      "basic": 25,
+      "standard": 45,
+      "premium": 80
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

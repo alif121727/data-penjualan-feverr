@@ -1,0 +1,22 @@
+{
+  "slug": "audit-kesehatan-spreadsheet",
+  "name": "Audit Kesehatan Spreadsheet",
+  "category": "spreadsheet",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/audit-kesehatan-spreadsheet",
+    "price_display": "Rp79.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "audit-kesehatan-spreadsheet",
+    "category": "Programming & Tech > Software Development",
+    "price_usd": {
+      "basic": 35,
+      "standard": 55,
+      "premium": 100
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

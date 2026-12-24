@@ -1,0 +1,56 @@
+{
+  "slug": "pemeriksa-duplikat-file",
+  "status": "draft",
+  "title": "Pemeriksa Duplikat File — pasang & sesuaikan",
+  "category": "Programming & Tech > Scripts & Utilities",
+  "tags": [
+    "python",
+    "otomasi",
+    "skrip python",
+    "excel otomatis",
+    "alat kerja"
+  ],
+  "character_counts": {
+    "title": 44,
+    "description": 975,
+    "tags": [
+      6,
+      7,
+      12,
+      14,
+      10
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 25,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 40,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 70,
+      "delivery_days": 6,
+      "revisions": 4
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T15:20:05+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "omnidesk-ai",
+  "name": "OmniDesk AI — Ruang Kerja Lokal",
+  "category": "web-app",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/omnidesk-ai",
+    "price_display": "Rp149.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "omnidesk-ai",
+    "category": "Programming & Tech > Website Development",
+    "price_usd": {
+      "basic": 55,
+      "standard": 90,
+      "premium": 160
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

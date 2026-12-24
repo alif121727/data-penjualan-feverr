@@ -1,0 +1,22 @@
+{
+  "slug": "pencatat-kas-usaha",
+  "name": "Pencatat Kas Usaha Secara Mudah",
+  "category": "spreadsheet",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/pencatat-kas-usaha",
+    "price_display": "Rp49.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "pencatat-kas-usaha",
+    "category": "Programming & Tech > Software Development",
+    "price_usd": {
+      "basic": 35,
+      "standard": 55,
+      "premium": 100
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

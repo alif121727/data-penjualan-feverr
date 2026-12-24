@@ -9,7 +9,7 @@ Diperbarui: 2026-12-24. Tidak ada token atau kredensial di dokumen ini.
 | Protokol | MCP 2025-06-18 |
 | Server | `Fiverr-MCP 1.0.0` |
 | Transport | HTTP POST JSON-RPC, balasan JSON atau SSE |
-| Login (OAuth) | **belum aktif** — hanya pemilik akun yang bisa menyelesaikan |
+| Login (OAuth) | dikonfirmasi pemilik sudah terhubung di OpenHands; **token tidak terbaca oleh klien sandbox** |
 | Tool terbaca | 23 (tanpa login) |
 
 Cek cepat: `python3 scripts/fiverr_mcp.py doctor`
@@ -18,6 +18,15 @@ Cek cepat: `python3 scripts/fiverr_mcp.py doctor`
 - `find_freelancers` — cari seller dari brief bebas (dipakai riset pasar).
 - `get_freelancer_overview` — rating, jumlah review, daftar Gig + harga awal.
 - `get_seller_profile`, `list_seller_gigs`, `list_seller_reviews`, `get_seller_reviews_summary`.
+
+## Status login per 2026-12-24 (setelah pemilik menghubungkan)
+Pemilik menyatakan MCP sudah terhubung. Namun `scripts/fiverr_mcp.py` (klien HTTP langsung dari sandbox)
+masih menerima **HTTP 401** untuk `list_conversations`: token OAuth disimpan di platform OpenHands,
+bukan di lingkungan sandbox. Akibatnya:
+- Pemanggilan lewat klien stdlib tetap hanya untuk tool publik.
+- Automation/agent yang berjalan di platform (dengan MCP terdaftar) memakai sesi login pemilik.
+- Bila data inbox/order harus ditarik dari skrip lokal, dibutuhkan token akses yang diberikan
+  sebagai secret (mis. `FIVERR_ACCESS_TOKEN`) - belum tersedia.
 
 ## Fitur yang butuh login
 `list_conversations`, `get_conversation`, `send_message`, `manage_conversation`,

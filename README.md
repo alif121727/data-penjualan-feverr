@@ -69,11 +69,12 @@ python3 scripts/promote_gig.py --slug <slug> --to live
 | `scripts/make_gig_image.py` | Render cover 1280x769 + thumb 550x370 (Chromium) |
 | `scripts/promote_gig.py` | Pindah Gig antar status, tolak bila masih FAIL |
 | `scripts/gig_paths.py` | Lokasi Gig, katalog, baca/tulis `gig.json` |
+| `scripts/import_gumroad.py` | Konversi produk Gumroad jadi draft Gig + `services/` |
 
 ## Tes
 
 ```bash
-python3 -m unittest discover -s tests                                      # 50 tes repo
+python3 -m unittest discover -s tests                                      # 55 tes repo
 python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 tes portofolio
 ```
 

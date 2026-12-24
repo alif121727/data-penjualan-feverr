@@ -1,6 +1,96 @@
 {
   "gigs": [
     {
+      "slug": "audit-kesehatan-spreadsheet",
+      "title": "Audit Kesehatan Spreadsheet — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "generator-invoice-kwitansi-offline",
+      "title": "Generator Invoice & Kwitansi Offline — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "kalkulator-hpp-harga-jual",
+      "title": "Kalkulator HPP & Harga Jual — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "kas-usaha-web-app",
+      "title": "Kas Usaha Web App + PWA — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "omnidesk-ai",
+      "title": "OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pembersih-data-csv",
+      "title": "Pembersih Data CSV — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pembuat-backup-zip-terjadwal",
+      "title": "Pembuat Backup ZIP Terjadwal — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pemeriksa-duplikat-file",
+      "title": "Pemeriksa Duplikat File — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pemeriksa-tautan-massal",
+      "title": "Pemeriksa Tautan Massal — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pencatat-kas-usaha",
+      "title": "Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pengarsip-otomatis-folder",
+      "title": "Pengarsip Otomatis Folder — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "penggabung-pemecah-pdf",
+      "title": "Penggabung & Pemecah PDF — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "pengoptimal-gambar-massal",
+      "title": "Pengoptimal Gambar Massal — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "perapi-nama-file-massal",
+      "title": "Perapi Nama File Massal — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
+      "slug": "rekap-absensi-jam-kerja",
+      "title": "Template Rekap Absensi & Jam Kerja — pasang & sesuaikan",
+      "status": "draft",
+      "added_at": "2026-12-24"
+    },
+    {
       "slug": "skrip-otomasi-laporan",
       "title": "Skrip Python Otomasi Laporan Excel dan CSV Anda",
       "status": "ready",

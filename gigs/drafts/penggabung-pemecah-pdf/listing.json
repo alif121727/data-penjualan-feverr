@@ -1,0 +1,56 @@
+{
+  "slug": "penggabung-pemecah-pdf",
+  "status": "draft",
+  "title": "Penggabung & Pemecah PDF — pasang & sesuaikan",
+  "category": "Programming & Tech > Scripts & Utilities",
+  "tags": [
+    "python",
+    "otomasi",
+    "generate pdf",
+    "dokumen",
+    "skrip python"
+  ],
+  "character_counts": {
+    "title": 45,
+    "description": 983,
+    "tags": [
+      6,
+      7,
+      12,
+      7,
+      12
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 25,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 45,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 80,
+      "delivery_days": 6,
+      "revisions": 4
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T15:20:05+00:00"
+}

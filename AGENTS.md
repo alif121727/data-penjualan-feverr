@@ -17,7 +17,8 @@ Panduan agen untuk repo ini: bisnis jasa digital **ALIF DIGITAL STUDIO** di Five
    a. brief baru di `inbox/*.md` → `scripts/new_product.py --slug ... --title ... --brief inbox/<file>.md`, lalu hapus brief setelah dipindahkan;
    b. Gig `draft` → lengkapi `gigs/drafts/<slug>/gig.json` dari `brief.md`;
    c. Gig yang `listing.md`/gambar belum ada atau usang → bangun ulang;
-   d. riset pasar kedaluwarsa (>7 hari) → `scripts/market_research.py`.
+   d. riset pasar kedaluwarsa (>7 hari) → `scripts/market_research.py`;
+   e. produk Gumroad baru tayang → `scripts/import_gumroad.py --source ../data-penjualan-gumroad/products` (hanya draft, jangan promosi tanpa persetujuan).
 4. Untuk setiap Gig yang disentuh: `build_listing.py` → `make_gig_image.py` →
    `validate_gigs.py --slug <slug>` harus OK → `promote_gig.py --to ready`.
 5. `python3 scripts/sync_fiverr.py` sekali lagi agar `reports/summary.md` mutakhir.
@@ -40,6 +41,7 @@ Panduan agen untuk repo ini: bisnis jasa digital **ALIF DIGITAL STUDIO** di Five
   setiap portofolio wajib punya README, cara menjalankan, dan tes.
 - Hasil riset: `research/opportunities/raw/YYYY-MM-DD-<topik>.json` + ringkasan + skor.
 - Laporan QA: `reports/quality/YYYY-MM-DD-qa-<slug>.md`.
+- `services/<slug>.json` = catatan penawaran (harga Gumroad asli + paket Fiverr); jangan mengubah harga Gumroad.
 - Data hasil sync tidak boleh diedit manual.
 
 ## Larangan

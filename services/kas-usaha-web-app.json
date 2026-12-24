@@ -1,0 +1,22 @@
+{
+  "slug": "kas-usaha-web-app",
+  "name": "Kas Usaha Web App + PWA",
+  "category": "web-app",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/kas-usaha-web-app",
+    "price_display": "Rp79.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "kas-usaha-web-app",
+    "category": "Programming & Tech > Website Development",
+    "price_usd": {
+      "basic": 55,
+      "standard": 90,
+      "premium": 160
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

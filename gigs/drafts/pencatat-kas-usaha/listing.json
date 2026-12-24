@@ -1,0 +1,56 @@
+{
+  "slug": "pencatat-kas-usaha",
+  "status": "draft",
+  "title": "Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "excel otomatis",
+    "spreadsheet",
+    "laporan excel",
+    "python",
+    "otomasi"
+  ],
+  "character_counts": {
+    "title": 52,
+    "description": 976,
+    "tags": [
+      14,
+      11,
+      13,
+      6,
+      7
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 35,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 55,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 100,
+      "delivery_days": 6,
+      "revisions": 4
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T15:20:05+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "pemeriksa-tautan-massal",
+  "name": "Pemeriksa Tautan Massal",
+  "category": "automation",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/pemeriksa-tautan-massal",
+    "price_display": "Rp29.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "pemeriksa-tautan-massal",
+    "category": "Programming & Tech > Scripts & Utilities",
+    "price_usd": {
+      "basic": 25,
+      "standard": 40,
+      "premium": 70
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

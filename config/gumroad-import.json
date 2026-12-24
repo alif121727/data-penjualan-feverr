@@ -1,0 +1,52 @@
+{
+  "note": "Pemetaan produk Gumroad ke penawaran Fiverr. Harga Fiverr dihitung dari basis per kategori (hasil riset median Fiverr), BUKAN dari harga Gumroad: jadi harga produk lama tidak berubah.",
+  "source_repo": "alif121727/data-penjualan-gumroad",
+  "idr_per_usd": 16000,
+  "category_base_usd": {
+    "automation": 40,
+    "spreadsheet": 55,
+    "document": 45,
+    "data-cleanup": 45,
+    "media": 45,
+    "web-app": 90
+  },
+  "tiers": {"basic": 0.6, "standard": 1.0, "premium": 1.8},
+  "delivery_days": {"basic": 3, "standard": 4, "premium": 6},
+  "revisions": {"basic": 1, "standard": 2, "premium": 4},
+  "rounding_usd": 5,
+  "fiverr_category": {
+    "automation": "Programming & Tech > Scripts & Utilities",
+    "spreadsheet": "Programming & Tech > Software Development",
+    "document": "Programming & Tech > Scripts & Utilities",
+    "data-cleanup": "Programming & Tech > Data Processing",
+    "media": "Programming & Tech > Scripts & Utilities",
+    "web-app": "Programming & Tech > Website Development"
+  },
+  "tags": {
+    "automation": ["python", "otomasi", "skrip python", "excel otomatis", "alat kerja"],
+    "spreadsheet": ["excel otomatis", "spreadsheet", "laporan excel", "python", "otomasi"],
+    "document": ["python", "otomasi", "generate pdf", "dokumen", "skrip python"],
+    "data-cleanup": ["data cleaning", "csv", "python", "rapikan data", "otomasi"],
+    "media": ["python", "olah gambar", "batch", "otomasi", "alat kerja"],
+    "web-app": ["web app", "aplikasi web", "self hosted", "python", "dashboard"]
+  },
+  "products": {
+    "analisis-pemakaian-disk": "automation",
+    "audit-kesehatan-spreadsheet": "spreadsheet",
+    "generator-invoice-kwitansi-offline": "document",
+    "kalkulator-hpp-harga-jual": "spreadsheet",
+    "kas-usaha-web-app": "web-app",
+    "omnidesk-ai": "web-app",
+    "pembersih-data-csv": "data-cleanup",
+    "pembuat-backup-zip-terjadwal": "automation",
+    "pembuat-daftar-harga-html": "automation",
+    "pemeriksa-duplikat-file": "automation",
+    "pemeriksa-tautan-massal": "automation",
+    "pencatat-kas-usaha": "spreadsheet",
+    "pengarsip-otomatis-folder": "automation",
+    "penggabung-pemecah-pdf": "document",
+    "pengoptimal-gambar-massal": "media",
+    "perapi-nama-file-massal": "automation",
+    "rekap-absensi-jam-kerja": "spreadsheet"
+  }
+}

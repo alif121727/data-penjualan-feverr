@@ -1,0 +1,22 @@
+{
+  "slug": "penggabung-pemecah-pdf",
+  "name": "Penggabung & Pemecah PDF",
+  "category": "document",
+  "gumroad": {
+    "url": "https://aliffadilah.gumroad.com/l/penggabung-pemecah-pdf",
+    "price_display": "Rp59.000",
+    "published": true,
+    "sales_count": 0
+  },
+  "fiverr": {
+    "gig_slug": "penggabung-pemecah-pdf",
+    "category": "Programming & Tech > Scripts & Utilities",
+    "price_usd": {
+      "basic": 25,
+      "standard": 45,
+      "premium": 80
+    },
+    "status": "draft"
+  },
+  "exported_at": "2026-12-24T15:18:18+00:00"
+}

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import gig_paths  # noqa: E402
+import import_gumroad  # noqa: E402
 import market_research  # noqa: E402
 import score_opportunities  # noqa: E402
 from promote_gig import promote  # noqa: E402
@@ -186,6 +187,78 @@ class MarketResearchTests(unittest.TestCase):
         stats = market_research.topic_stats([{"username": "x", "reviews": {}, "gigs": []}])
         self.assertIsNone(stats["price_median_usd"])
         self.assertIsNone(stats["average_rating"])
+
+
+class GumroadImportTests(unittest.TestCase):
+    SPEC = {
+        "category_base_usd": {"automation": 40, "web-app": 90},
+        "tiers": {"basic": 0.6, "standard": 1.0, "premium": 1.8},
+        "delivery_days": {"basic": 3, "standard": 4, "premium": 6},
+        "revisions": {"basic": 1, "standard": 2, "premium": 4},
+        "rounding_usd": 5,
+        "fiverr_category": {"automation": "Programming & Tech > Scripts & Utilities", "web-app": "Programming & Tech > Website Development"},
+        "tags": {"automation": ["python", "otomasi"], "web-app": ["web app", "dashboard"]},
+        "products": {"uji-otomasi": "automation"},
+    }
+
+    def product(self):
+        return {
+            "name": "Pemeriksa Berkas Massal",
+            "slug": "uji-otomasi",
+            "url": "https://example.test/l/uji",
+            "price": 2900000,
+            "price_display": "Rp29.000",
+            "published": True,
+            "description_html": "<ul><li><strong>Deteksi duplikat.</strong> Cari berkas kembar.</li><li><strong>Laporan CSV.</strong> Hasil rapi.</li></ul>",
+            "package": {"contents": [{"name": "alat.py"}, {"name": "README.md"}]},
+        }
+
+    def test_bullets_strip_markup(self):
+        bullets = import_gumroad.bullets_from_html(self.product()["description_html"])
+        self.assertEqual(bullets[0], "Deteksi duplikat")
+        self.assertEqual(bullets[1], "Laporan CSV")
+
+    def test_title_fits_limit(self):
+        title = import_gumroad.build_title("Nama Produk Yang Sangat Panjang Sekali Sampai Melebihi Batas Judul Fiverr")
+        self.assertLessEqual(len(title), 80)
+        self.assertIn("pasang", title)
+
+    def test_packages_ascending_and_in_range(self):
+        packages = import_gumroad.build_packages(40, self.SPEC)
+        prices = [packages[name]["price_usd"] for name in ("basic", "standard", "premium")]
+        self.assertEqual(prices, sorted(prices))
+        for price in prices:
+            self.assertTrue(5 <= price <= 995)
+        self.assertEqual(packages["basic"]["price_usd"] % 5, 0)
+
+    def test_import_creates_gig_service_and_index(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_workspace(tmp)
+            (root / "gigs" / "index.json").write_text('{"gigs": []}', encoding="utf-8")
+            source = Path(tmp) / "src" / "uji-otomasi"
+            source.mkdir(parents=True)
+            (source / "product.json").write_text(json.dumps(self.product()), encoding="utf-8")
+
+            created = import_gumroad.import_products(Path(tmp) / "src", root, self.SPEC)
+            gig = json.loads((root / "gigs" / "drafts" / "uji-otomasi" / "gig.json").read_text(encoding="utf-8"))
+            service = json.loads((root / "services" / "uji-otomasi.json").read_text(encoding="utf-8"))
+            index = gig_paths.load_index(root)
+        self.assertEqual(len(created), 1)
+        self.assertEqual(gig["status"], "draft")
+        self.assertEqual(gig["metadata"]["source"], "gumroad:uji-otomasi")
+        self.assertEqual(service["gumroad"]["price_display"], "Rp29.000")
+        self.assertEqual([item["slug"] for item in index["gigs"]], ["uji-otomasi"])
+
+    def test_unpublished_product_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_workspace(tmp)
+            source = Path(tmp) / "src" / "uji-otomasi"
+            source.mkdir(parents=True)
+            product = self.product()
+            product["published"] = False
+            (source / "product.json").write_text(json.dumps(product), encoding="utf-8")
+            created = import_gumroad.import_products(Path(tmp) / "src", root, self.SPEC)
+        self.assertEqual(created, [])
 
 
 if __name__ == "__main__":

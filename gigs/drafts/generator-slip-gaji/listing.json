@@ -1,6 +1,6 @@
 {
   "slug": "generator-slip-gaji",
-  "status": "ready",
+  "status": "draft",
   "title": "Generator Slip Gaji Otomatis dari Excel ke PDF",
   "category": "Programming & Tech > Software Development > Desktop Applications",
   "tags": [
@@ -49,14 +49,8 @@
     "thumb": "assets/gig-thumb-550x370.png"
   },
   "validation": {
-    "level": "WARN",
-    "issues": [
-      {
-        "level": "WARN",
-        "field": "status",
-        "message": "status 'ready' sebaiknya berada di gigs/approved/ (sekarang gigs/drafts/)"
-      }
-    ]
+    "level": "OK",
+    "issues": []
   },
-  "generated_at": "2026-12-24T14:38:30+00:00"
+  "generated_at": "2026-12-24T15:20:05+00:00"
 }

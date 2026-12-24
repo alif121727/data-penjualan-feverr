@@ -1,8 +1,8 @@
 # Paket Listing Fiverr: Generator Slip Gaji Otomatis dari Excel ke PDF
 
-- Status di repo: `ready`
-- Hasil validasi: `WARN`
-- Dibuat: 2026-12-24 14:38 UTC
+- Status di repo: `draft`
+- Hasil validasi: `OK`
+- Dibuat: 2026-12-24 15:20 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -102,7 +102,3 @@ Pilih paket Premium; komponen gaji akan disesuaikan dengan kebutuhan Anda.
 - [ ] Unggah cover dan thumbnail
 - [ ] Cek pratinjau, lalu terbitkan
 - [ ] Setelah tayang: ubah `status` di gig.json jadi `live` dan commit
-
-## Catatan validasi
-
-- [WARN] status: status 'ready' sebaiknya berada di gigs/approved/ (sekarang gigs/drafts/)

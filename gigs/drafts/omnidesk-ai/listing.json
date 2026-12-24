@@ -1,0 +1,56 @@
+{
+  "slug": "omnidesk-ai",
+  "status": "draft",
+  "title": "OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan",
+  "category": "Programming & Tech > Website Development",
+  "tags": [
+    "web app",
+    "aplikasi web",
+    "self hosted",
+    "python",
+    "dashboard"
+  ],
+  "character_counts": {
+    "title": 52,
+    "description": 869,
+    "tags": [
+      7,
+      12,
+      11,
+      6,
+      9
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 55,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 90,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 160,
+      "delivery_days": 6,
+      "revisions": 4
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T15:20:05+00:00"
+}

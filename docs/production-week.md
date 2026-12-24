@@ -1,20 +1,24 @@
 # Produksi 1 minggu — 25 s/d 31 Desember 2026
 
-Jadwal kerja tujuh hari tanpa jeda untuk menutup seluruh 13 Gig `draft` menjadi `ready`.
+Jadwal kerja tujuh hari tanpa jeda dengan dua hasil wajib:
+
+1. seluruh 13 Gig `draft` menjadi `ready`;
+2. **7 produk yang benar-benar jalan** — kode + tes lulus + README + contoh data + ZIP siap kirim,
+   sehingga pembeli bisa langsung memakainya.
 Sumber kebenaran jadwal: [`config/production-schedule.json`](../config/production-schedule.json).
 Laporan harian ditulis ke `reports/production/<tanggal>.md`.
 
 ## Jadwal
 
-| Tanggal | Tema | Gig |
-| --- | --- | --- |
-| 2026-12-25 | Data cleaning | `pembersih-data-csv`, `perapi-nama-file-massal` |
-| 2026-12-26 | Rapikan berkas | `pemeriksa-duplikat-file`, `pengarsip-otomatis-folder` |
-| 2026-12-27 | Cadangan & tautan | `pembuat-backup-zip-terjadwal`, `pemeriksa-tautan-massal` |
-| 2026-12-28 | Gambar & dokumen | `pengoptimal-gambar-massal`, `generator-invoice-kwitansi-offline` |
-| 2026-12-29 | Payroll & harga | `generator-slip-gaji`, `kalkulator-hpp-harga-jual` |
-| 2026-12-30 | Spreadsheet & kas | `audit-kesehatan-spreadsheet`, `pencatat-kas-usaha` |
-| 2026-12-31 | Absensi + penutupan minggu | `rekap-absensi-jam-kerja` |
+| Tanggal | Tema | Gig | Produk (alat yang dikirim) |
+| --- | --- | --- | --- |
+| 2026-12-25 | Data cleaning | `pembersih-data-csv`, `perapi-nama-file-massal` | `pembersih-csv`, `rapi-nama-file` |
+| 2026-12-26 | Rapikan berkas | `pemeriksa-duplikat-file`, `pengarsip-otomatis-folder` | `pemeriksa-duplikat` |
+| 2026-12-27 | Cadangan & tautan | `pembuat-backup-zip-terjadwal`, `pemeriksa-tautan-massal` | `pengarsip-folder` |
+| 2026-12-28 | Gambar & dokumen | `pengoptimal-gambar-massal`, `generator-invoice-kwitansi-offline` | `backup-zip` |
+| 2026-12-29 | Payroll & harga | `generator-slip-gaji`, `kalkulator-hpp-harga-jual` | `pemeriksa-tautan` |
+| 2026-12-30 | Spreadsheet & kas | `audit-kesehatan-spreadsheet`, `pencatat-kas-usaha` | `kalkulator-hpp` |
+| 2026-12-31 | Absensi + penutupan minggu | `rekap-absensi-jam-kerja` | cadangan (produk ke-8 bila waktu cukup) |
 
 Semua tanggal berjalan 00:00 Asia/Jakarta. Hari terakhir hanya satu Gig karena sisa waktu dipakai
 untuk ringkasan minggu, pemeriksaan katalog akhir, dan usulan Gig baru untuk minggu berikutnya.
@@ -30,6 +34,19 @@ Gig baru dipromosikan `draft` → `ready` kalau **semua** ini terpenuhi:
 
 Gig yang gagal salah satu syarat **tidak** dipindahkan; alasannya dicatat di laporan harian.
 
+## Syarat produk "dapat dipakai pembeli"
+
+`scripts/check_products.py` memeriksa setiap folder `products/<slug>/`:
+
+- ada `README.md` yang memuat contoh perintah dan bagian **Batas**;
+- ada berkas alat (`*.py`), contoh data di `samples/`, dan tes di `tests/`;
+- minimal **8 tes** dan semuanya lulus.
+
+Lalu `scripts/build_product_package.py --slug <slug>` membungkus ZIP berisi alat, README, samples,
+tests, `LISENSI.txt`, dan `CARA-PAKAI.txt` ke `dist/<slug>-<versi>.zip` + `dist/SHA256SUMS`.
+Produk yang tesnya gagal tidak dibungkus. Bukti akhir: ZIP diekstrak ke folder kosong, tesnya
+dijalankan ulang, dan alatnya dipakai pada contoh data.
+
 ## Perintah
 
 ```bash
@@ -37,6 +54,10 @@ python3 scripts/production_run.py --list                    # cetak jadwal
 python3 scripts/production_run.py --check-schedule           # periksa bentuk jadwal
 python3 scripts/production_run.py --date 2026-12-26          # jalankan satu hari
 python3 scripts/production_run.py --date 2026-12-26 --dry-run # lihat rencana tanpa mengubah
+
+python3 scripts/check_products.py                              # gate semua produk
+python3 scripts/build_product_package.py --all                 # ZIP semua produk
+python3 scripts/build_product_package.py --slug pembersih-csv   # ZIP satu produk
 ```
 
 Skrip idempoten: menjalankan ulang hari yang sama tidak mengubah apa pun dan menandai Gig yang sudah
@@ -66,5 +87,17 @@ secara manual setiap hari — atau lewat cron di mesin sendiri:
 
 - 17 Gig berstatus `ready` (4 sudah ada + 13 baru), semuanya dengan brief, requirements/FAQ
   spesifik, QA PASS, listing dibangun ulang, cover + thumb.
+- **7 produk jalan** di `products/`, masing-masing ≥8 tes lulus, plus 7 ZIP di `dist/` beserta
+  `SHA256SUMS` yang bisa langsung dilampirkan saat mengirim order.
 - 7 laporan harian + 1 ringkasan minggu.
 - Daftar blocker nyata (kalau ada) beserta siapa yang harus bertindak.
+
+## Progres
+
+| Tanggal | Gig ready | Produk | Tes produk | ZIP |
+| --- | --- | --- | --- | --- |
+| 2026-12-25 | 2/2 | `pembersih-csv`, `rapi-nama-file` | 16 + 12 lulus | 2 ZIP + `SHA256SUMS` |
+
+Produk hari 1 sudah diverifikasi dengan cara yang sama seperti pembeli akan memakainya: ZIP
+diekstrak ke folder kosong, tes dijalankan ulang (`Ran 16 tests ... OK`, `Ran 12 tests ... OK`),
+lalu alat dipakai pada contoh data.

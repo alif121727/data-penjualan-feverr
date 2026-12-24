@@ -5,7 +5,7 @@
     "timezone": "Asia/Jakarta",
     "run_at": "00:00"
   },
-  "goal": "Tutup semua 13 Gig draft menjadi ready: brief spesifik, requirements/FAQ per produk, listing dibangun ulang, QA PASS, validator OK.",
+  "goal": "Tutup 13 Gig draft menjadi ready DAN hasilkan 7 produk yang benar-benar jalan: kode + tes lulus + README + contoh data + ZIP siap kirim ke pembeli.",
   "rules": {
     "daily_target": 2,
     "gates": [
@@ -13,7 +13,9 @@
       "unittest discover -s tests"
     ],
     "no_publish": "Promosi ke live tetap manual oleh pemilik di dashboard Fiverr",
-    "stop_on_fail": "Gig dengan FAIL tidak dipromosikan; dicatat sebagai blocker di laporan harian"
+    "stop_on_fail": "Gig dengan FAIL tidak dipromosikan; dicatat sebagai blocker di laporan harian",
+    "product_gate": "scripts/check_products.py harus OK (>=8 tes lulus per produk) sebelum ZIP dibungkus",
+    "product_package": "scripts/build_product_package.py --slug <slug> -> dist/<slug>-<versi>.zip + SHA256SUMS"
   },
   "days": [
     {
@@ -22,6 +24,10 @@
       "slugs": [
         "pembersih-data-csv",
         "perapi-nama-file-massal"
+      ],
+      "products": [
+        "pembersih-csv",
+        "rapi-nama-file"
       ]
     },
     {
@@ -30,6 +36,9 @@
       "slugs": [
         "pemeriksa-duplikat-file",
         "pengarsip-otomatis-folder"
+      ],
+      "products": [
+        "pemeriksa-duplikat"
       ]
     },
     {
@@ -38,6 +47,9 @@
       "slugs": [
         "pembuat-backup-zip-terjadwal",
         "pemeriksa-tautan-massal"
+      ],
+      "products": [
+        "pengarsip-folder"
       ]
     },
     {
@@ -46,6 +58,9 @@
       "slugs": [
         "pengoptimal-gambar-massal",
         "generator-invoice-kwitansi-offline"
+      ],
+      "products": [
+        "backup-zip"
       ]
     },
     {
@@ -54,6 +69,9 @@
       "slugs": [
         "generator-slip-gaji",
         "kalkulator-hpp-harga-jual"
+      ],
+      "products": [
+        "pemeriksa-tautan"
       ]
     },
     {
@@ -62,6 +80,9 @@
       "slugs": [
         "audit-kesehatan-spreadsheet",
         "pencatat-kas-usaha"
+      ],
+      "products": [
+        "kalkulator-hpp"
       ]
     },
     {
@@ -74,7 +95,8 @@
         "ringkasan minggu",
         "pemeriksaan katalog akhir",
         "usulan 3 Gig baru untuk minggu berikutnya"
-      ]
+      ],
+      "products": []
     }
   ]
 }

@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from check_products import check_all as check_all_products  # noqa: E402
 from gig_paths import STATUS_FOLDER, load_gig  # noqa: E402
 from promote_gig import promote  # noqa: E402
 from validate_gigs import FAIL, load_config, validate_all  # noqa: E402
@@ -153,10 +154,20 @@ def check_gig(root: Path, slug: str, generic: tuple[set[str], set[str]]) -> dict
     }
 
 
+def check_product(root: Path, slug: str) -> dict:
+    """Produk harus ada, lolos gate, dan punya minimal 8 tes yang lulus."""
+    matches = check_all_products(root, [slug])
+    if not matches:
+        return {"slug": slug, "problems": [f"produk products/{slug}/ belum ada"], "tes": 0}
+    info = matches[0]
+    return {"slug": slug, "problems": list(info["problems"]), "tes": info.get("jumlah_tes", 0)}
+
+
 def run_day(root: Path, day: str, dry_run: bool = False) -> dict:
     schedule = load_schedule(root)
     entry = day_entry(schedule, day)
     generic = generic_sets(root)
+    products = [check_product(root, slug) for slug in entry.get("products", [])]
     results = []
     for slug in entry.get("slugs", []):
         result = check_gig(root, slug, generic)
@@ -170,7 +181,7 @@ def run_day(root: Path, day: str, dry_run: bool = False) -> dict:
         elif not result["problems"] and result["status"] == "ready":
             result["promoted"] = "sudah"
         results.append(result)
-    return {"date": day, "theme": entry.get("theme", ""), "results": results}
+    return {"date": day, "theme": entry.get("theme", ""), "products": products, "results": results}
 
 
 def render_report(run: dict) -> str:
@@ -188,6 +199,13 @@ def render_report(run: dict) -> str:
         lines.append(f"| `{result['slug']}` | {result['status']} | {promoted} | {notes} |")
     blocked = [result for result in run["results"] if result["problems"]]
     lines += ["", f"Ringkas: {len(run['results']) - len(blocked)}/{len(run['results'])} Gig lolos semua syarat."]
+    if run.get("products"):
+        lines.append("")
+    for product in run.get("products", []):
+        state = "GAGAL" if product["problems"] else "siap"
+        lines.append(f"Produk hari ini: `{product['slug']}` — {state} ({product['tes']} tes).")
+        for problem in product["problems"]:
+            lines.append(f"- {problem}")
     if blocked:
         lines += ["", "## Blocker", ""]
         lines += [f"- `{result['slug']}`: {'; '.join(result['problems'])}" for result in blocked]
@@ -220,6 +238,9 @@ def check_schedule(schedule: dict) -> list[str]:
     slugs = [slug for day in days for slug in day.get("slugs", [])]
     if len(slugs) != len(set(slugs)):
         problems.append("ada Gig yang dijadwalkan dua kali")
+    products = [slug for day in days for slug in day.get("products", [])]
+    if len(products) != len(set(products)):
+        problems.append("ada produk yang dijadwalkan dua kali")
     return problems
 
 
@@ -260,7 +281,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{state:8} {result['slug']:34} status={result['status']:6} promosi={result['promoted']}")
         for problem in result["problems"]:
             print(f"         - {problem}")
+    for product in run.get("products", []):
+        state = "BLOCKED" if product["problems"] else "OK"
+        print(f"{state:8} produk:{product['slug']:24} tes={product['tes']}")
+        for problem in product["problems"]:
+            print(f"         - {problem}")
     blocked = sum(1 for result in run["results"] if result["problems"])
+    blocked += sum(1 for product in run.get("products", []) if product["problems"])
     print(json.dumps({"tanggal": run["date"], "gig": len(run["results"]), "blocker": blocked}, ensure_ascii=False))
     return OK if blocked == 0 else BLOCKED
 

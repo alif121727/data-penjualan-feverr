@@ -43,6 +43,41 @@ def gig_payload(slug: str, requirements: list[str] | None = None, faq: list[dict
     }
 
 
+ALAT = 'VERSION = "1.0.0"\n\n\ndef ganda(value):\n    return value * 2\n'
+ALAT_TES = """
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import alat  # noqa: E402
+
+
+class AlatTests(unittest.TestCase):
+{body}
+
+
+if __name__ == "__main__":
+    unittest.main()
+"""
+
+
+def make_product(root: Path, slug: str, tests: int = 9, failing: bool = False) -> None:
+    directory = root / "products" / slug
+    (directory / "tests").mkdir(parents=True, exist_ok=True)
+    (directory / "samples").mkdir(exist_ok=True)
+    (directory / "README.md").write_text(
+        "# Alat\n\n```bash\npython3 alat.py\n```\n\n## Batas\n\nUji saja.\n", encoding="utf-8"
+    )
+    (directory / "alat.py").write_text(ALAT, encoding="utf-8")
+    (directory / "samples" / "contoh.csv").write_text("a,b\n1,2\n", encoding="utf-8")
+    body = "\n".join(f"    def test_{i}(self):\n        self.assertTrue(True)" for i in range(tests))
+    if failing:
+        body += "\n    def test_gagal(self):\n        self.assertEqual(1, 2)"
+    (directory / "tests" / "test_alat.py").write_text(ALAT_TES.format(body=body), encoding="utf-8")
+
+
 def build_root(tmp: Path, slugs: list[str], schedule_days: list[dict], *, brief: bool = True,
                qa: str | None = "PASS", shared: bool = False) -> Path:
     root = tmp
@@ -75,6 +110,12 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual(len(slugs), len(set(slugs)))
         for slug in slugs:
             self.assertIsNotNone(production_run.gig_dir(ROOT, slug), f"{slug} tidak ada di folder Gig")
+
+    def test_schedule_targets_seven_products(self):
+        schedule = production_run.load_schedule(ROOT)
+        products = [slug for day in schedule["days"] for slug in day.get("products", [])]
+        self.assertGreaterEqual(len(products), 7, "minggu ini minimal 7 produk")
+        self.assertEqual(len(products), len(set(products)))
 
     def test_gap_between_days_is_invalid(self):
         schedule = {"days": [{"date": "2026-12-25", "slugs": []}, {"date": "2026-12-27", "slugs": []}]}
@@ -156,6 +197,35 @@ class RunDayTests(unittest.TestCase):
             root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"]}], qa=None)
             run = production_run.run_day(root, "2026-12-25")
         self.assertTrue(any("laporan QA" in problem for problem in run["results"][0]["problems"]))
+
+    def test_product_for_the_day_is_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": ["alat-uji"]}])
+            make_product(root, "alat-uji")
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertEqual(run["products"][0]["problems"], [])
+        self.assertEqual(run["products"][0]["tes"], 9)
+
+    def test_missing_product_blocks_the_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": ["belum-ada"]}])
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertTrue(any("belum ada" in problem for problem in run["products"][0]["problems"]))
+
+    def test_product_with_failing_tests_blocks_the_day(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": ["alat-uji"]}])
+            make_product(root, "alat-uji", failing=True)
+            run = production_run.run_day(root, "2026-12-25")
+        self.assertTrue(any("tes gagal" in problem for problem in run["products"][0]["problems"]))
+
+    def test_report_mentions_product_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": ["alat-uji"]}])
+            make_product(root, "alat-uji")
+            run = production_run.run_day(root, "2026-12-25")
+            text = production_run.render_report(run)
+        self.assertIn("Produk hari ini: `alat-uji`", text)
 
     def test_report_written_and_dry_run_changes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:

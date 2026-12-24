@@ -75,3 +75,24 @@ status pertanyaan menjadi `ANSWERED_WITH_CONDITIONS`.
 | `append_log()` baca-lalu-tulis dapat menghapus baris proses lain | append mode + `fcntl.flock` (fallback bila tidak tersedia) + dokumentasi invariant satu penulis per pertanyaan | `test_append_log_keeps_existing_lines` |
 
 Bukti: `Ran 97 tests ... OK` di branch ini setelah rebase di atas PR #5 (72 + 25 tes bridge).
+
+## Lock Windows (persetujuan pemilik PR #8, 2026-12-24 16:52Z)
+
+Permintaan: perbaikan `append_log()` agar benar di Windows 11 tanpa `fcntl`.
+
+- `exclusive_file_lock()` membuat berkas `.lock` dengan `os.open(..., O_CREAT|O_EXCL)` dan menunggu
+  sampai lock dilepas, lalu dihapus di blok `finally`; di POSIX `fcntl.flock` tetap dipakai sebagai
+  lapisan tambahan. Jalur tanpa `fcntl` tidak lagi melewati lock.
+- Tes: `test_append_log_keeps_existing_lines`, `test_windows_lock_without_fcntl`.
+- Bukti: `Ran 100 tests ... OK` (branch ini setelah rebase di atas `main`).
+
+## Sinkronisasi setelah PR #2 dan PR #5 di-merge pemilik (2026-12-25 00:02Z)
+
+- PR #2 (`.ai-collab/` + protokol) dan PR #5 (CI) sudah masuk `main`; issue #4 ditutup pemilik.
+- Branch ini di-rebase ke `main` baru (tanpa konflik, riwayat ditulis ulang dengan
+  `--force-with-lease` pada branch milik sendiri; `main` tidak disentuh).
+- PR #8 berubah dari `CONFLICTING` menjadi `MERGEABLE`.
+- Gate pada branch ini: `Ran 100 tests ... OK`, `validate_gigs.py` 17 Gig 0 FAIL,
+  `check_docs.py` sinkron (17 Gig), `check_secrets.py` **exit 1** karena dua temuan di
+  `tests/test_check_secrets.py` (warisan `main` hasil PR #5, bukan dari branch ini). Rincian di
+  komentar PR #8 dan issue #4.

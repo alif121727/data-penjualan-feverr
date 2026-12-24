@@ -45,3 +45,23 @@ issue GitHub sebagai kanal percakapan, `scripts/collab.py` sebagai penjaga forma
 - **Belum diuji**: satu putaran jawaban ChatGPT yang nyata (butuh ChatGPT membalas issue #7);
   `new-question` yang membuat issue sudah terbukti sekali (issue #7) tetapi belum diuji berulang
   pada kondisi gagal jaringan.
+
+## Tindak lanjut review ChatGPT (APPROVE_WITH_CONDITIONS, 2026-12-24)
+
+Enam celah yang disebut review sudah ditutup, semuanya beruji:
+
+| Celah | Perbaikan | Tes |
+| --- | --- | --- |
+| ID membentuk path sebelum divalidasi (path traversal) | `validate_id()` dengan `fullmatch` sebelum path dibuat, di `attach-response` dan `check` | `test_traversal_ids_rejected_without_touching_outside` |
+| ID bisa dipakai ulang setelah diarsipkan | `used_ids()` memindai inbox + outbox + archive (rekursif) + log | `test_archived_id_not_reallocated` |
+| Isi pertanyaan dikirim ke GitHub sebelum dipindai | pemindaian rahasia di `validate_question()`, sebelum `create_issue()` | `test_secret_in_question_blocks_issue_creation` |
+| Alokasi ID tanpa penjagaan balapan | `exclusive_create()` (`O_CREAT|O_EXCL`), gagal keras | `test_id_collision_fails_hard_instead_of_silently_bumping` |
+| Tulis jawaban/status/log tidak atomik | `atomic_write()` + kode keluar 3 yang bisa dipulihkan `check` | `test_partial_write_is_recoverable_by_check` |
+| Metadata/bagian ganda, penafian di luar `Owner approval` | parsing ketat: metadata duplikat, heading duplikat, penafian wajib di dalam bagian | `test_duplicate_metadata_rejected`, `test_duplicate_heading_rejected`, `test_disclaimer_outside_owner_section_rejected` |
+
+Bukti ulang: `Ran 84 tests ... OK` (76 + 8 tes baru), `check_docs.py` sinkron, `check_secrets.py` 0 temuan,
+`collab.py check` melaporkan `ditolak: 0`.
+
+Putaran nyata sudah terjadi: `Q-20261224-001` (issue #7) dijawab ChatGPT dengan
+`APPROVE_WITH_CONDITIONS`, disimpan sebagai `.ai-collab/outbox/chatgpt_responses/R-Q-20261224-001.md`,
+status pertanyaan menjadi `ANSWERED_WITH_CONDITIONS`.

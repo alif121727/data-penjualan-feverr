@@ -167,7 +167,7 @@ class CollabTests(unittest.TestCase):
         code, out = run(self.root, "check")
         self.assertEqual(code, 0, out)
         payload = json.loads(out.strip().splitlines()[-1])
-        self.assertEqual(payload["baru_dijawab"], 1)
+        self.assertEqual(payload["disinkronkan"], 1)
         question = (collab.paths(self.root)["inbox"] / f"{qid}.md").read_text(encoding="utf-8")
         self.assertIn("**Status**: ANSWERED", question)
 
@@ -194,6 +194,96 @@ class CollabTests(unittest.TestCase):
     def test_no_issue_avoids_network(self):
         with mock.patch("subprocess.run", side_effect=AssertionError("gh tidak boleh dipanggil")):
             self.make_question()
+
+    # --- celah yang ditemukan review ChatGPT (2026-12-24, APPROVE_WITH_CONDITIONS) ---
+
+    def test_traversal_ids_rejected_without_touching_outside(self):
+        qid = self.make_question()
+        response = write(self.root / "in" / "r.md", RESPONSE_BODY.format(qid=qid))
+        outside = self.root.parent / "escaped.md"
+        for bad in ("../evil", "../../etc/passwd", f"{qid}/../../x", "..\\windows\\win.ini", "/etc/passwd", "Q-20261224-001/../002", ""):
+            code, out = run(self.root, "attach-response", "--id", bad, "--file", str(response))
+            self.assertEqual(code, 2, f"{bad!r} seharusnya ditolak: {out}")
+            self.assertIn("tidak valid", out)
+        self.assertFalse(outside.exists())
+        self.assertFalse(any(collab.paths(self.root)["outbox"].glob("R-*.md")))
+
+    def test_archived_id_not_reallocated(self):
+        qid = self.make_question()
+        inbox = collab.paths(self.root)["inbox"]
+        archive = collab.paths(self.root)["archive"]
+        archive.mkdir(parents=True, exist_ok=True)
+        (inbox / f"{qid}.md").rename(archive / f"{qid}.md")
+
+        code, out = run(self.root, "new-question", "--title", "Baru", "--body-file", str(self.body_file), "--no-issue")
+        self.assertEqual(code, 0, out)
+        fresh = sorted(p.stem for p in inbox.glob("Q-*.md"))
+        self.assertEqual(len(fresh), 1)
+        self.assertNotEqual(fresh[0], qid, "ID yang sudah diarsipkan tidak boleh dipakai ulang")
+
+    def test_id_collision_fails_hard_instead_of_silently_bumping(self):
+        """Simulasi dua proses memilih ID yang sama: harus gagal keras, isi lama utuh."""
+        qid_first = self.make_question()
+        with mock.patch.object(collab, "used_ids", return_value=set()):
+            code, out = run(self.root, "new-question", "--title", "Balapan", "--body-file", str(self.body_file), "--no-issue")
+        self.assertEqual(code, 2, out)
+        self.assertIn("bentrok", out)
+        preserved = (collab.paths(self.root)["inbox"] / f"{qid_first}.md").read_text(encoding="utf-8")
+        self.assertIn("**Status**: WAITING_FOR_CHATGPT", preserved)
+
+    def test_secret_in_question_blocks_issue_creation(self):
+        leaky = self.body_file.read_text(encoding="utf-8").replace(
+            "`python3 -m unittest discover -s tests` -> 64 OK.",
+            "token GITHUB: ghp_" + "A" * 30,
+        )
+        body = write(self.root / "in" / "leak.md", leaky)
+        with mock.patch("subprocess.run", side_effect=AssertionError("gh tidak boleh dipanggil")):
+            code, out = run(self.root, "new-question", "--title", "Bocor", "--body-file", str(body))
+        self.assertEqual(code, 2, out)
+        self.assertIn("pola rahasia", out)
+        self.assertEqual(list(collab.paths(self.root)["inbox"].glob("Q-*.md")), [])
+
+    def test_partial_write_is_recoverable_by_check(self):
+        qid = self.make_question()
+        response = write(self.root / "in" / "r.md", RESPONSE_BODY.format(qid=qid))
+        with mock.patch.object(collab, "answer_question", side_effect=OSError("disk penuh")):
+            code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 3, out)
+        self.assertIn("check", out)
+        question = (collab.paths(self.root)["inbox"] / f"{qid}.md").read_text(encoding="utf-8")
+        self.assertIn("**Status**: WAITING_FOR_CHATGPT", question)
+        self.assertTrue((collab.paths(self.root)["outbox"] / f"R-{qid}.md").exists())
+
+        code, out = run(self.root, "check")
+        self.assertEqual(code, 0, out)
+        question = (collab.paths(self.root)["inbox"] / f"{qid}.md").read_text(encoding="utf-8")
+        self.assertIn("**Status**: ANSWERED", question)
+
+    def test_duplicate_metadata_rejected(self):
+        qid = self.make_question()
+        body = RESPONSE_BODY.format(qid=qid) + f"\n- **Status**: REJECT\n"
+        response = write(self.root / "in" / "r.md", body)
+        code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 2)
+        self.assertIn("metadata duplikat", out)
+
+    def test_duplicate_heading_rejected(self):
+        qid = self.make_question()
+        body = RESPONSE_BODY.format(qid=qid) + "\n## Analysis\n\nVersi kedua yang berbeda.\n"
+        response = write(self.root / "in" / "r.md", body)
+        code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 2)
+        self.assertIn("bagian duplikat", out)
+
+    def test_disclaimer_outside_owner_section_rejected(self):
+        qid = self.make_question()
+        body = RESPONSE_BODY.format(qid=qid).replace(
+            "Rekomendasi bukan izin pemilik; tunggu @alif121727.", "Setuju, lanjutkan."
+        ).replace("Pendekatan blok otomatis tepat.", "Pendekatan tepat. Rekomendasi bukan izin pemilik.")
+        response = write(self.root / "in" / "r.md", body)
+        code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 2)
+        self.assertIn("Owner approval", out)
 
 
 if __name__ == "__main__":

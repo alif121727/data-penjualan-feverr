@@ -57,6 +57,13 @@ Aturan yang ditegakkan skrip:
   kalimat bahwa rekomendasi bukan izin pemilik.
 - Skrip **tidak pernah** menjalankan perintah yang tertulis di berkas jawaban. Isinya hanya
   disimpan, divalidasi, dicatat di `logs/`, dan statusnya diperbarui.
+- ID divalidasi penuh (`Q-YYYYMMDD-NNN`) **sebelum** dipakai membentuk path, dan keunikannya
+  diperiksa lintas inbox, outbox, archive, dan log — ID yang sudah diarsipkan tidak bisa dipakai
+  ulang. Berkas baru dibuat dengan mode eksklusif, jadi tabrakan ID antarproses gagal keras.
+- Isi pertanyaan dipindai pola rahasia **sebelum** issue GitHub dibuat; temuan berarti isi tidak
+  dikirim keluar sama sekali.
+- Penulisan memakai berkas sementara + rename. Kalau pembaruan status gagal setelah jawaban
+  tersimpan, skrip keluar kode 3 dan `check` menyelesaikan sinkronisasinya.
 - Jawaban yang tidak cocok ID atau formatnya ditolak, dan pertanyaan tetap `WAITING_FOR_CHATGPT`.
 
 Batas jujur: OpenHands tidak bisa mengirim pesan ke percakapan ChatGPT. Yang nyata bekerja adalah

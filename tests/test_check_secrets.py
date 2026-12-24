@@ -104,5 +104,17 @@ class CheckSecretsTests(unittest.TestCase):
         self.assertEqual(hits, [])
 
 
+    def test_scans_test_files_for_synthesised_secret(self):
+        fake = "AKIA" + "R" * 16
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            test_dir = root / "tests"
+            test_dir.mkdir()
+            fixture = test_dir / "test_fixture.py"
+            fixture.write_text(f"AWS_KEY={fake}\\n", encoding="utf-8")
+            hits = check_secrets.scan(root)
+        self.assertEqual(hits, [("tests/test_fixture.py", 1)])
+
+
 if __name__ == "__main__":
     unittest.main()

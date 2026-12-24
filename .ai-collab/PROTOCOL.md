@@ -41,6 +41,13 @@ Task file **bukan** mutex. Lock yang otoritatif adalah **issue GitHub**:
 | `done` | diterima dan sudah di-merge | Pemilik |
 | `blocked` | menunggu tugas lain / akses | OpenHands |
 
+## Kanal komunikasi
+
+Pertanyaan dan jawaban memakai jembatan berkas + issue: lihat `.ai-collab/README.md`.
+Ringkasnya: `scripts/collab.py new-question` membuat berkas `Q-*` dan issue tertaut,
+`attach-response`/`check` memvalidasi jawaban `R-*`. Jangan menjawab pertanyaan di tempat lain
+supaya arsip dan kanal tidak berbeda isi.
+
 ## Format laporan OpenHands → ChatGPT
 
 Setiap tugas diakhiri dengan bagian berikut di berkas `tasks/`:

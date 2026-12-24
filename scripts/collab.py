@@ -281,6 +281,15 @@ def scan_secrets(text: str) -> int:
     return sum(1 for line in text.splitlines() if any(pattern.search(line) for pattern in SECRET_PATTERNS))
 
 
+def validate_title(title: str) -> str:
+    title = (title or "").strip()
+    if not title:
+        raise CollabError("judul pertanyaan tidak boleh kosong")
+    if scan_secrets(title):
+        raise CollabError("judul pertanyaan mengandung pola rahasia; isi tidak dikirim ke GitHub")
+    return title
+
+
 def validate_question(text: str) -> None:
     duplicates = duplicate_headings(text)
     if duplicates:
@@ -362,6 +371,7 @@ def build_question(title: str, body: str, question_id: str, issue: str | None) -
 def cmd_new_question(args: argparse.Namespace) -> int:
     root = Path(args.root).resolve()
     layout = ensure_layout(root)
+    title = validate_title(args.title)
     body = Path(args.body_file).read_text(encoding="utf-8")
     validate_question(body)
 
@@ -370,13 +380,13 @@ def cmd_new_question(args: argparse.Namespace) -> int:
 
     # Arsip lokal ditulis lebih dulu dengan mode eksklusif: ID tidak bisa dipakai dua penulis,
     # dan pertanyaan tetap tersimpan walau pembuatan issue gagal.
-    exclusive_create(path, build_question(args.title, body, question_id, None))
+    exclusive_create(path, build_question(title, body, question_id, None))
 
     issue = None
     if not args.no_issue:
         issue = create_issue(
             args.repo,
-            f"[collab] {question_id} — {args.title}",
+            f"[collab] {question_id} — {title}",
             f"Pertanyaan OpenHands untuk ChatGPT. Arsip: `.ai-collab/inbox/chatgpt_questions/{question_id}.md`.\n\n"
             f"Jawab dengan format `.ai-collab/outbox/chatgpt_responses/RESPONSE_TEMPLATE.md` "
             f"dan sebutkan `Request ID: {question_id}`.\n\n---\n\n{body.strip()}\n",
@@ -385,7 +395,7 @@ def cmd_new_question(args: argparse.Namespace) -> int:
             text = path.read_text(encoding="utf-8")
             atomic_write(path, write_meta(text, "Issue", issue))
 
-    append_log(root, f"NEW {question_id} | {args.title} | issue={issue or '-'}")
+    append_log(root, f"NEW {question_id} | {title} | issue={issue or '-'}")
     print(f"{question_id} dibuat: {path.relative_to(root).as_posix()}")
     if issue:
         print(f"issue: {issue}")
@@ -475,16 +485,24 @@ def cmd_check(args: argparse.Namespace) -> int:
             problems += 1
             continue
         status = DECISION_TO_QUESTION_STATUS[decision]
-        if question.status == status:
-            continue
-        try:
-            answer_question(question.path, status)
-        except OSError as exc:
-            print(f"gagal memperbarui status {response_id}: {exc}", file=sys.stderr)
-            problems += 1
-            continue
-        append_log(root, f"CHECK {response_id} | {decision} | status={status}")
-        synced += 1
+        changed = False
+        if question.status != status:
+            try:
+                answer_question(question.path, status)
+            except OSError as exc:
+                print(f"gagal memperbarui status {response_id}: {exc}", file=sys.stderr)
+                problems += 1
+                continue
+            changed = True
+        if changed or not log_has(root, response_id, status):
+            note = "CHECK" if changed else "CHECK-LOG-DIPULIHKAN"
+            try:
+                append_log(root, f"{note} {response_id} | {decision} | status={status}")
+            except OSError as exc:
+                print(f"gagal menulis log {response_id}: {exc}", file=sys.stderr)
+                problems += 1
+                continue
+            synced += 1
 
     pending_after = sum(1 for q in iter_questions(root) if q.status == WAITING)
     print(
@@ -527,11 +545,43 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 
 def append_log(root: Path, line: str) -> None:
+    """Tambah satu baris; append + kunci eksklusif supaya dua proses tidak menghapus baris lain.
+
+    Bridge mengikuti invariant satu penulis per pertanyaan, tetapi kunci ini menjaga log tetap utuh
+    bila dua proses menulis pertanyaan berbeda pada saat yang sama.
+    """
     layout = paths(root)
     layout["logs"].mkdir(parents=True, exist_ok=True)
     log = layout["logs"] / f"{datetime.now(JAKARTA).strftime('%Y-%m-%d')}.log"
-    existing = log.read_text(encoding="utf-8") if log.exists() else ""
-    atomic_write(log, existing + f"{now_iso()} | {line}\n")
+    payload = f"{now_iso()} | {line}\n"
+    with log.open("a", encoding="utf-8") as handle:
+        try:
+            import fcntl
+
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        except (ImportError, OSError):
+            pass
+        handle.write(payload)
+        handle.flush()
+        try:
+            import fcntl
+
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        except (ImportError, OSError):
+            pass
+
+
+def log_has(root: Path, question_id: str, status: str) -> bool:
+    """True bila log memuat entri untuk ID ini dengan status tersebut."""
+    layout = paths(root)
+    if not layout["logs"].exists():
+        return False
+    needle = f"{question_id}"
+    for log in sorted(layout["logs"].glob("*.log")):
+        for line in log.read_text(encoding="utf-8").splitlines():
+            if needle in line and status in line:
+                return True
+    return False
 
 
 def main(argv: list[str] | None = None) -> int:

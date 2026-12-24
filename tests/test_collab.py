@@ -259,6 +259,54 @@ class CollabTests(unittest.TestCase):
         question = (collab.paths(self.root)["inbox"] / f"{qid}.md").read_text(encoding="utf-8")
         self.assertIn("**Status**: ANSWERED", question)
 
+    def test_secret_in_title_blocks_issue_creation(self):
+        leaky_title = "Tanya token ghp_" + "B" * 30
+        with mock.patch("subprocess.run", side_effect=AssertionError("gh tidak boleh dipanggil")):
+            code, out = run(self.root, "new-question", "--title", leaky_title, "--body-file", str(self.body_file))
+        self.assertEqual(code, 2, out)
+        self.assertIn("judul", out)
+        self.assertEqual(list(collab.paths(self.root)["inbox"].glob("Q-*.md")), [])
+
+    def test_empty_title_rejected(self):
+        code, out = run(self.root, "new-question", "--title", "   ", "--body-file", str(self.body_file), "--no-issue")
+        self.assertEqual(code, 2)
+        self.assertIn("kosong", out)
+
+    def test_check_restores_missing_log_line(self):
+        """Status sudah benar tetapi log hilang (mis. append_log gagal) harus dipulihkan check."""
+        qid = self.make_question()
+        response = write(self.root / "in" / "r.md", RESPONSE_BODY.format(qid=qid))
+        with mock.patch.object(collab, "append_log", side_effect=OSError("log penuh")):
+            code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 3, out)
+        question = (collab.paths(self.root)["inbox"] / f"{qid}.md").read_text(encoding="utf-8")
+        self.assertIn("**Status**: ANSWERED", question)
+        logs = list(collab.paths(self.root)["logs"].glob("*.log"))
+        self.assertFalse(any("RESPONSE" in log.read_text(encoding="utf-8") for log in logs))
+
+        code, out = run(self.root, "check")
+        self.assertEqual(code, 0, out)
+        payload = json.loads(out.strip().splitlines()[-1])
+        self.assertEqual(payload["disinkronkan"], 1)
+        self.assertTrue(collab.log_has(self.root, qid, "ANSWERED"))
+        self.assertIn("CHECK-LOG-DIPULIHKAN", "".join(log.read_text(encoding="utf-8") for log in logs))
+
+    def test_check_handles_log_write_failure_without_traceback(self):
+        qid = self.make_question()
+        write(collab.paths(self.root)["outbox"] / f"R-{qid}.md", RESPONSE_BODY.format(qid=qid))
+        with mock.patch.object(collab, "append_log", side_effect=OSError("cakram penuh")):
+            code, out = run(self.root, "check")
+        self.assertEqual(code, 1, out)
+        self.assertIn("gagal menulis log", out)
+
+    def test_append_log_keeps_existing_lines(self):
+        self.make_question()
+        collab.append_log(self.root, "BARIS-UJI-SATU")
+        collab.append_log(self.root, "BARIS-UJI-DUA")
+        log = sorted(collab.paths(self.root)["logs"].glob("*.log"))[0].read_text(encoding="utf-8")
+        self.assertIn("BARIS-UJI-SATU", log)
+        self.assertIn("BARIS-UJI-DUA", log)
+
     def test_duplicate_metadata_rejected(self):
         qid = self.make_question()
         body = RESPONSE_BODY.format(qid=qid) + f"\n- **Status**: REJECT\n"

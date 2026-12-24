@@ -65,3 +65,13 @@ Bukti ulang: `Ran 84 tests ... OK` (76 + 8 tes baru), `check_docs.py` sinkron, `
 Putaran nyata sudah terjadi: `Q-20261224-001` (issue #7) dijawab ChatGPT dengan
 `APPROVE_WITH_CONDITIONS`, disimpan sebagai `.ai-collab/outbox/chatgpt_responses/R-Q-20261224-001.md`,
 status pertanyaan menjadi `ANSWERED_WITH_CONDITIONS`.
+
+## Tindak lanjut review lanjutan ChatGPT (PR #8, 2026-12-24)
+
+| Temuan | Perbaikan | Tes |
+| --- | --- | --- |
+| Judul pertanyaan tidak dipindai sebelum dikirim ke issue | `validate_title()`: judul kosong atau berpola rahasia ditolak sebelum `create_issue()` | `test_secret_in_title_blocks_issue_creation`, `test_empty_title_rejected` |
+| `check` tidak memulihkan log bila status sudah benar | `log_has()` + `check` menulis `CHECK-LOG-DIPULIHKAN`; gagal tulis log ditangani tanpa traceback | `test_check_restores_missing_log_line`, `test_check_handles_log_write_failure_without_traceback` |
+| `append_log()` baca-lalu-tulis dapat menghapus baris proses lain | append mode + `fcntl.flock` (fallback bila tidak tersedia) + dokumentasi invariant satu penulis per pertanyaan | `test_append_log_keeps_existing_lines` |
+
+Bukti: `Ran 97 tests ... OK` di branch ini setelah rebase di atas PR #5 (72 + 25 tes bridge).

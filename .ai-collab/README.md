@@ -60,10 +60,13 @@ Aturan yang ditegakkan skrip:
 - ID divalidasi penuh (`Q-YYYYMMDD-NNN`) **sebelum** dipakai membentuk path, dan keunikannya
   diperiksa lintas inbox, outbox, archive, dan log — ID yang sudah diarsipkan tidak bisa dipakai
   ulang. Berkas baru dibuat dengan mode eksklusif, jadi tabrakan ID antarproses gagal keras.
-- Isi pertanyaan dipindai pola rahasia **sebelum** issue GitHub dibuat; temuan berarti isi tidak
-  dikirim keluar sama sekali.
-- Penulisan memakai berkas sementara + rename. Kalau pembaruan status gagal setelah jawaban
-  tersimpan, skrip keluar kode 3 dan `check` menyelesaikan sinkronisasinya.
+- Isi pertanyaan **dan judulnya** dipindai pola rahasia **sebelum** issue GitHub dibuat; temuan
+  berarti isi tidak dikirim keluar sama sekali.
+- Penulisan memakai berkas sementara + rename. Kalau pembaruan status atau log gagal setelah
+  jawaban tersimpan, skrip keluar kode 3 dan `check` menyelesaikan sinkronisasinya — termasuk
+  menulis ulang baris log yang hilang (`CHECK-LOG-DIPULIHKAN`).
+- Log ditulis dengan mode append + kunci berkas; invariant yang dipegang: **satu penulis aktif per
+  pertanyaan**. Kunci menjaga log tetap utuh bila dua proses mengerjakan pertanyaan berbeda.
 - Jawaban yang tidak cocok ID atau formatnya ditolak, dan pertanyaan tetap `WAITING_FOR_CHATGPT`.
 
 Batas jujur: OpenHands tidak bisa mengirim pesan ke percakapan ChatGPT. Yang nyata bekerja adalah

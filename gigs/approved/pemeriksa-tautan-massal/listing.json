@@ -1,24 +1,24 @@
 {
   "slug": "pemeriksa-tautan-massal",
-  "status": "draft",
-  "title": "Pemeriksa Tautan Massal — pasang & sesuaikan",
-  "category": "Programming & Tech > Scripts & Utilities",
+  "status": "ready",
+  "title": "Pemeriksa Tautan Massal — temukan tautan mati & redirect",
+  "category": "Programming & Tech > Software Development",
   "tags": [
-    "python",
-    "otomasi",
-    "skrip python",
-    "excel otomatis",
-    "alat kerja"
+    "cek tautan mati",
+    "broken link",
+    "cek redirect",
+    "seo",
+    "python"
   ],
   "character_counts": {
-    "title": 44,
-    "description": 924,
+    "title": 56,
+    "description": 1115,
     "tags": [
-      6,
-      7,
+      15,
+      11,
       12,
-      14,
-      10
+      3,
+      6
     ]
   },
   "packages": [
@@ -32,14 +32,14 @@
     {
       "tier": "standard",
       "name": "Standard",
-      "price_usd": 40,
+      "price_usd": 45,
       "delivery_days": 4,
       "revisions": 2
     },
     {
       "tier": "premium",
       "name": "Premium",
-      "price_usd": 70,
+      "price_usd": 80,
       "delivery_days": 6,
       "revisions": 4
     }
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T17:36:07+00:00"
 }

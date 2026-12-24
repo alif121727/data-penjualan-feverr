@@ -1,24 +1,24 @@
 {
-  "slug": "generator-invoice-kwitansi-offline",
-  "status": "draft",
-  "title": "Generator Invoice & Kwitansi Offline — pasang & sesuaikan",
-  "category": "Programming & Tech > Scripts & Utilities",
+  "slug": "perapi-nama-file-massal",
+  "status": "ready",
+  "title": "Perapi Nama File Massal — rename aman, ada undo",
+  "category": "Programming & Tech > Software Development",
   "tags": [
+    "rename file",
+    "rapikan nama file",
+    "otomasi file",
     "python",
-    "otomasi",
-    "generate pdf",
-    "dokumen",
-    "skrip python"
+    "cli"
   ],
   "character_counts": {
-    "title": 57,
-    "description": 984,
+    "title": 47,
+    "description": 1167,
     "tags": [
-      6,
-      7,
+      11,
+      17,
       12,
-      7,
-      12
+      6,
+      3
     ]
   },
   "packages": [
@@ -32,14 +32,14 @@
     {
       "tier": "standard",
       "name": "Standard",
-      "price_usd": 45,
+      "price_usd": 40,
       "delivery_days": 4,
       "revisions": 2
     },
     {
       "tier": "premium",
       "name": "Premium",
-      "price_usd": 80,
+      "price_usd": 70,
       "delivery_days": 6,
       "revisions": 4
     }
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T17:36:08+00:00"
 }

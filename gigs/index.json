@@ -8,8 +8,8 @@
     },
     {
       "slug": "generator-invoice-kwitansi-offline",
-      "title": "Generator Invoice & Kwitansi Offline — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Generator Invoice & Kwitansi Offline — satu file HTML",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -50,8 +50,8 @@
     },
     {
       "slug": "pemeriksa-tautan-massal",
-      "title": "Pemeriksa Tautan Massal — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Pemeriksa Tautan Massal — temukan tautan mati & redirect",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -80,8 +80,8 @@
     },
     {
       "slug": "perapi-nama-file-massal",
-      "title": "Perapi Nama File Massal — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Perapi Nama File Massal — rename aman, ada undo",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {

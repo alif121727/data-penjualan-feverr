@@ -1,0 +1,99 @@
+{
+  "slug": "perapi-nama-file-massal",
+  "status": "ready",
+  "title": "Perapi Nama File Massal — rename aman, ada undo",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "rename file",
+    "rapikan nama file",
+    "otomasi file",
+    "python",
+    "cli"
+  ],
+  "description": "Ratusan file dari kamera, hasil scan, unduhan, atau ekspor aplikasi biasanya bernama berantakan seperti IMG_2031.JPG atau Dokumen (3).pdf. Mengganti namanya satu per satu lambat dan rawan salah.\n\nSaya memasang alat Perapi Nama File Massal yang sudah jadi dan teruji (19 pengujian otomatis lulus), lalu menyesuaikan aturan penamaan dengan kebutuhan Anda.\n\nYang Anda dapat:\n- rapikan_nama.py, satu file, Python 3.8+, tanpa pip install, tanpa internet\n- Pratinjau lebih dulu: tanpa --apply tidak ada berkas yang berubah\n- Aturan nama: cari-ganti teks, besar/kecil huruf, slug, awalan tanggal, awalan/akhiran, nomor urut\n- Sortir menurut nama, waktu ubah, atau ukuran; opsi rekursif dan filter ekstensi\n- Penanganan bentrok nama (-2, -3) dan catatan rename di folder .rapikan_nama agar bisa dibatalkan dengan --undo\n- Pemasangan, uji jalan pada salinan folder Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim contoh nama file dan aturan yang diinginkan; saya pasang dan kirim hasil pratinjau; Anda cek, saya perbaiki sesuai revisi paket.\n\nBatas: hanya mengganti nama berkas, tidak memindahkan isi atau mengubah ekstensi. Pembuatan alat baru dari nol di luar cakupan.",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "Paket siap pakai + pemasangan",
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "Paket alat lengkap",
+        "Pemasangan dan uji jalan",
+        "Panduan pemakaian"
+      ],
+      "price_usd": 25
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Paket + penyesuaian data kerja Anda",
+      "delivery_days": 4,
+      "revisions": 2,
+      "features": [
+        "Semua di Basic",
+        "Penyesuaian aturan/opsi sesuai data Anda",
+        "Uji pada contoh data Anda"
+      ],
+      "price_usd": 40
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Paket + kustomisasi lanjutan + pendampingan",
+      "delivery_days": 6,
+      "revisions": 4,
+      "features": [
+        "Semua di Standard",
+        "Kustomisasi fitur/format khusus",
+        "Sesi tanya jawab 30 menit",
+        "Dokumentasi tambahan"
+      ],
+      "price_usd": 70
+    }
+  },
+  "requirements": [
+    "Sebutkan sistem operasi dan versi Python Anda (minimal Python 3.8)",
+    "Lampirkan contoh daftar nama file (boleh disamarkan) dan struktur foldernya",
+    "Sebutkan aturan nama akhir yang diinginkan: awalan, nomor urut, huruf besar/kecil, atau teks yang diganti",
+    "Sebutkan apakah subfolder perlu ikut diproses dan jenis ekstensi yang disentuh"
+  ],
+  "faq": [
+    {
+      "q": "Apakah nama file saya bisa kembali seperti semula?",
+      "a": "Bisa. Setiap eksekusi dengan --apply dicatat di folder .rapikan_nama, dan --undo membatalkan perubahan terakhir."
+    },
+    {
+      "q": "Kalau saya salah aturan, file langsung berubah?",
+      "a": "Tidak. Tanpa --apply alat hanya menampilkan pratinjau nama lama ke nama baru, jadi Anda bisa memeriksa dulu."
+    },
+    {
+      "q": "Apakah data file diunggah ke server Anda?",
+      "a": "Tidak. Alat berjalan di komputer Anda dan tidak mengirim berkas ke mana pun."
+    },
+    {
+      "q": "Berapa revisi yang saya dapat?",
+      "a": "Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian aturan yang masih dalam cakupan paket."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-24T15:18:18+00:00",
+    "updated_at": "2026-12-24T17:35:24+00:00",
+    "source": "gumroad:perapi-nama-file-massal",
+    "source_url": "https://aliffadilah.gumroad.com/l/perapi-nama-file-massal",
+    "gumroad_price_idr_cents": 2900000,
+    "gumroad_published": true,
+    "gumroad_files": [
+      "rapikan_nama.py",
+      "README.md",
+      "LICENSE.txt",
+      "DISCLAIMER.txt",
+      "tests/test_rapikan_nama.py"
+    ],
+    "pricing_basis": "automation: $40 (median riset Fiverr)",
+    "verified_at": "2026-12-25T00:45:00+00:00",
+    "verified_tests": "19 tes unittest lulus (tests/test_rapikan_nama.py)"
+  }
+}

@@ -32,3 +32,18 @@
 - Status per 2026-12-25: 17 Gig (7 ready: kalkulator-hpp-harga-jual, kas-usaha-web-app, omnidesk-ai,
   pembersih-data-csv, penggabung-pemecah-pdf, rekap-absensi-jam-kerja, skrip-otomasi-laporan; 10 draft).
 - `GIG-CATALOG.md` harus dibuat ulang dari state `gig.json` (versi lama tidak sinkron dengan folder).
+
+## Verifikasi & promosi (2026-12-25, run ketiga)
+- Verifikasi produk pakai node juga: `node --test tests/test_core.js` (7 tes) untuk produk HTML;
+  `node --test tests/` gagal karena Node 24 memperlakukan argumen direktori sebagai berkas uji.
+- `promote_gig.py` hanya memindahkan folder + `gigs/index.json`; `services/<slug>.json` (kategori,
+  harga, status) harus diperbarui manual agar cocok.
+- Urutan final: `validate` → `make_gig_image` → `build_listing` → `promote` → `build_listing` lagi
+  (listing.md menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi).
+- Status per 2026-12-25 (setelah run ketiga): 17 Gig = **10 ready, 7 draft**. Draft yang belum
+  diverifikasi: audit-kesehatan-spreadsheet, pencatat-kas-usaha, pembuat-backup-zip-terjadwal,
+  pemeriksa-duplikat-file, pengarsip-otomatis-folder, pengoptimal-gambar-massal, generator-slip-gaji
+  (fiktif, jangan dijual).
+- Butuh `openpyxl` untuk QA `audit-kesehatan-spreadsheet` (`tests/test_workbook.py` atau
+  `tests/test_audit_xlsx.py`) → `pip install openpyxl` hanya sementara, bukan dependensi repo.
+

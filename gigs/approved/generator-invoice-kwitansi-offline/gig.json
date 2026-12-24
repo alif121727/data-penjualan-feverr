@@ -1,0 +1,99 @@
+{
+  "slug": "generator-invoice-kwitansi-offline",
+  "status": "ready",
+  "title": "Generator Invoice & Kwitansi Offline — satu file HTML",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "invoice",
+    "kwitansi",
+    "nota",
+    "offline",
+    "html"
+  ],
+  "description": "Membuat invoice dan kwitansi di Word atau Excel memakan waktu: nomor diurutkan manual, terbilang diketik ulang, file mudah tertukar. Aplikasi langganan menambah biaya bulanan.\n\nSaya memasang Generator Invoice & Kwitansi Offline yang sudah jadi dan teruji (7 pengujian inti lulus) di komputer Anda, lalu menyesuaikan kop dan penomoran dengan usaha Anda.\n\nYang Anda dapat:\n- invoice-kwitansi-offline.html, satu file, dibuka dengan klik dua kali; tanpa instalasi, tanpa internet\n- Tiga jenis dokumen: invoice/faktur, kwitansi, dan nota, tata letak A4 siap cetak\n- Nomor otomatis per bulan (INV/202612/001), terbilang otomatis, PPN, diskon, DP, sisa tagihan\n- Riwayat dokumen: buka, duplikat, tandai lunas, cari; draf isian pulih saat file dibuka lagi\n- Cetak atau simpan PDF lewat dialog cetak browser; backup dan pindah komputer via JSON, rekap via CSV\n- Pemasangan, uji coba dengan data usaha Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim data usaha dan contoh item; saya setel kop serta penomoran; Anda uji satu dokumen dan saya perbaiki sesuai revisi paket.\n\nBatas: bukan aplikasi akuntansi atau stok. Data tersimpan di localStorage browser; tanpa cloud, tanpa login.",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "Paket siap pakai + pemasangan",
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "Paket alat lengkap",
+        "Pemasangan dan uji jalan",
+        "Panduan pemakaian"
+      ],
+      "price_usd": 25
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Paket + penyesuaian data kerja Anda",
+      "delivery_days": 4,
+      "revisions": 2,
+      "features": [
+        "Semua di Basic",
+        "Penyesuaian aturan/opsi sesuai data Anda",
+        "Uji pada contoh data Anda"
+      ],
+      "price_usd": 45
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Paket + kustomisasi lanjutan + pendampingan",
+      "delivery_days": 6,
+      "revisions": 4,
+      "features": [
+        "Semua di Standard",
+        "Kustomisasi fitur/format khusus",
+        "Sesi tanya jawab 30 menit",
+        "Dokumentasi tambahan"
+      ],
+      "price_usd": 80
+    }
+  },
+  "requirements": [
+    "Sebutkan browser dan sistem operasi yang dipakai (Chrome, Edge, Firefox, atau Safari versi terbaru)",
+    "Kirim data kop usaha: nama, alamat, telepon, email, dan rekening pembayaran",
+    "Sebutkan format nomor dokumen yang diinginkan (contoh INV/202612/001) dan apakah PPN dipakai",
+    "Lampirkan satu contoh item atau dokumen lama sebagai acuan tata letak"
+  ],
+  "faq": [
+    {
+      "q": "Perlu memasang aplikasi atau membuat akun?",
+      "a": "Tidak. Cukup buka berkas HTML di browser desktop. Tanpa instalasi, tanpa login, dan tanpa langganan."
+    },
+    {
+      "q": "Data usaha saya dikirim ke internet?",
+      "a": "Tidak. Aplikasi bekerja offline dan menyimpan data di localStorage browser pada komputer Anda sendiri."
+    },
+    {
+      "q": "Bisa pindah komputer atau backup data?",
+      "a": "Bisa. Ada ekspor dan impor JSON untuk memindahkan data, serta ekspor CSV untuk rekap di Excel atau Google Sheets."
+    },
+    {
+      "q": "Berapa revisi yang saya dapat?",
+      "a": "Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian kop, penomoran, atau tata letak dalam cakupan paket."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-24T15:18:18+00:00",
+    "updated_at": "2026-12-24T17:35:24+00:00",
+    "source": "gumroad:generator-invoice-kwitansi-offline",
+    "source_url": "https://aliffadilah.gumroad.com/l/generator-invoice-kwitansi-offline",
+    "gumroad_price_idr_cents": 5900000,
+    "gumroad_published": true,
+    "gumroad_files": [
+      "invoice-kwitansi-offline.html",
+      "README.md",
+      "LICENSE.txt",
+      "contoh-backup.json",
+      "tests/test_core.js"
+    ],
+    "pricing_basis": "document: $45 (median riset Fiverr)",
+    "verified_at": "2026-12-25T00:45:00+00:00",
+    "verified_tests": "7 tes inti lulus (node --test tests/test_core.js): parseAngka, terbilangRupiah, hitungItem, hitungTotal, nomorBerikut, validDokumen"
+  }
+}

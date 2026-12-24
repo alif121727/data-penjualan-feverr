@@ -9,7 +9,7 @@ tanggalnya.
 ## Katalog Gig
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **17 Gig** (7 ready, 10 draft).
+Total: **17 Gig** (10 ready, 7 draft).
 <!-- END:GIG-SUMMARY -->
 
 Rincian per Gig: [`GIG-CATALOG.md`](GIG-CATALOG.md).
@@ -21,7 +21,7 @@ Rincian per Gig: [`GIG-CATALOG.md`](GIG-CATALOG.md).
 | GitHub Actions tidak pernah memberi runner (job gagal 6-10 detik, `steps: []`) | CI tidak bisa jadi penjaga; gate dijalankan manual | pemilik: aktifkan Actions + menit/billing |
 | Token Fiverr (`FIVERR_ACCESS_TOKEN`) belum ada di lingkungan skrip | tool login Fiverr MCP menolak; sinkronisasi inbox/order belum bisa diuji | pemilik: secret |
 | Fiverr MCP tidak punya tool tulis Gig | publikasi Gig tetap manual di dashboard | tidak ada — batasan platform |
-| 13 Gig masih `draft`, belum ada listing yang tayang | belum ada pendapatan dari Fiverr | OpenHands + persetujuan pemilik per Gig |
+| 7 Gig masih `draft` (belum lolos verifikasi produk), belum ada listing yang tayang | belum ada pendapatan dari Fiverr | OpenHands + persetujuan pemilik per Gig |
 
 ## Prioritas berikutnya
 

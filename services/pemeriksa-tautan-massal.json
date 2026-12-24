@@ -10,13 +10,13 @@
   },
   "fiverr": {
     "gig_slug": "pemeriksa-tautan-massal",
-    "category": "Programming & Tech > Scripts & Utilities",
+    "category": "Programming & Tech > Software Development",
     "price_usd": {
       "basic": 25,
-      "standard": 40,
-      "premium": 70
+      "standard": 45,
+      "premium": 80
     },
-    "status": "draft"
+    "status": "ready"
   },
   "exported_at": "2026-12-24T15:18:18+00:00"
 }

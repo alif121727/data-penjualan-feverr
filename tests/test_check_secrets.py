@@ -111,7 +111,7 @@ class CheckSecretsTests(unittest.TestCase):
             test_dir = root / "tests"
             test_dir.mkdir()
             fixture = test_dir / "test_fixture.py"
-            fixture.write_text(f"AWS_KEY={fake}\\n", encoding="utf-8")
+            fixture.write_text(f"AWS_KEY={fake}\n", encoding="utf-8")
             hits = check_secrets.scan(root)
         self.assertEqual(hits, [("tests/test_fixture.py", 1)])
 

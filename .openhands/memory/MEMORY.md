@@ -15,4 +15,7 @@
 - Urutan build yang benar: `validate` → `make_gig_image` → `build_listing` → `validate` lagi, supaya snapshot `validation` di `listing.json` = OK (build sebelum gambar menulis WARN permanen di listing.json).
 - State mingguan: issue `[Fiverr Factory] YYYY-Www`. W52 = issue **#1** (dibuat 2026-12-24, Kamis). `gh` CLI belum login → pakai `curl` + `$GITHUB_TOKEN`.
 - Working tree `MEMORY.md` sering tertimpa memori proyek Gumroad (repo sebelah) → `git checkout -- .openhands/memory/MEMORY.md` dulu.
-- Log run: `.openhands/memory/2026-12-24.md`.
+- Log run: `.openhands/memory/2026-12-24.md`, `2026-12-25.md`.
+- Produksi minggu 25–31 Des 2026: jadwal `config/production-schedule.json`; runner `scripts/production_run.py --date <hari>`. Branch `ai/production-week-20261225`.
+- Gate produk: `check_products.py` (>=8 tes/produk) + `build_product_package.py` → `dist/*.zip` + `SHA256SUMS` (dist/ di-gitignore). Bukti ZIP: ekstrak ke folder kosong, tes ulang, pakai di samples.
+- Suite repo kini ~87 tes (`python3 -m unittest discover -s tests`).

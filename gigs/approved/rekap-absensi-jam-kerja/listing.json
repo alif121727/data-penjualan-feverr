@@ -1,45 +1,45 @@
 {
-  "slug": "pembersih-data-csv",
-  "status": "draft",
-  "title": "Pembersih Data CSV — pasang & sesuaikan",
-  "category": "Programming & Tech > Data Processing",
+  "slug": "rekap-absensi-jam-kerja",
+  "status": "ready",
+  "title": "Template Rekap Absensi & Jam Kerja — hitung lembur otomatis",
+  "category": "Programming & Tech > Software Development",
   "tags": [
-    "data cleaning",
-    "csv",
-    "python",
-    "rapikan data",
-    "otomasi"
+    "rekap absensi",
+    "jam kerja",
+    "lembur otomatis",
+    "excel absensi",
+    "spreadsheet"
   ],
   "character_counts": {
-    "title": 39,
-    "description": 994,
+    "title": 59,
+    "description": 1180,
     "tags": [
       13,
-      3,
-      6,
-      12,
-      7
+      9,
+      15,
+      13,
+      11
     ]
   },
   "packages": [
     {
       "tier": "basic",
       "name": "Basic",
-      "price_usd": 25,
+      "price_usd": 35,
       "delivery_days": 3,
       "revisions": 1
     },
     {
       "tier": "standard",
       "name": "Standard",
-      "price_usd": 45,
+      "price_usd": 55,
       "delivery_days": 4,
       "revisions": 2
     },
     {
       "tier": "premium",
       "name": "Premium",
-      "price_usd": 80,
+      "price_usd": 100,
       "delivery_days": 6,
       "revisions": 4
     }
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T17:07:36+00:00"
 }

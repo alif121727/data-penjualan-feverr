@@ -1,24 +1,24 @@
 {
   "slug": "kalkulator-hpp-harga-jual",
-  "status": "draft",
-  "title": "Kalkulator HPP & Harga Jual — pasang & sesuaikan",
+  "status": "ready",
+  "title": "Kalkulator HPP & Harga Jual — template Excel siap pakai",
   "category": "Programming & Tech > Software Development",
   "tags": [
-    "excel otomatis",
-    "spreadsheet",
-    "laporan excel",
-    "python",
-    "otomasi"
+    "harga jual",
+    "hpp",
+    "kalkulator hpp",
+    "excel bisnis",
+    "margin keuntungan"
   ],
   "character_counts": {
-    "title": 48,
-    "description": 992,
+    "title": 55,
+    "description": 1160,
     "tags": [
+      10,
+      3,
       14,
-      11,
-      13,
-      6,
-      7
+      12,
+      17
     ]
   },
   "packages": [
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T17:07:36+00:00"
 }

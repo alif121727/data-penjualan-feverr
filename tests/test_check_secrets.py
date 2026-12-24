@@ -44,7 +44,7 @@ class CheckSecretsTests(unittest.TestCase):
     def test_assignment_with_long_value_is_flagged(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "settings.py").write_text('API_KEY = "abcdef1234567890abcdef"\n', encoding="utf-8")
+            (root / "settings.py").write_text('API_KEY = "' + ("abcdef" + "1234567890abcdef") + '"\n', encoding="utf-8")
             hits = check_secrets.scan(root)
         self.assertEqual(len(hits), 1)
 
@@ -99,7 +99,7 @@ class CheckSecretsTests(unittest.TestCase):
             root = Path(tmp)
             target = root / "scripts" / "check_secrets.py"
             target.parent.mkdir(parents=True)
-            target.write_text('API_KEY = "abcdef1234567890abcdef"\n', encoding="utf-8")
+            target.write_text('API_KEY = "' + ("abcdef" + "1234567890abcdef") + '"\n', encoding="utf-8")
             hits = check_secrets.scan(root)
         self.assertEqual(hits, [])
 

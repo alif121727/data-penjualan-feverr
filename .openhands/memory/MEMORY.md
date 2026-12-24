@@ -15,4 +15,20 @@
 - Urutan build yang benar: `validate` → `make_gig_image` → `build_listing` → `validate` lagi, supaya snapshot `validation` di `listing.json` = OK (build sebelum gambar menulis WARN permanen di listing.json).
 - State mingguan: issue `[Fiverr Factory] YYYY-Www`. W52 = issue **#1** (dibuat 2026-12-24, Kamis). `gh` CLI belum login → pakai `curl` + `$GITHUB_TOKEN`.
 - Working tree `MEMORY.md` sering tertimpa memori proyek Gumroad (repo sebelah) → `git checkout -- .openhands/memory/MEMORY.md` dulu.
-- Log run: `.openhands/memory/2026-12-24.md`.
+- Log run: `.openhands/memory/2026-12-24.md`, `.openhands/memory/2026-12-25.md`.
+
+## Verifikasi produk & promosi (2026-12-25)
+- Produk sumber: repo privat `alif121727/data-penjualan-gumroad`. Baca tanpa clone penuh lewat
+  `curl -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/.../tarball/main` → ekstrak ke
+  `/tmp` (jangan pernah masuk repo). `contents/products/<slug>/product.json` untuk metadata per produk.
+- `tests/check_workbook.py` butuh `openpyxl` (tidak terpasang di image) → `pip install openpyxl` hanya untuk QA,
+  jangan dijadikan dependensi skrip repo. Produk `pembersih-data-csv` memakai unittest murni (21 tes).
+- Bug lama `bullets_from_html` memotong kalimat di `". "` (mis. "…(mis") → sudah diperbaiki dengan
+  `first_sentence()` + `ABBREVIATIONS`; ada tes regresi di `tests/test_operations.py`.
+- Syarat naik ke `ready` (dipakai 2026-12-25): `brief.md` lengkap + butir manfaat dicocokkan dengan produk asli
+  + `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang dengan butir akurat + build_listing + validate OK.
+- Draft hasil impor massal punya cacat berulang: tag generik (`python`, `laporan excel`) untuk produk Excel,
+  requirements generik, cover dengan butir manfaat kategori lain. Perbaiki per gig saat verifikasi.
+- Status per 2026-12-25: 17 Gig (7 ready: kalkulator-hpp-harga-jual, kas-usaha-web-app, omnidesk-ai,
+  pembersih-data-csv, penggabung-pemecah-pdf, rekap-absensi-jam-kerja, skrip-otomasi-laporan; 10 draft).
+- `GIG-CATALOG.md` harus dibuat ulang dari state `gig.json` (versi lama tidak sinkron dengan folder).

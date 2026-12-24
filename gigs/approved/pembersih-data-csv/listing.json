@@ -1,45 +1,45 @@
 {
-  "slug": "rekap-absensi-jam-kerja",
-  "status": "draft",
-  "title": "Template Rekap Absensi & Jam Kerja — pasang & sesuaikan",
-  "category": "Programming & Tech > Software Development",
+  "slug": "pembersih-data-csv",
+  "status": "ready",
+  "title": "Pembersih Data CSV — rapikan data & hapus duplikat",
+  "category": "Programming & Tech > Data Processing",
   "tags": [
-    "excel otomatis",
-    "spreadsheet",
-    "laporan excel",
-    "python",
-    "otomasi"
+    "data cleaning",
+    "csv",
+    "rapikan data",
+    "hapus duplikat",
+    "excel"
   ],
   "character_counts": {
-    "title": 55,
-    "description": 976,
+    "title": 50,
+    "description": 1196,
     "tags": [
-      14,
-      11,
       13,
-      6,
-      7
+      3,
+      12,
+      14,
+      5
     ]
   },
   "packages": [
     {
       "tier": "basic",
       "name": "Basic",
-      "price_usd": 35,
+      "price_usd": 25,
       "delivery_days": 3,
       "revisions": 1
     },
     {
       "tier": "standard",
       "name": "Standard",
-      "price_usd": 55,
+      "price_usd": 45,
       "delivery_days": 4,
       "revisions": 2
     },
     {
       "tier": "premium",
       "name": "Premium",
-      "price_usd": 100,
+      "price_usd": 80,
       "delivery_days": 6,
       "revisions": 4
     }
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-24T17:07:36+00:00"
 }

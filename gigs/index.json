@@ -14,8 +14,8 @@
     },
     {
       "slug": "kalkulator-hpp-harga-jual",
-      "title": "Kalkulator HPP & Harga Jual — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Kalkulator HPP & Harga Jual — template Excel siap pakai",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -32,8 +32,8 @@
     },
     {
       "slug": "pembersih-data-csv",
-      "title": "Pembersih Data CSV — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Pembersih Data CSV — rapikan data & hapus duplikat",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -86,8 +86,8 @@
     },
     {
       "slug": "rekap-absensi-jam-kerja",
-      "title": "Template Rekap Absensi & Jam Kerja — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Template Rekap Absensi & Jam Kerja — hitung lembur otomatis",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {

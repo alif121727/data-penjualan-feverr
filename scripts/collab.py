@@ -439,13 +439,22 @@ def cmd_attach_response(args: argparse.Namespace) -> int:
     atomic_write(target, header + "\n" + "\n".join(kept).lstrip() + "\n")
 
     status = DECISION_TO_QUESTION_STATUS[decision]
+    relative = target.relative_to(root).as_posix()
     try:
         answer_question(question_path, status)
+    except OSError as exc:
+        print(
+            f"sebagian gagal: jawaban tersimpan di {relative}, status pertanyaan belum diperbarui "
+            f"({exc}). Jalankan `check` untuk menyelesaikan.",
+            file=sys.stderr,
+        )
+        return EXIT_PARTIAL
+    try:
         append_log(root, f"RESPONSE {question_id} | {decision} | {args.author} | status={status}")
     except OSError as exc:
         print(
-            f"sebagian gagal: jawaban tersimpan di {target.relative_to(root).as_posix()} tetapi status "
-            f"pertanyaan belum diperbarui ({exc}). Jalankan `check` untuk menyelesaikan.",
+            f"sebagian gagal: jawaban tersimpan di {relative} dan status menjadi {status}, tetapi log "
+            f"audit gagal ditulis ({exc}). Jalankan `check` untuk memulihkan log.",
             file=sys.stderr,
         )
         return EXIT_PARTIAL

@@ -291,6 +291,26 @@ class CollabTests(unittest.TestCase):
         self.assertTrue(collab.log_has(self.root, qid, "ANSWERED"))
         self.assertIn("CHECK-LOG-DIPULIHKAN", "".join(log.read_text(encoding="utf-8") for log in logs))
 
+    def test_partial_messages_distinguish_status_from_log(self):
+        qid = self.make_question()
+        response = write(self.root / "in" / "r.md", RESPONSE_BODY.format(qid=qid))
+        with mock.patch.object(collab, "append_log", side_effect=OSError("log penuh")):
+            code, out = run(self.root, "attach-response", "--id", qid, "--file", str(response))
+        self.assertEqual(code, 3, out)
+        self.assertIn("log audit gagal ditulis", out)
+        self.assertNotIn("status pertanyaan belum diperbarui", out)
+
+        code, out = run(self.root, "new-question", "--title", "Kedua", "--body-file", str(self.body_file), "--no-issue")
+        self.assertEqual(code, 0, out)
+        other = sorted(collab.paths(self.root)["inbox"].glob("Q-*.md"))[-1].stem
+        self.assertNotEqual(other, qid)
+        response2 = write(self.root / "in" / "r2.md", RESPONSE_BODY.format(qid=other))
+        with mock.patch.object(collab, "answer_question", side_effect=OSError("cakram penuh")):
+            code, out = run(self.root, "attach-response", "--id", other, "--file", str(response2))
+        self.assertEqual(code, 3, out)
+        self.assertIn("status pertanyaan belum diperbarui", out)
+        self.assertNotIn("log audit gagal ditulis", out)
+
     def test_check_handles_log_write_failure_without_traceback(self):
         qid = self.make_question()
         write(collab.paths(self.root)["outbox"] / f"R-{qid}.md", RESPONSE_BODY.format(qid=qid))

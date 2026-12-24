@@ -42,6 +42,7 @@ def build_repo(tmp: Path, *, summary: str = SUMMARY, table: str = TABLE) -> Path
     (gig_dir / "gig.json").write_text(json.dumps(gig_payload()), encoding="utf-8")
     (tmp / "GIG-CATALOG.md").write_text(f"# Katalog\n\n{summary}\n\n## Daftar\n\n{table}\n", encoding="utf-8")
     (tmp / "README.md").write_text(f"# Repo\n\n{summary}\n", encoding="utf-8")
+    (tmp / "STATUS.md").write_text(f"# Status\n\n{summary}\n", encoding="utf-8")
     return tmp
 
 
@@ -130,6 +131,92 @@ class MarkerPairTests(unittest.TestCase):
             root = build_repo(Path(tmp))
             code, problems = check_docs.run(root)
         self.assertEqual(code, check_docs.OK, problems)
+
+class LinkCheckTests(unittest.TestCase):
+    """Pemeriksaan tautan lokal: tanpa jaringan, tanpa klaim tentang tautan eksternal."""
+
+    def test_valid_local_link_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "docs").mkdir()
+            (root / "docs" / "panduan.md").write_text("# Panduan\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [panduan](docs/panduan.md) dan [status](STATUS.md).\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK)
+        self.assertEqual(problems, [])
+
+    def test_dead_local_link_detected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [hilang](docs/tidak-ada.md).\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.MISMATCH)
+        self.assertTrue(any("tautan mati" in p and "docs/tidak-ada.md" in p for p in problems), problems)
+
+    def test_external_and_anchor_links_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\n"
+                "[situs](https://contoh.example/halaman) [surat](mailto:a@b.c) [jangkar](#bagian) "
+                "[data](data:text/plain,halo)\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+
+    def test_link_inside_code_fence_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\n```\n[contoh](tidak-ada.md)\n```\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+
+    def test_relative_link_from_subdirectory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "docs").mkdir()
+            (root / "docs" / "catatan.md").write_text("[naik](../README.md)\n", encoding="utf-8")
+            code, problems = check_docs.run(root)
+            self.assertEqual(code, check_docs.OK, problems)
+            (root / "docs" / "catatan.md").write_text("[naik](../hilang.md)\n", encoding="utf-8")
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.MISMATCH)
+        self.assertTrue(any("hilang.md" in p for p in problems))
+
+    def test_stub_pointing_to_moved_report_is_valid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            history = root / "reports" / "history"
+            history.mkdir(parents=True)
+            (history / "AUDIT-REPORT.md").write_text("# Audit\n", encoding="utf-8")
+            (root / "AUDIT-REPORT.md").write_text(
+                "Dipindahkan ke [`reports/history/AUDIT-REPORT.md`](reports/history/AUDIT-REPORT.md).\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+
+    def test_missing_status_page_is_broken(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "STATUS.md").unlink()
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.BROKEN)
+        self.assertTrue(any("STATUS.md" in p for p in problems))
+
+    def test_anchor_in_local_link_is_stripped(self):
+        self.assertEqual(
+            check_docs.local_link_targets("lihat [x](docs/a.md#bagian) dan [y](https://e.x)"),
+            ["docs/a.md"],
+        )
 
 
 if __name__ == "__main__":

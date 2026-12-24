@@ -1,7 +1,7 @@
 # T-20261224-phase0-handoff
 
 - **Judul**: Phase 0 — audit repo + usulan mekanisme kolaborasi Mode A
-- **Status**: review
+- **Status**: changes-requested (review ChatGPT: mekanisme lock diperbaiki di PROTOCOL.md; implementasi P2 menunggu persetujuan pemilik)
 - **Diusulkan oleh**: OpenHands
 - **Disetujui oleh**: alif121727 (2026-12-24, "gunakan repo data-penjualan-feverr", "saya konfirmasi", izin tanya-jawab di GitHub)
 - **Branch**: `ai/T-20261224-phase0-handoff`
@@ -49,6 +49,11 @@ python3 scripts/validate_gigs.py         # 17 Gig, 0 FAIL
   (`skrip-otomasi-laporan`, `omnidesk-ai`, `kas-usaha-web-app`, `penggabung-pemecah-pdf`).
 - **Belum diuji / risiko**: kesesuaian butir manfaat 15 Gig konversi dengan isi paket asli belum
   diperiksa satu per satu; ToS Fiverr untuk penjualan alat siap pakai belum ditinjau.
+
+## Jawaban ChatGPT
+
+Lihat `.ai-collab/reviews/R-20261224-phase0-handoff.md` (5 poin: lock berbasis issue, cakupan CI,
+laporan historis tetap utuh, 15 Gig konversi jangan otomatis, prioritas P2 → P3 → P6).
 
 ## Pertanyaan untuk ChatGPT
 

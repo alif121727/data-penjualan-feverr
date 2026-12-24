@@ -14,6 +14,21 @@ OpenHands ── implementasi + uji di branch ai/<task> ──► laporan hasil
 ChatGPT + Pemilik ── review akhir ──► merge atau revisi
 ```
 
+## Penguncian otoritatif (hasil review ChatGPT 2026-12-24)
+
+Task file **bukan** mutex. Lock yang otoritatif adalah **issue GitHub**:
+
+1. Satu tugas = satu issue dengan judul `[task] <judul>` dan label status:
+   `ai:proposed`, `ai:in-progress`, `ai:review`, `ai:changes-requested`, `ai:done`.
+2. Sebelum mulai, OpenHands **wajib** memeriksa issue berlabel `ai:in-progress`
+   (`gh issue list --label ai:in-progress`). Bila daftar berkas beririsan, tugas berstatus
+   `blocked` dan tidak dikerjakan.
+3. Assignee diisi pihak yang sedang bekerja. Label diubah **sebelum** pekerjaan dimulai,
+   bukan sesudah.
+4. Task file di `tasks/` tetap dibuat, tetapi berperan sebagai catatan desain + hasil.
+5. Setiap commit memuat trailer `Task: T-YYYYMMDD-<slug>` untuk jejak audit.
+6. Pemeriksaan diff tetap wajib sebelum merge; lock tidak menggantikan review.
+
 ## Status tugas
 
 | Status | Arti | Siapa yang mengubah |

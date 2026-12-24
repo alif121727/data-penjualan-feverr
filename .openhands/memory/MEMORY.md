@@ -19,3 +19,5 @@
 - Produksi minggu 25–31 Des 2026: jadwal `config/production-schedule.json`; runner `scripts/production_run.py --date <hari>`. Branch `ai/production-week-20261225`.
 - Gate produk: `check_products.py` (>=8 tes/produk) + `build_product_package.py` → `dist/*.zip` + `SHA256SUMS` (dist/ di-gitignore). Bukti ZIP: ekstrak ke folder kosong, tes ulang, pakai di samples.
 - Suite repo kini ~87 tes (`python3 -m unittest discover -s tests`).
+- Automation harian produksi: `Produksi Mingguan ALIF Studio (25-31 Des 2026)`, id `bade1b4a-c2e5-4cc3-b4fb-0b38038e1207`, cron `0 0 * * *` Asia/Jakarta, timeout 1800s (server menolak >1800), preset prompt, repo ref `ai/production-week-20261225`. Uji dispatch: COMPLETED 181s, commit `16b746d`. API: `POST /api/automation/v1/preset/prompt`, `POST /{id}/dispatch`, `GET /{id}/runs`.
+- Automation lama `Fiverr Product Factory` id `6d644771-a23e-4553-a28a-2ce2ab22b7ef` (00.31 WIB) promptnya masih struktur lama (`products/index.json`, `products/<slug>/gig.json`) → minta keputusan owner: nonaktifkan atau perbarui.

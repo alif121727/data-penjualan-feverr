@@ -212,6 +212,72 @@ class LinkCheckTests(unittest.TestCase):
         self.assertEqual(code, check_docs.BROKEN)
         self.assertTrue(any("STATUS.md" in p for p in problems))
 
+    def test_angle_bracket_link_with_anchor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "docs").mkdir()
+            (root / "docs" / "guide.md").write_text("# Panduan\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [panduan](<docs/guide.md#setup>).\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+            self.assertEqual(code, check_docs.OK, problems)
+            self.assertEqual(check_docs.local_link_targets("[x](<docs/guide.md#setup>)"), ["docs/guide.md"])
+
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [panduan](<docs/hilang.md#setup>).\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.MISMATCH)
+        self.assertTrue(any("docs/hilang.md" in p for p in problems), problems)
+
+    def test_title_and_parentheses_and_image_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "docs").mkdir()
+            (root / "assets").mkdir()
+            (root / "docs" / "a(1).md").write_text("# Satu\n", encoding="utf-8")
+            (root / "assets" / "x.png").write_bytes(b"\x89PNG")
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\n"
+                '[satu](docs/a(1).md) [dua](docs/a(1).md "Judul") ![gambar](assets/x.png)\n',
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+        self.assertEqual(
+            check_docs.local_link_targets('[a](docs/x.md "Judul") ![b](assets/y.png)'),
+            ["docs/x.md", "assets/y.png"],
+        )
+
+    def test_reference_style_links(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "docs").mkdir()
+            (root / "docs" / "panduan.md").write_text("# Panduan\n", encoding="utf-8")
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [panduan][p].\n\n[p]: docs/panduan.md\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+            self.assertEqual(code, check_docs.OK, problems)
+
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nLihat [panduan][p].\n\n[p]: docs/hilang.md\n", encoding="utf-8"
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.MISMATCH)
+        self.assertTrue(any("docs/hilang.md" in p for p in problems), problems)
+
+    def test_shortcut_reference_not_checked(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_repo(Path(tmp))
+            (root / "README.md").write_text(
+                f"# Repo\n\n{SUMMARY}\n\nTeks biasa [tanpa tujuan] dan `kode [x](y)` di inline code.\n",
+                encoding="utf-8",
+            )
+            code, problems = check_docs.run(root)
+        self.assertEqual(code, check_docs.OK, problems)
+
     def test_anchor_in_local_link_is_stripped(self):
         self.assertEqual(
             check_docs.local_link_targets("lihat [x](docs/a.md#bagian) dan [y](https://e.x)"),

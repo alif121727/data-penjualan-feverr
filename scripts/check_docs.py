@@ -19,6 +19,11 @@ Selain blok angka, skrip ini memeriksa **tautan lokal** di semua berkas markdown
 relatif harus menunjuk berkas/direktori yang ada. Tautan eksternal (http, mailto) tidak diperiksa
 dan tidak diklaim valid — pemeriksaan berjalan tanpa jaringan.
 
+Bentuk tautan yang didukung: `[teks](path)`, `![gambar](path)`, `[teks](<path dengan spasi.md>)`,
+`[teks](path(1).md)`, `[teks](path "judul")`, `[teks](path#jangkar)`, dan referensi
+`[teks][ref]` dengan definisi `[ref]: path`. Isi blok kode berpagar dan kode inline diabaikan.
+Referensi singkat `[teks]` dan tautan HTML `<a href>` **tidak** diperiksa.
+
     python3 scripts/check_docs.py            # exit 1 kalau dokumen tidak sinkron atau tautan mati
     python3 scripts/check_docs.py --fix      # tulis ulang blok dari data
     python3 scripts/check_docs.py --root .   # untuk pengujian
@@ -148,8 +153,10 @@ TARGETS = (
     ("STATUS.md", ("summary",)),
 )
 
-LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 FENCE_PATTERN = re.compile(r"```.*?```", re.DOTALL)
+INLINE_CODE_PATTERN = re.compile(r"`[^`\n]*`")
+REF_DEFINITION = re.compile(r"^\[([^\]]+)\]:\s*<?([^\s>]+)>?", re.MULTILINE)
+REF_USAGE = re.compile(r"\[([^\]]*)\]\[([^\]]*)\]")
 SKIP_DIRS = {".git", "__pycache__", ".openhands", "node_modules", ".mypy_cache", ".pytest_cache"}
 EXTERNAL_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#", "data:")
 
@@ -163,14 +170,79 @@ def iter_markdown_files(root: Path) -> list[Path]:
     return files
 
 
+def _inline_payloads(text: str) -> list[str]:
+    """Ambil isi `(...)` pada `[teks](...)`, menghormati sudut `<...>`, kutipan judul, dan kurung di path."""
+    payloads: list[str] = []
+    cursor = 0
+    while True:
+        start = text.find("](", cursor)
+        if start == -1:
+            break
+        index = start + 2
+        depth = 1
+        in_angle = False
+        quote: str | None = None
+        while index < len(text):
+            char = text[index]
+            if quote:
+                if char == quote:
+                    quote = None
+            elif in_angle:
+                if char == ">":
+                    in_angle = False
+            elif char == "<":
+                in_angle = True
+            elif char in {'"', "'"}:
+                quote = char
+            elif char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            index += 1
+        if depth != 0:
+            break
+        payloads.append(text[start + 2 : index])
+        cursor = index + 1
+    return payloads
+
+
+def _clean_payload(raw: str) -> str:
+    """Buang pembungkus sudut dan judul opsional, lalu buang fragmen jangkar."""
+    value = raw.strip()
+    if value.startswith("<"):
+        closing = value.find(">")
+        if closing != -1:
+            value = value[1:closing]
+    else:
+        depth = 0
+        for position, char in enumerate(value):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                depth -= 1
+            elif char.isspace() and depth == 0:
+                value = value[:position]
+                break
+    return value.split("#", 1)[0].strip()
+
+
 def local_link_targets(text: str) -> list[str]:
-    """Tautan relatif saja; tautan eksternal dan jangkar murni diabaikan."""
-    stripped = FENCE_PATTERN.sub("", text)
+    """Tautan relatif yang didukung: inline `[x](path)`, `![x](path)`, dan referensi `[x][ref]`.
+
+    Bentuk yang tidak diperiksa: referensi singkat `[x]` (ambigu dengan teks biasa), HTML `<a href>`,
+    dan tautan eksternal. Tautan dibaca dari definisi `[ref]: path` di berkas yang sama.
+    """
+    stripped = INLINE_CODE_PATTERN.sub("", FENCE_PATTERN.sub("", text))
+    raw_targets = [_clean_payload(payload) for payload in _inline_payloads(stripped)]
+    definitions = {name.lower(): target for name, target in REF_DEFINITION.findall(stripped)}
+    for label, reference in REF_USAGE.findall(stripped):
+        key = (reference or label).lower()
+        if key in definitions:
+            raw_targets.append(_clean_payload(definitions[key]))
     targets = []
-    for raw in LINK_PATTERN.findall(stripped):
-        target = raw.split("#", 1)[0].strip()
-        if target.startswith("<") and target.endswith(">"):
-            target = target[1:-1].strip()
+    for target in raw_targets:
         if not target or target.startswith(EXTERNAL_PREFIXES):
             continue
         targets.append(unquote(target))

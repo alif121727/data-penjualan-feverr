@@ -14,8 +14,7 @@ Gig siap tayang: **10**. Total baris di lembar ini: **10**.
 | Desain | 1 | $45 | $95 | $180 |
 | Video & Animasi | 1 | $35 | $75 | $140 |
 | Musik & Audio | 1 | $40 | $85 | $160 |
-| Bisnis | 1 | $45 | $90 | $170 |
-| Programming & Teknologi | 6 | $55 | $90 | $160 |
+| Programming & Teknologi | 7 | $55 | $90 | $160 |
 
 ## Desain
 
@@ -62,26 +61,12 @@ Gig siap tayang: **10**. Total baris di lembar ini: **10**.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/audio-podcast-rapi/listing.md).
 
 
-## Bisnis
-
-| Gig | Status | Basic | Standard | Premium | Hari | Listing |
-| --- | --- | --- | --- | --- | --- | --- |
-| Laporan Penjualan Bulanan dari CSV ke Dashboard HTML | ready | $45 | $90 | $170 | 3/5/7 | [`listing.md`](../../gigs/approved/bisnis-laporan-penjualan-bulanan/listing.md) |
-
-### Langkah publikasi
-
-1. **Laporan Penjualan Bulanan dari CSV ke Dashboard HTML** (`bisnis-laporan-penjualan-bulanan`)
-   - Kategori: `Business > Data & Analytics`; tag: laporan penjualan, dashboard html, analisis data, csv, bisnis.
-   - Harga: $45 / $90 / $170 (Basic / Standard / Premium), pengiriman 3/5/7 hari.
-   - Gambar: `gigs/approved/bisnis-laporan-penjualan-bulanan/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
-   - Teks siap tempel: [`listing.md`](../../gigs/approved/bisnis-laporan-penjualan-bulanan/listing.md).
-
-
 ## Programming & Teknologi
 
 | Gig | Status | Basic | Standard | Premium | Hari | Listing |
 | --- | --- | --- | --- | --- | --- | --- |
 | Kas Usaha Web App + PWA — pasang & sesuaikan | ready | $55 | $90 | $160 | 3/4/6 | [`listing.md`](../../gigs/approved/kas-usaha-web-app/listing.md) |
+| Laporan Penjualan Bulanan dari CSV ke Dashboard HTML | ready | $45 | $90 | $170 | 3/5/7 | [`listing.md`](../../gigs/approved/bisnis-laporan-penjualan-bulanan/listing.md) |
 | OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan | ready | $55 | $90 | $160 | 3/4/6 | [`listing.md`](../../gigs/approved/omnidesk-ai/listing.md) |
 | Pembersih Data CSV — pasang & sesuaikan | ready | $25 | $45 | $80 | 3/4/6 | [`listing.md`](../../gigs/approved/pembersih-data-csv/listing.md) |
 | Penggabung & Pemecah PDF — pasang & sesuaikan | ready | $25 | $45 | $80 | 3/4/6 | [`listing.md`](../../gigs/approved/penggabung-pemecah-pdf/listing.md) |
@@ -95,27 +80,32 @@ Gig siap tayang: **10**. Total baris di lembar ini: **10**.
    - Harga: $55 / $90 / $160 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/kas-usaha-web-app/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/kas-usaha-web-app/listing.md).
-2. **OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan** (`omnidesk-ai`)
+2. **Laporan Penjualan Bulanan dari CSV ke Dashboard HTML** (`bisnis-laporan-penjualan-bulanan`)
+   - Kategori: `Programming & Tech > Data Processing & Management`; tag: laporan penjualan, dashboard html, analisis data, csv, bisnis.
+   - Harga: $45 / $90 / $170 (Basic / Standard / Premium), pengiriman 3/5/7 hari.
+   - Gambar: `gigs/approved/bisnis-laporan-penjualan-bulanan/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
+   - Teks siap tempel: [`listing.md`](../../gigs/approved/bisnis-laporan-penjualan-bulanan/listing.md).
+3. **OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan** (`omnidesk-ai`)
    - Kategori: `Programming & Tech > Website Development`; tag: web app, aplikasi web, self hosted, python, dashboard.
    - Harga: $55 / $90 / $160 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/omnidesk-ai/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/omnidesk-ai/listing.md).
-3. **Pembersih Data CSV — pasang & sesuaikan** (`pembersih-data-csv`)
+4. **Pembersih Data CSV — pasang & sesuaikan** (`pembersih-data-csv`)
    - Kategori: `Programming & Tech > Data Processing`; tag: data cleaning, csv, python, rapikan data, otomasi.
    - Harga: $25 / $45 / $80 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/pembersih-data-csv/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/pembersih-data-csv/listing.md).
-4. **Penggabung & Pemecah PDF — pasang & sesuaikan** (`penggabung-pemecah-pdf`)
+5. **Penggabung & Pemecah PDF — pasang & sesuaikan** (`penggabung-pemecah-pdf`)
    - Kategori: `Programming & Tech > Scripts & Utilities`; tag: python, otomasi, generate pdf, dokumen, skrip python.
    - Harga: $25 / $45 / $80 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/penggabung-pemecah-pdf/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/penggabung-pemecah-pdf/listing.md).
-5. **Perapi Nama File Massal — pasang & sesuaikan** (`perapi-nama-file-massal`)
+6. **Perapi Nama File Massal — pasang & sesuaikan** (`perapi-nama-file-massal`)
    - Kategori: `Programming & Tech > Scripts & Utilities`; tag: python, otomasi, skrip python, excel otomatis, alat kerja.
    - Harga: $25 / $40 / $70 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/perapi-nama-file-massal/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.
    - Teks siap tempel: [`listing.md`](../../gigs/approved/perapi-nama-file-massal/listing.md).
-6. **Skrip Python Otomasi Laporan Excel dan CSV Anda** (`skrip-otomasi-laporan`)
+7. **Skrip Python Otomasi Laporan Excel dan CSV Anda** (`skrip-otomasi-laporan`)
    - Kategori: `Programming & Tech > Software Development > Scripts & Utilities`; tag: python, otomasi laporan, excel otomatis, csv ke excel, skrip python.
    - Harga: $25 / $45 / $85 (Basic / Standard / Premium), pengiriman 3/4/6 hari.
    - Gambar: `gigs/approved/skrip-otomasi-laporan/assets/gig-cover-1280x769.png` dan thumbnail `gig-thumb-550x370.png` di folder yang sama.

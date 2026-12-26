@@ -1,8 +1,8 @@
 # Paket Listing Fiverr: Laporan Penjualan Bulanan dari CSV ke Dashboard HTML
 
-- Status di repo: `draft`
+- Status di repo: `ready`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-26 20:13 UTC
+- Dibuat: 2026-12-26 20:17 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -14,7 +14,7 @@ Laporan Penjualan Bulanan dari CSV ke Dashboard HTML
 
 ## 2. Kategori
 
-`Business > Data & Analytics`
+`Programming & Tech > Data Processing & Management`
 
 ## 3. Tag pencarian (5/5)
 

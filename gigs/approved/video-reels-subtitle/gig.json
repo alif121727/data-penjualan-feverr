@@ -10,7 +10,7 @@
     "konten sosial",
     "vertikal"
   ],
-  "description": "Video vertikal rapi untuk Reels, TikTok, dan Shorts: potongan bersih, subtitle terbaca di layar ponsel, dan hook di tiga detik pertama.\n\nYang saya kerjakan: memotong bagian mati, menyeimbangkan suara, menambahkan subtitle yang sinkron, memberi judul pembuka, dan mengekspor sesuai kebutuhan platform.\n\nYang Anda terima: berkas MP4 1080x1920, berkas subtitle SRT dan VTT, serta satu berkas teks narasi untuk dipakai ulang sebagai caption.\n\nCocok untuk: penjual online yang merekam sendiri, kreator edukasi, dan pemilik usaha yang ingin kontennya terlihat lebih profesional tanpa kru.\n\nBatas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi mentah dari Anda.",
+  "description": "Video vertikal rapi untuk Reels, TikTok, dan Shorts: potongan bersih, subtitle terbaca di layar ponsel, dan hook di tiga detik pertama.\n\nYang saya kerjakan: memotong bagian mati, menyeimbangkan suara, menambahkan subtitle yang sinkron, memberi judul pembuka, dan mengekspor sesuai kebutuhan platform.\n\nYang Anda terima: berkas MP4 1080x1920, berkas subtitle SRT dan VTT, serta satu berkas teks narasi untuk dipakai ulang sebagai caption.\n\nCocok untuk: penjual online yang merekam sendiri, kreator edukasi, dan pemilik usaha yang ingin kontennya terlihat lebih profesional tanpa kru.\n\nBatas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi mentah dari Anda.\n\nBonus: alat konverter subtitle (SRT/VTT/ASS) ikut Anda terima untuk dipakai ulang di video berikutnya.",
   "packages": {
     "basic": {
       "name": "Satu Reels",
@@ -21,7 +21,7 @@
       "features": [
         "1 video vertikal 1080x1920",
         "Subtitle sinkron + SRT",
-        "Potong bagian mati"
+        "Alat konverter subtitle (SRT/VTT/ASS)"
       ]
     },
     "standard": {

@@ -37,3 +37,8 @@ Tanpa shooting, tanpa animasi 3D, tanpa musik berbayar, tanpa pengelolaan akun s
 ## Risiko
 Materi mentah berkualitas rendah membatasi hasil akhir; saya beri catatan teknis sebelum mulai agar
 pembeli tahu batasnya. Salah paham gaya dicegah dengan referensi dan draf pertama.
+
+## Produk pendukung
+Setiap order menyertakan alat `konverter-subtitle` (SRT/VTT/ASS, 29 tes lulus) supaya pembeli bisa
+memperbaiki timing dan format subtitle video berikutnya tanpa order baru. Paket ZIP ada di
+`dist/konverter-subtitle-1.0.0.zip` (SHA-256 `46807fb1...`).

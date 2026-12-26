@@ -1,8 +1,8 @@
 # Paket Listing Fiverr: Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah
 
-- Status di repo: `draft`
+- Status di repo: `ready`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-26 20:13 UTC
+- Dibuat: 2026-12-26 20:19 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -24,7 +24,7 @@ Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah
 - `konten sosial` (13/20)
 - `vertikal` (8/20)
 
-## 4. Deskripsi (676/1200 karakter)
+## 4. Deskripsi (780/1200 karakter)
 
 ```text
 Video vertikal rapi untuk Reels, TikTok, dan Shorts: potongan bersih, subtitle terbaca di layar ponsel, dan hook di tiga detik pertama.
@@ -36,6 +36,8 @@ Yang Anda terima: berkas MP4 1080x1920, berkas subtitle SRT dan VTT, serta satu 
 Cocok untuk: penjual online yang merekam sendiri, kreator edukasi, dan pemilik usaha yang ingin kontennya terlihat lebih profesional tanpa kru.
 
 Batas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi mentah dari Anda.
+
+Bonus: alat konverter subtitle (SRT/VTT/ASS) ikut Anda terima untuk dipakai ulang di video berikutnya.
 ```
 
 ## 5. Paket
@@ -52,7 +54,7 @@ Batas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi menta
 
 - 1 video vertikal 1080x1920
 - Subtitle sinkron + SRT
-- Potong bagian mati
+- Alat konverter subtitle (SRT/VTT/ASS)
 
 ### Standard: Tiga Reels
 

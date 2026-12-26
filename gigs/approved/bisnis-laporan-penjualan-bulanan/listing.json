@@ -1,8 +1,8 @@
 {
   "slug": "bisnis-laporan-penjualan-bulanan",
-  "status": "draft",
+  "status": "ready",
   "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
-  "category": "Business > Data & Analytics",
+  "category": "Programming & Tech > Data Processing & Management",
   "tags": [
     "laporan penjualan",
     "dashboard html",
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-26T20:13:06+00:00"
+  "generated_at": "2026-12-26T20:17:04+00:00"
 }

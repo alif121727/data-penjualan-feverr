@@ -1,0 +1,348 @@
+{
+  "topic": "otomasi-python",
+  "category_focus": "ad-hoc",
+  "brief": "python automation scripts business workflow",
+  "collected_at": "2026-12-26T20:16:08+00:00",
+  "source": "Fiverr MCP: find_freelancers + get_freelancer_overview (data publik)",
+  "sellers": [
+    {
+      "username": "metasoft000",
+      "reviews": {
+        "average": 4.3,
+        "total": 106,
+        "communication": 4.3,
+        "quality": 4.3,
+        "value": 4.4
+      },
+      "gigs": [
+        {
+          "title": "build python browser automation and business workflow bots",
+          "slug": "do-mouse-and-keyboard-automation-with-python",
+          "category": "Software Development",
+          "starting_price_usd": 40.0,
+          "rating": 4.6,
+          "rating_count": 85
+        },
+        {
+          "title": "develop your full stack web application backend and frontend",
+          "slug": "develop-your-web-application-using-django-python",
+          "category": "Software Development",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do API development and ai integration with fastapi, django, flask",
+          "slug": "do-api-development-and-backend-server-using-flask-and-django",
+          "category": "Software Development",
+          "starting_price_usd": 30.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do mobile app development for android and ios",
+          "slug": "do-mobile-app-development-for-android-and-ios",
+          "category": "Mobile App Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "build custom ai agents with python, langchain, openai",
+          "slug": "build-custom-ai-agents-with-python-langchain-openai",
+          "category": "Software Development",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "teach you python, automation bot, ai agent, api development",
+          "slug": "teach-you-python-automation-bot-ai-agent-api-development",
+          "category": "Online Coding Lessons",
+          "starting_price_usd": 20.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "develop ai powered python software, projects and bots",
+          "slug": "develop-ai-powered-python-software-projects-and-bots",
+          "category": "Software Development",
+          "starting_price_usd": 20.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "automate android apps and devices with appium adb and python",
+          "slug": "create-android-automation-bots-and-mobile-testing-systems",
+          "category": "Software Development",
+          "starting_price_usd": 35.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "fix errors, remove bugs and advance your vibe coded app",
+          "slug": "fix-errors-remove-bugs-and-advance-your-vibe-coded-app",
+          "category": "Vibe Coding",
+          "starting_price_usd": 20.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "gaganraj2002",
+      "reviews": {
+        "average": 4.8,
+        "total": 47,
+        "communication": 4.8,
+        "quality": 4.8,
+        "value": 4.8
+      },
+      "gigs": [
+        {
+          "title": "build ai agents and multi agent systems with claude, mcp tools and memory",
+          "slug": "work-as-python-programmer",
+          "category": "AI Development",
+          "starting_price_usd": 200.0,
+          "rating": 4.2,
+          "rating_count": 15
+        },
+        {
+          "title": "automate your business workflows with python scripts, apis and ai",
+          "slug": "python-tkinter-programming-for-gui-applications",
+          "category": "Software Development",
+          "starting_price_usd": 95.0,
+          "rating": 5,
+          "rating_count": 9
+        },
+        {
+          "title": "build your saas mvp or web app with nextjs, python and postgres",
+          "slug": "django-backend-development-services",
+          "category": "Software Development",
+          "starting_price_usd": 95.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build a native desktop app for windows, macos and linux in rust or qt",
+          "slug": "develop-desktop-application-for-mac-linux-and-windows",
+          "category": "Software Development",
+          "starting_price_usd": 120.0,
+          "rating": 5,
+          "rating_count": 5
+        },
+        {
+          "title": "teach you claude code and ai agents in live lessons",
+          "slug": "be-your-python-programming-mentor-and-tutor",
+          "category": "Online Coding Lessons",
+          "starting_price_usd": 50.0,
+          "rating": 5,
+          "rating_count": 4
+        },
+        {
+          "title": "do a supabase security audit of your lovable, bolt or vibe coded app",
+          "slug": "develop-a-stunning-mobile-app-for-you",
+          "category": "Vibe Coding",
+          "starting_price_usd": 75.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "develop rust programs, scripts, cli tools and backend services",
+          "slug": "develop-rust-scripts-and-programs-efficiently",
+          "category": "Software Development",
+          "starting_price_usd": 150.0,
+          "rating": 5,
+          "rating_count": 8
+        },
+        {
+          "title": "fix, secure and deploy your lovable, bolt, cursor or claude code app",
+          "slug": "build-a-custom-quick-commerce-platform-for-your-business",
+          "category": "Vibe Coding",
+          "starting_price_usd": 75.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "do claude code setup for your team with custom mcp servers and skills",
+          "slug": "build-highly-performant-and-scalable-fleet-management-system",
+          "category": "AI Development",
+          "starting_price_usd": 95.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "rebuild your slow website in nextjs or astro and host and maintain it",
+          "slug": "develop-a-premium-modern-business-website-using-react",
+          "category": "Website Development",
+          "starting_price_usd": 150.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "umansheikh224",
+      "reviews": {
+        "average": 4.7,
+        "total": 19,
+        "communication": 4.7,
+        "quality": 4.7,
+        "value": 4.7
+      },
+      "gigs": [
+        {
+          "title": "build python automation scripts for repetitive business task and workflows",
+          "slug": "do-python-related-work",
+          "category": "Software Development",
+          "starting_price_usd": 10.0,
+          "rating": 4.6,
+          "rating_count": 13
+        },
+        {
+          "title": "fix and build custom c applications for startups businesses and organizations",
+          "slug": "provide-expert-c-programming-debugging-and-code-optimization",
+          "category": "Software Development",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 1
+        },
+        {
+          "title": "build python custom discord bots for communities teams and businesses",
+          "slug": "create-custom-discord-bot",
+          "category": "Chatbot Development",
+          "starting_price_usd": 35.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "your full stack application specialist for businesses startups and brands",
+          "slug": "do-custom-website-development-as-full-stack-developer-front-end-developer",
+          "category": "Website Development",
+          "starting_price_usd": 100.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "tmanimation",
+      "reviews": {
+        "average": 4.6,
+        "total": 35,
+        "communication": 4.7,
+        "quality": 4.6,
+        "value": 4.6
+      },
+      "gigs": [
+        {
+          "title": "create stunning 2d cartoon animation for any project",
+          "slug": "do-2d-cartoon-animation-and-character-animation",
+          "category": "Character Animation",
+          "starting_price_usd": 15.0,
+          "rating": 4.6,
+          "rating_count": 26
+        },
+        {
+          "title": "do high quality 2d memecoin animations, animated meme video",
+          "slug": "create-viral-2d-memecoin-animation-for-your-crypto-project",
+          "category": "Character Animation",
+          "starting_price_usd": 10.0,
+          "rating": 4.7,
+          "rating_count": 6
+        },
+        {
+          "title": "build python automation scripts to eliminate repetitive work",
+          "slug": "build-python-automation-scripts-to-eliminate-repetitive-work-1bc5",
+          "category": "Software Development",
+          "starting_price_usd": 10.0,
+          "rating": 5,
+          "rating_count": 2
+        },
+        {
+          "title": "build a python ai transcription and subtitle automation tool",
+          "slug": "build-a-python-ai-transcription-and-subtitle-automation-tool",
+          "category": "Other",
+          "starting_price_usd": 15.0,
+          "rating": null,
+          "rating_count": null
+        },
+        {
+          "title": "automate business data processing using python",
+          "slug": "automate-business-data-processing-using-python",
+          "category": "Data Cleaning",
+          "starting_price_usd": 15.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    },
+    {
+      "username": "usmanhaider167",
+      "reviews": {
+        "average": 5,
+        "total": 14,
+        "communication": 5,
+        "quality": 5,
+        "value": 5
+      },
+      "gigs": [
+        {
+          "title": "do python web scraping, apify scraping, data scraping and data mining",
+          "slug": "scraping-using-apify-selenium-scrapy-and-puppeteer",
+          "category": "Data Scraping",
+          "starting_price_usd": 30.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "fine tune llm, ai models, whisper with machine learning and deep learning",
+          "slug": "fine-tune-a-custom-deepseek-gpt4-or-any-opensource-model-with-your-data",
+          "category": "Data Science & ML",
+          "starting_price_usd": 95.0,
+          "rating": 5,
+          "rating_count": 6
+        },
+        {
+          "title": "do n8n automation, ai agent and ai automation workflows in make, zapier",
+          "slug": "build-ai-automation-agents-workflow-with-n8n-make-zapier-and-python",
+          "category": "Software Development",
+          "starting_price_usd": 75.0,
+          "rating": 5,
+          "rating_count": 3
+        },
+        {
+          "title": "do python automation scripts, bots and python desktop application",
+          "slug": "any-python-programming-task-and-design-your-application",
+          "category": "Software Development",
+          "starting_price_usd": 40.0,
+          "rating": null,
+          "rating_count": null
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "sellers": 5,
+    "gigs": 32,
+    "price_min_usd": 10.0,
+    "price_median_usd": 40.0,
+    "price_max_usd": 200.0,
+    "median_reviews": 35,
+    "average_rating": 4.68,
+    "categories": {
+      "Software Development": 15,
+      "Vibe Coding": 3,
+      "Online Coding Lessons": 2,
+      "AI Development": 2,
+      "Website Development": 2,
+      "Character Animation": 2,
+      "Mobile App Development": 1,
+      "Chatbot Development": 1,
+      "Other": 1,
+      "Data Cleaning": 1,
+      "Data Scraping": 1,
+      "Data Science & ML": 1
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "slug": "video-reels-subtitle",
-  "status": "draft",
+  "status": "ready",
   "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
   "category": "Video & Animation > Video Editing",
   "tags": [
@@ -12,7 +12,7 @@
   ],
   "character_counts": {
     "title": 53,
-    "description": 676,
+    "description": 780,
     "tags": [
       11,
       12,
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-26T20:13:06+00:00"
+  "generated_at": "2026-12-26T20:19:20+00:00"
 }

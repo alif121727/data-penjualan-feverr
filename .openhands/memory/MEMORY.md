@@ -27,3 +27,7 @@
 - Harga Gig ditentukan dari riset Fiverr MCP (`market_research.py --brief ... --slug ...`): median 26 Des design $120/45 gig, video $30/31, audio $45/22, bisnis $30/38.
 - `scripts/build_publish_sheet.py` → `docs/fiverr/PUBLISH-SHEET.md` + `publish-sheet.csv` (pengganti "upload": Fiverr MCP tak punya tool tulis Gig). Tes menjaga lembar tetap sinkron dengan isi repo.
 - Skill/produk tema non-programming belum ada; jangan janjikan produk pada Gig Desain/Video/Audio/Bisnis sebelum dibangun.
+- Super prompt FIVERR (27 Des): kontrol proyek di `docs/control/` (README memetakan 12 folder ke struktur nyata). Backlog 16 ide berbobot; Batch 1 = laporan-penjualan-html, konverter-subtitle, skrip otomasi, otomasi Excel, reels.
+- Produk `products/konverter-subtitle/` (alias `konverter-subtitle`): 29 tes, VERSION harus ada di berkas alat agar `build_product_package.py` tidak menghasilkan `-0.0.0.zip`. README pembeli bahasa Inggris + bagian `## Batas Produk (Limits)` (gate mencari substring `## Batas`).
+- Kategori resmi Fiverr terverifikasi: `Graphics & Design > Social Media Design`, `Video & Animation > Video Editing`, `Music & Audio > Audio Editing`, `Programming & Tech > Data Processing & Management`. `Scripts & Utilities` belum terverifikasi (6 Gig lama).
+- Fiverr MCP: 23 tool publik; tanpa tool tulis Gig. Tavily kena limit paket → pakai curl untuk halaman Fiverr.

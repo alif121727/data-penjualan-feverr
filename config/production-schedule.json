@@ -98,5 +98,11 @@
       ],
       "products": []
     }
-  ]
+  ],
+  "window": {
+    "start": "2026-12-25",
+    "end": "2026-12-31",
+    "deadline": "2027-01-02",
+    "note": "Kerja produksi 25-31 Des 2026. 1-2 Jan 2027 hanya penutupan (tanpa Gig/produk baru). Setelah 2027-01-02 automation berhenti; tenggat = 2 hari setelah minggu kerja."
+  }
 }

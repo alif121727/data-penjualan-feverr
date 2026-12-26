@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,13 +79,23 @@ def make_product(root: Path, slug: str, tests: int = 9, failing: bool = False) -
     (directory / "tests" / "test_alat.py").write_text(ALAT_TES.format(body=body), encoding="utf-8")
 
 
+DEFAULT_WINDOW = {"start": "2026-12-25", "end": "2026-12-31", "deadline": "2027-01-02"}
+
+
+def make_schedule(root: Path, window: dict | None = None) -> None:
+    path = root / "config" / "production-schedule.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["window"] = window or DEFAULT_WINDOW
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+
 def build_root(tmp: Path, slugs: list[str], schedule_days: list[dict], *, brief: bool = True,
                qa: str | None = "PASS", shared: bool = False) -> Path:
     root = tmp
     (root / "config").mkdir(parents=True)
     shutil.copy(ROOT / "config" / "fiverr.json", root / "config" / "fiverr.json")
     (root / "config" / "production-schedule.json").write_text(
-        json.dumps({"days": schedule_days}, ensure_ascii=False), encoding="utf-8"
+        json.dumps({"days": schedule_days, "window": DEFAULT_WINDOW}, ensure_ascii=False), encoding="utf-8"
     )
     (root / "reports" / "quality").mkdir(parents=True)
     for slug in slugs:
@@ -116,6 +127,47 @@ class ScheduleTests(unittest.TestCase):
         products = [slug for day in schedule["days"] for slug in day.get("products", [])]
         self.assertGreaterEqual(len(products), 7, "minggu ini minimal 7 produk")
         self.assertEqual(len(products), len(set(products)))
+
+    def test_window_states(self):
+        schedule = production_run.load_schedule(ROOT)
+        self.assertEqual(production_run.window_state(schedule, "2026-12-25")[0], "kerja")
+        self.assertEqual(production_run.window_state(schedule, "2026-12-31")[0], "kerja")
+        self.assertEqual(production_run.window_state(schedule, "2027-01-01")[0], "penutupan")
+        self.assertEqual(production_run.window_state(schedule, "2027-01-02")[0], "penutupan")
+        self.assertEqual(production_run.window_state(schedule, "2027-01-03")[0], "kedaluwarsa")
+        self.assertEqual(production_run.window_state(schedule, "2026-12-24")[0], "sebelum")
+
+    def test_deadline_is_two_days_after_work_week(self):
+        schedule = production_run.load_schedule(ROOT)
+        end = schedule["window"]["end"]
+        deadline = schedule["window"]["deadline"]
+        self.assertEqual(deadline, (date.fromisoformat(end) + timedelta(days=2)).isoformat())
+
+    def test_closing_day_makes_no_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": []}])
+            make_schedule(root, {"start": "2026-12-25", "end": "2026-12-25", "deadline": "2026-12-27"})
+            run = production_run.run_day(root, "2026-12-26")
+            code = production_run.main(["--root", str(root), "--date", "2026-12-26"])
+            status = json.loads((root / "gigs" / "drafts" / "uji-satu" / "gig.json").read_text(encoding="utf-8"))["status"]
+            report = (root / "reports" / "production" / "2026-12-26.md").read_text(encoding="utf-8")
+        self.assertTrue(run["closing"])
+        self.assertEqual(status, "draft")
+        self.assertEqual(code, production_run.OK)
+        self.assertIn("penutupan", report.lower())
+
+    def test_expired_date_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = build_root(Path(tmp), ["uji-satu"], [{"date": "2026-12-25", "slugs": ["uji-satu"], "products": []}])
+            make_schedule(root, {"start": "2026-12-25", "end": "2026-12-25", "deadline": "2026-12-27"})
+            code = production_run.main(["--root", str(root), "--date", "2026-12-28"])
+        self.assertEqual(code, production_run.EXPIRED)
+
+    def test_window_keys_are_required(self):
+        schedule = production_run.load_schedule(ROOT)
+        broken = {"days": schedule["days"], "window": {"start": "2026-12-25", "end": "2026-12-31"}}
+        problems = production_run.check_schedule(broken)
+        self.assertTrue(any("deadline" in problem for problem in problems))
 
     def test_gap_between_days_is_invalid(self):
         schedule = {"days": [{"date": "2026-12-25", "slugs": []}, {"date": "2026-12-27", "slugs": []}]}

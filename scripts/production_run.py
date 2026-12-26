@@ -57,6 +57,24 @@ def schedule_dates(schedule: dict) -> list[str]:
     return [day["date"] for day in schedule.get("days", [])]
 
 
+EXPIRED = 3
+
+
+def window_state(schedule: dict, day: str) -> tuple[str, str]:
+    """Kembalikan (mode, keterangan): `kerja`, `penutupan`, `kedaluwarsa`, atau `sebelum`."""
+    window = schedule.get("window", {})
+    start, end, deadline = window.get("start"), window.get("end"), window.get("deadline")
+    if not (start and end and deadline):
+        raise ValueError("jadwal belum memuat window.start/end/deadline")
+    if day < start:
+        return "sebelum", f"jadwal baru mulai {start}"
+    if day <= end:
+        return "kerja", f"masa kerja {start} s/d {end}"
+    if day <= deadline:
+        return "penutupan", f"penutupan {end} s/d {deadline}"
+    return "kedaluwarsa", f"tenggat {deadline} sudah lewat"
+
+
 def day_entry(schedule: dict, day: str) -> dict:
     for entry in schedule.get("days", []):
         if entry.get("date") == day:
@@ -165,6 +183,12 @@ def check_product(root: Path, slug: str) -> dict:
 
 def run_day(root: Path, day: str, dry_run: bool = False) -> dict:
     schedule = load_schedule(root)
+    mode, note = window_state(schedule, day)
+    if mode in {"sebelum", "kedaluwarsa"}:
+        raise ValueError(f"di luar masa berlaku: {note}")
+    if mode == "penutupan":
+        return {"date": day, "theme": "Penutupan", "mode": mode, "note": note,
+                "products": [], "results": [], "closing": True}
     entry = day_entry(schedule, day)
     generic = generic_sets(root)
     products = [check_product(root, slug) for slug in entry.get("products", [])]
@@ -181,10 +205,22 @@ def run_day(root: Path, day: str, dry_run: bool = False) -> dict:
         elif not result["problems"] and result["status"] == "ready":
             result["promoted"] = "sudah"
         results.append(result)
-    return {"date": day, "theme": entry.get("theme", ""), "products": products, "results": results}
+    return {"date": day, "theme": entry.get("theme", ""), "mode": mode, "note": note,
+            "products": products, "results": results}
 
 
 def render_report(run: dict) -> str:
+    if run.get("closing"):
+        return f"""# Laporan produksi — {run['date']}
+
+Mode: penutupan ({run['note']}).
+
+Masa kerja produk sudah selesai. Tidak ada Gig yang dipromosikan dan tidak ada produk baru
+dibuat. Semua pekerjaan hanya verifikasi: jalankan `python3 -m unittest discover -s tests`,
+`python3 scripts/check_products.py`, dan perbarui ringkasan minggu.
+
+Publikasi ke Fiverr tetap manual oleh pemilik.
+"""
     lines = [
         f"# Laporan produksi — {run['date']}",
         "",
@@ -241,6 +277,14 @@ def check_schedule(schedule: dict) -> list[str]:
     products = [slug for day in days for slug in day.get("products", [])]
     if len(products) != len(set(products)):
         problems.append("ada produk yang dijadwalkan dua kali")
+    window = schedule.get("window", {})
+    for key in ("start", "end", "deadline"):
+        if not window.get(key):
+            problems.append(f"window.{key} belum diisi")
+    if window.get("start") and window.get("end") and window["start"] > window["end"]:
+        problems.append("window.start setelah window.end")
+    if window.get("end") and window.get("deadline") and window["deadline"] < window["end"]:
+        problems.append("window.deadline sebelum window.end")
     return problems
 
 
@@ -266,16 +310,22 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"JADWAL TIDAK VALID {problem}")
             return CONFIG_ERROR
         if args.check_schedule:
-            print(f"jadwal valid: {len(schedule['days'])} hari")
+            window = schedule.get("window", {})
+            print(f"jadwal valid: {len(schedule['days'])} hari "
+                  f"(kerja {window.get('start')} s/d {window.get('end')}, tenggat {window.get('deadline')})")
             return OK
         run = run_day(root, args.date or today_jakarta(), dry_run=args.dry_run)
     except ValueError as exc:
         print(f"tidak bisa dijalankan: {exc}", file=sys.stderr)
-        return CONFIG_ERROR
+        return EXPIRED if "di luar masa berlaku" in str(exc) else CONFIG_ERROR
 
     if not args.dry_run:
         path = write_report(root, run)
         print(f"laporan: {path.relative_to(root).as_posix()}")
+    if run.get("closing"):
+        print(f"PENUTUPAN {run['date']}: {run['note']} — tanpa Gig/produk baru")
+        print(json.dumps({"tanggal": run["date"], "mode": "penutupan", "blocker": 0}, ensure_ascii=False))
+        return OK
     for result in run["results"]:
         state = "BLOCKED" if result["problems"] else "OK"
         print(f"{state:8} {result['slug']:34} status={result['status']:6} promosi={result['promoted']}")

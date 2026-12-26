@@ -5,7 +5,10 @@ Jadwal kerja tujuh hari tanpa jeda dengan dua hasil wajib:
 1. seluruh 13 Gig `draft` menjadi `ready`;
 2. **7 produk yang benar-benar jalan** — kode + tes lulus + README + contoh data + ZIP siap kirim,
    sehingga pembeli bisa langsung memakainya.
-Sumber kebenaran jadwal: [`config/production-schedule.json`](../config/production-schedule.json).
+Masa berlaku: **kerja 25-31 Des 2026**, lalu **penutupan 1-2 Jan 2027** (tenggat = 2 hari setelah
+minggu kerja). Setelah 2027-01-02 skrip menolak jalan (`exit 3`) dan automation berhenti.
+Sumber kebenaran jadwal: [`config/production-schedule.json`](../config/production-schedule.json)
+(kunci `window.start`, `window.end`, `window.deadline`).
 Laporan harian ditulis ke `reports/production/<tanggal>.md`.
 
 ## Jadwal
@@ -46,6 +49,15 @@ Lalu `scripts/build_product_package.py --slug <slug>` membungkus ZIP berisi alat
 tests, `LISENSI.txt`, dan `CARA-PAKAI.txt` ke `dist/<slug>-<versi>.zip` + `dist/SHA256SUMS`.
 Produk yang tesnya gagal tidak dibungkus. Bukti akhir: ZIP diekstrak ke folder kosong, tesnya
 dijalankan ulang, dan alatnya dipakai pada contoh data.
+
+## Mode penutupan dan tenggat
+
+| Tanggal | Perilaku `production_run.py` |
+| --- | --- |
+| sebelum 2026-12-25 | ditolak (`di luar masa berlaku`) |
+| 25-31 Des 2026 | kerja penuh: Gig + produk hari itu |
+| 1-2 Jan 2027 | penutupan: tanpa promosi Gig, tanpa produk baru, hanya verifikasi + laporan |
+| setelah 2027-01-02 | ditolak dengan `exit 3`; automation dimatikan |
 
 ## Perintah
 

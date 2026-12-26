@@ -1,0 +1,87 @@
+{
+  "slug": "video-reels-subtitle",
+  "status": "ready",
+  "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
+  "category": "Video & Animation > Video Editing",
+  "tags": [
+    "video reels",
+    "subtitle srt",
+    "video editing",
+    "konten sosial",
+    "vertikal"
+  ],
+  "description": "Video vertikal rapi untuk Reels, TikTok, dan Shorts: potongan bersih, subtitle terbaca di layar ponsel, dan hook di tiga detik pertama.\n\nYang saya kerjakan: memotong bagian mati, menyeimbangkan suara, menambahkan subtitle yang sinkron, memberi judul pembuka, dan mengekspor sesuai kebutuhan platform.\n\nYang Anda terima: berkas MP4 1080x1920, berkas subtitle SRT dan VTT, serta satu berkas teks narasi untuk dipakai ulang sebagai caption.\n\nCocok untuk: penjual online yang merekam sendiri, kreator edukasi, dan pemilik usaha yang ingin kontennya terlihat lebih profesional tanpa kru.\n\nBatas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi mentah dari Anda.",
+  "packages": {
+    "basic": {
+      "name": "Satu Reels",
+      "description": "1 video sampai 60 detik + subtitle",
+      "price_usd": 35,
+      "delivery_days": 2,
+      "revisions": 1,
+      "features": [
+        "1 video vertikal 1080x1920",
+        "Subtitle sinkron + SRT",
+        "Potong bagian mati"
+      ]
+    },
+    "standard": {
+      "name": "Tiga Reels",
+      "description": "3 video + hook + caption",
+      "price_usd": 75,
+      "delivery_days": 3,
+      "revisions": 2,
+      "features": [
+        "Semua di Satu Reels",
+        "3 video + judul hook",
+        "Teks caption siap tempel"
+      ]
+    },
+    "premium": {
+      "name": "Enam Reels",
+      "description": "6 video + motion text + thumbnail",
+      "price_usd": 140,
+      "delivery_days": 5,
+      "revisions": 3,
+      "features": [
+        "Semua di Tiga Reels",
+        "6 video + motion text",
+        "3 thumbnail 1280x720",
+        "Penyesuaian per platform"
+      ]
+    }
+  },
+  "requirements": [
+    "Berkas video mentah (MP4/MOV) lewat tautan unduhan, bukan lampiran chat",
+    "Target platform: Reels, TikTok, Shorts, atau ketiganya",
+    "Teks narasi atau poin utama bila ingin subtitle dibuat dari teks, bukan dari audio",
+    "Contoh video yang gayanya Anda suka (tautan)",
+    "Bagian yang wajib dipertahankan dan bagian yang boleh dipotong"
+  ],
+  "faq": [
+    {
+      "q": "Subtitle otomatis atau manual?",
+      "a": "Saya buat dari audio lalu periksa manual kata per kata, karena subtitle otomatis sering salah pada istilah dan nama merek."
+    },
+    {
+      "q": "Bisa tambah musik?",
+      "a": "Bisa memakai musik dari pustaka platform. Saya tidak menyertakan musik berbayar agar akun Anda tidak kena klaim."
+    },
+    {
+      "q": "Format akhir apa?",
+      "a": "MP4 H.264 1080x1920, plus SRT dan VTT. Untuk premium ditambah thumbnail PNG."
+    },
+    {
+      "q": "Kalau video lebih dari 60 detik?",
+      "a": "Paket basic dibatasi 60 detik. Video lebih panjang dihitung sebagai dua unit atau diarahkan ke paket berikutnya."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-26T20:12:50+00:00",
+    "updated_at": "2026-12-26T20:13:11+00:00",
+    "source": ""
+  }
+}

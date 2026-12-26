@@ -1,0 +1,56 @@
+{
+  "slug": "video-reels-subtitle",
+  "status": "draft",
+  "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
+  "category": "Video & Animation > Video Editing",
+  "tags": [
+    "video reels",
+    "subtitle srt",
+    "video editing",
+    "konten sosial",
+    "vertikal"
+  ],
+  "character_counts": {
+    "title": 53,
+    "description": 676,
+    "tags": [
+      11,
+      12,
+      13,
+      13,
+      8
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Satu Reels",
+      "price_usd": 35,
+      "delivery_days": 2,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Tiga Reels",
+      "price_usd": 75,
+      "delivery_days": 3,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Enam Reels",
+      "price_usd": 140,
+      "delivery_days": 5,
+      "revisions": 3
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-26T20:13:06+00:00"
+}

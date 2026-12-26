@@ -15,6 +15,7 @@ Pemilik: `alif121727`. Bahasa materi: Indonesia. Mata uang listing: USD.
 | `GIG-CATALOG.md` | Status setiap Gig dan antrean berikutnya |
 | `docs/production-week.md` | Jadwal produksi 1 minggu (25-31 Des 2026) + cara menjalankan |
 | `products/` | Alat siap kirim ke pembeli (kode + tes + README + contoh data) |
+| `docs/fiverr/PUBLISH-SHEET.md` | Urutan publikasi Gig manual di dashboard Fiverr (per tema, dengan harga) |
 | `docs/integrations/fiverr.md` | Kemampuan & batas Fiverr MCP |
 | `reports/market-research/` | Laporan riset pasar (data publik Fiverr) |
 | `reports/quality/` | Laporan QA per Gig |

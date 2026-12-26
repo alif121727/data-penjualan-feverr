@@ -1,0 +1,56 @@
+{
+  "slug": "audio-podcast-rapi",
+  "status": "draft",
+  "title": "Rapikan Audio Podcast — Noise, Level, dan Cue Sheet",
+  "category": "Music & Audio > Audio Editing",
+  "tags": [
+    "podcast editing",
+    "audio editing",
+    "noise removal",
+    "mixing",
+    "cue sheet"
+  ],
+  "character_counts": {
+    "title": 51,
+    "description": 735,
+    "tags": [
+      15,
+      13,
+      13,
+      6,
+      9
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Rapi 15 Menit",
+      "price_usd": 40,
+      "delivery_days": 2,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Rapi 45 Menit",
+      "price_usd": 85,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Rapi 90 Menit",
+      "price_usd": 160,
+      "delivery_days": 6,
+      "revisions": 3
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-26T20:13:06+00:00"
+}

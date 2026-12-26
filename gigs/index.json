@@ -1,10 +1,28 @@
 {
   "gigs": [
     {
+      "slug": "audio-podcast-rapi",
+      "title": "Rapikan Audio Podcast — Noise, Level, dan Cue Sheet",
+      "status": "ready",
+      "added_at": "2026-12-26"
+    },
+    {
       "slug": "audit-kesehatan-spreadsheet",
       "title": "Audit Kesehatan Spreadsheet — pasang & sesuaikan",
       "status": "draft",
       "added_at": "2026-12-24"
+    },
+    {
+      "slug": "bisnis-laporan-penjualan-bulanan",
+      "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
+      "status": "ready",
+      "added_at": "2026-12-26"
+    },
+    {
+      "slug": "desain-brand-kit-sosmed",
+      "title": "Desain Brand Kit & Template Sosmed Rapi Siap Pakai",
+      "status": "ready",
+      "added_at": "2026-12-26"
     },
     {
       "slug": "generator-invoice-kwitansi-offline",
@@ -95,6 +113,12 @@
       "title": "Skrip Python Otomasi Laporan Excel dan CSV Anda",
       "status": "ready",
       "added_at": "2026-12-24"
+    },
+    {
+      "slug": "video-reels-subtitle",
+      "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
+      "status": "ready",
+      "added_at": "2026-12-26"
     }
   ]
 }

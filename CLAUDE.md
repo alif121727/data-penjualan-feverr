@@ -7,7 +7,7 @@ Pemilik: `@alif121727`, pemegang keputusan akhir.
 
 | Tugas | Berkas acuan |
 | --- | --- |
-| Mengunggah Gig ke Fiverr | **`docs/fiverr/UPLOAD-INSTRUCTIONS.md`** (langkah wajib, ikuti berurutan) |
+| Mengunggah Gig ke Fiverr | **`docs/fiverr/UPLOAD-INSTRUCTIONS.md`** (langkah wajib) + daftar 14 Gig di `docs/fiverr/CLAUDE-PROMPT.md` |
 | Melihat data Gig siap unggah | `exports/upload/all-gigs.json` dan `exports/upload/<slug>/0-payload.json` |
 | Melihat teks siap tempel | `exports/upload/<slug>/3-copy.md` |
 | Melihat gambar Gig | `gigs/approved/<slug>/assets/gig-cover-1280x769.png` dan `gig-thumb-550x370.png` |
@@ -36,7 +36,7 @@ python3 scripts/build_publish_sheet.py   # perbarui docs/fiverr/PUBLISH-SHEET.md
 python3 scripts/mark_gig_live.py --slug <slug> --url <URL>
 python3 scripts/validate_gigs.py         # semua Gig harus OK
 python3 scripts/check_products.py        # semua produk harus "siap"
-python3 -m unittest discover -s tests    # 112 tes harus lulus
+python3 -m unittest discover -s tests    # 171 tes harus lulus
 ```
 
 ## Batas teknis yang sudah terbukti

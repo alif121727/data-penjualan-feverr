@@ -1,0 +1,89 @@
+{
+  "slug": "generator-invoice-kwitansi-offline",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:49:58+00:00",
+  "fiverr": {
+    "title": "Generator Invoice & Kwitansi Offline — satu file HTML",
+    "category": "Programming & Tech > Software Development",
+    "tags": [
+      "invoice",
+      "kwitansi",
+      "nota",
+      "offline",
+      "html"
+    ],
+    "description": "Membuat invoice dan kwitansi di Word atau Excel memakan waktu: nomor diurutkan manual, terbilang diketik ulang, file mudah tertukar. Aplikasi langganan menambah biaya bulanan.\n\nSaya memasang Generator Invoice & Kwitansi Offline yang sudah jadi dan teruji (7 pengujian inti lulus) di komputer Anda, lalu menyesuaikan kop dan penomoran dengan usaha Anda.\n\nYang Anda dapat:\n- invoice-kwitansi-offline.html, satu file, dibuka dengan klik dua kali; tanpa instalasi, tanpa internet\n- Tiga jenis dokumen: invoice/faktur, kwitansi, dan nota, tata letak A4 siap cetak\n- Nomor otomatis per bulan (INV/202612/001), terbilang otomatis, PPN, diskon, DP, sisa tagihan\n- Riwayat dokumen: buka, duplikat, tandai lunas, cari; draf isian pulih saat file dibuka lagi\n- Cetak atau simpan PDF lewat dialog cetak browser; backup dan pindah komputer via JSON, rekap via CSV\n- Pemasangan, uji coba dengan data usaha Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim data usaha dan contoh item; saya setel kop serta penomoran; Anda uji satu dokumen dan saya perbaiki sesuai revisi paket.\n\nBatas: bukan aplikasi akuntansi atau stok. Data tersimpan di localStorage browser; tanpa cloud, tanpa login.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket alat lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 45,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian aturan/opsi sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 80,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sebutkan browser dan sistem operasi yang dipakai (Chrome, Edge, Firefox, atau Safari versi terbaru)",
+      "Kirim data kop usaha: nama, alamat, telepon, email, dan rekening pembayaran",
+      "Sebutkan format nomor dokumen yang diinginkan (contoh INV/202612/001) dan apakah PPN dipakai",
+      "Lampirkan satu contoh item atau dokumen lama sebagai acuan tata letak"
+    ],
+    "faq": [
+      {
+        "question": "Perlu memasang aplikasi atau membuat akun?",
+        "answer": "Tidak. Cukup buka berkas HTML di browser desktop. Tanpa instalasi, tanpa login, dan tanpa langganan."
+      },
+      {
+        "question": "Data usaha saya dikirim ke internet?",
+        "answer": "Tidak. Aplikasi bekerja offline dan menyimpan data di localStorage browser pada komputer Anda sendiri."
+      },
+      {
+        "question": "Bisa pindah komputer atau backup data?",
+        "answer": "Bisa. Ada ekspor dan impor JSON untuk memindahkan data, serta ekspor CSV untuk rekap di Excel atau Google Sheets."
+      },
+      {
+        "question": "Berapa revisi yang saya dapat?",
+        "answer": "Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian kop, penomoran, atau tata letak dalam cakupan paket."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

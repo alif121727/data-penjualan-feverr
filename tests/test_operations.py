@@ -218,6 +218,13 @@ class GumroadImportTests(unittest.TestCase):
         self.assertEqual(bullets[0], "Deteksi duplikat")
         self.assertEqual(bullets[1], "Laporan CSV")
 
+    def test_bullets_keep_abbreviation_and_parentheses(self):
+        html_bullet = "<ul><li><strong>Shift malam.</strong> Shift melewati tengah malam didukung (mis. 22:00-06:00 dihitung 8 jam).</li></ul>"
+        bullets = import_gumroad.bullets_from_html(html_bullet)
+        self.assertEqual(bullets[0], "Shift malam")
+        long_bullet = "<ul><li>Shift melewati tengah malam didukung (mis. 22:00-06:00 dihitung 8 jam)</li></ul>"
+        self.assertEqual(import_gumroad.bullets_from_html(long_bullet)[0], "Shift melewati tengah malam didukung (mis. 22:00-06:00 dihitung 8 jam)")
+
     def test_title_fits_limit(self):
         title = import_gumroad.build_title("Nama Produk Yang Sangat Panjang Sekali Sampai Melebihi Batas Judul Fiverr")
         self.assertLessEqual(len(title), 80)

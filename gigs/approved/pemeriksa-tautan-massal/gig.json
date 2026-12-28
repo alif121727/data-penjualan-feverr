@@ -1,0 +1,102 @@
+{
+  "slug": "pemeriksa-tautan-massal",
+  "status": "ready",
+  "title": "Pemeriksa Tautan Massal — temukan tautan mati & redirect",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "cek tautan mati",
+    "broken link",
+    "cek redirect",
+    "seo",
+    "python"
+  ],
+  "description": "Tautan mati dan redirect berantai membuat pengunjung kehilangan halaman tujuan dan menurunkan mutu situs. Memeriksa ratusan tautan satu per satu dengan klik tidak realistis.\n\nSaya memasang alat Pemeriksa Tautan Massal yang sudah jadi dan teruji (20 pengujian otomatis lulus), lalu menyesuaikan opsinya dengan daftar tautan Anda.\n\nYang Anda dapat:\n- cek_tautan.py, satu file, Python 3.10+, tanpa pip install\n- Input TXT, CSV kolom url, sitemap XML, atau URL sitemap yang diunduh otomatis; duplikat dibuang\n- Pemeriksaan paralel: jumlah pekerja, timeout, dan percobaan ulang bisa diatur\n- Hasil dikelompokkan: ok, redirect, broken, error (DNS, timeout, SSL, URL tidak valid)\n- Laporan CSV dan HTML siap dibuka di browser; kode keluar 0/1/2 untuk cron\n- Pemasangan, uji jalan dengan daftar tautan Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim satu contoh daftar tautan; saya jalankan, kirim contoh laporan, lalu setel opsi sesuai kebutuhan; Anda cek dan saya perbaiki sesuai revisi paket.\n\nBatas: bukan pembuatan crawler penjelajah situs. Alat memeriksa tautan yang Anda berikan atau yang tercantum di sitemap.",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "Paket siap pakai + pemasangan",
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "Paket alat lengkap",
+        "Pemasangan dan uji jalan",
+        "Panduan pemakaian"
+      ],
+      "price_usd": 25
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Paket + penyesuaian data kerja Anda",
+      "delivery_days": 4,
+      "revisions": 2,
+      "features": [
+        "Semua di Basic",
+        "Penyesuaian aturan/opsi sesuai data Anda",
+        "Uji pada contoh data Anda"
+      ],
+      "price_usd": 45
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Paket + kustomisasi lanjutan + pendampingan",
+      "delivery_days": 6,
+      "revisions": 4,
+      "features": [
+        "Semua di Standard",
+        "Kustomisasi fitur/format khusus",
+        "Sesi tanya jawab 30 menit",
+        "Dokumentasi tambahan"
+      ],
+      "price_usd": 80
+    }
+  },
+  "requirements": [
+    "Sebutkan sistem operasi dan versi Python Anda (minimal Python 3.10)",
+    "Lampirkan contoh daftar tautan (TXT, CSV, atau URL sitemap) yang ingin diperiksa",
+    "Sebutkan opsi yang dibutuhkan: jumlah pekerja, timeout, dan format laporan (CSV, HTML, atau keduanya)",
+    "Ceritakan cara pemeriksaan akan dipakai: manual, cron harian, atau bagian dari alur kerja lain"
+  ],
+  "faq": [
+    {
+      "q": "Apakah alat ini menjelajah seluruh isi situs saya?",
+      "a": "Tidak. Alat memeriksa tautan yang Anda masukkan atau yang tercantum di sitemap. Penjelajahan seluruh halaman butuh alat crawler dan di luar cakupan paket."
+    },
+    {
+      "q": "Perlu langganan atau API berbayar?",
+      "a": "Tidak. Hanya Python 3.10 atau lebih baru, tanpa pip install. Internet hanya dipakai untuk mengakses tautan yang diperiksa."
+    },
+    {
+      "q": "Bagaimana hasil pekerjaannya dikirim?",
+      "a": "Paket alat, contoh laporan CSV/HTML dari data Anda, dan panduan Bahasa Indonesia, diunggah sebagai berkas di order Fiverr."
+    },
+    {
+      "q": "Berapa revisi yang saya dapat?",
+      "a": "Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-24T15:18:18+00:00",
+    "updated_at": "2026-12-24T17:35:24+00:00",
+    "source": "gumroad:pemeriksa-tautan-massal",
+    "source_url": "https://aliffadilah.gumroad.com/l/pemeriksa-tautan-massal",
+    "gumroad_price_idr_cents": 2900000,
+    "gumroad_published": true,
+    "gumroad_files": [
+      "cek_tautan.py",
+      "contoh/tautan.txt",
+      "contoh/daftar-tautan.csv",
+      "contoh/sitemap-contoh.xml",
+      "README.md",
+      "LISENSI.txt",
+      "DISCLAIMER.txt",
+      "tests/test_cek_tautan.py"
+    ],
+    "pricing_basis": "automation: $40 (median riset Fiverr)",
+    "verified_at": "2026-12-25T00:45:00+00:00",
+    "verified_tests": "20 tes unittest lulus (tests/test_cek_tautan.py); CLI dijalankan pada contoh/tautan.txt"
+  }
+}

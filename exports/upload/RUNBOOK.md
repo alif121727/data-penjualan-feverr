@@ -7,8 +7,8 @@ jadi urutan ini dijalankan pemilik di dashboard. Semua teks sudah siap tempel.
 
 | # | Gig | Basic | Produk pengiriman | Folder |
 | --- | --- | --- | --- | --- |
-| 1 | Pembersih Data CSV — pasang & sesuaikan | $25 | pembersih-csv | [`pembersih-data-csv/`](pembersih-data-csv/CHECKLIST.md) |
-| 2 | Perapi Nama File Massal — pasang & sesuaikan | $25 | rapi-nama-file | [`perapi-nama-file-massal/`](perapi-nama-file-massal/CHECKLIST.md) |
+| 1 | Pembersih Data CSV — rapikan data & hapus duplikat | $25 | pembersih-csv | [`pembersih-data-csv/`](pembersih-data-csv/CHECKLIST.md) |
+| 2 | Perapi Nama File Massal — rename aman, ada undo | $25 | rapi-nama-file | [`perapi-nama-file-massal/`](perapi-nama-file-massal/CHECKLIST.md) |
 | 3 | Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah | $35 | konverter-subtitle | [`video-reels-subtitle/`](video-reels-subtitle/CHECKLIST.md) |
 | 4 | Desain Brand Kit & Template Sosmed Rapi Siap Pakai | $45 | - | [`desain-brand-kit-sosmed/`](desain-brand-kit-sosmed/CHECKLIST.md) |
 | 5 | Laporan Penjualan Bulanan dari CSV ke Dashboard HTML | $45 | - | [`bisnis-laporan-penjualan-bulanan/`](bisnis-laporan-penjualan-bulanan/CHECKLIST.md) |
@@ -17,6 +17,10 @@ jadi urutan ini dijalankan pemilik di dashboard. Semua teks sudah siap tempel.
 | 8 | Penggabung & Pemecah PDF — pasang & sesuaikan | $25 | - | [`penggabung-pemecah-pdf/`](penggabung-pemecah-pdf/CHECKLIST.md) |
 | 9 | Kas Usaha Web App + PWA — pasang & sesuaikan | $55 | - | [`kas-usaha-web-app/`](kas-usaha-web-app/CHECKLIST.md) |
 | 10 | OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan | $55 | - | [`omnidesk-ai/`](omnidesk-ai/CHECKLIST.md) |
+| 11 | Generator Invoice & Kwitansi Offline — satu file HTML | $25 | - | [`generator-invoice-kwitansi-offline/`](generator-invoice-kwitansi-offline/CHECKLIST.md) |
+| 12 | Kalkulator HPP & Harga Jual — template Excel siap pakai | $35 | - | [`kalkulator-hpp-harga-jual/`](kalkulator-hpp-harga-jual/CHECKLIST.md) |
+| 13 | Pemeriksa Tautan Massal — temukan tautan mati & redirect | $25 | - | [`pemeriksa-tautan-massal/`](pemeriksa-tautan-massal/CHECKLIST.md) |
+| 14 | Template Rekap Absensi & Jam Kerja — hitung lembur otomatis | $35 | - | [`rekap-absensi-jam-kerja/`](rekap-absensi-jam-kerja/CHECKLIST.md) |
 
 Alasan urutan: tiga Gig pertama sudah punya produk teruji sehingga bisa dikirim hari itu juga;
 Gig desain dan bisnis menyusul karena hasilnya jasa dengan contoh visual.
@@ -44,6 +48,10 @@ Gig desain dan bisnis menyusul karena hasilnya jasa dengan contoh visual.
 | `penggabung-pemecah-pdf` | | | | ready |
 | `kas-usaha-web-app` | | | | ready |
 | `omnidesk-ai` | | | | ready |
+| `generator-invoice-kwitansi-offline` | | | | ready |
+| `kalkulator-hpp-harga-jual` | | | | ready |
+| `pemeriksa-tautan-massal` | | | | ready |
+| `rekap-absensi-jam-kerja` | | | | ready |
 
 ## Setelah publish
 

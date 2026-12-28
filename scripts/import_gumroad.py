@@ -31,11 +31,26 @@ TAG_RE = re.compile(r"<[^>]+>")
 BULLET_RE = re.compile(r"<li>\s*(.*?)\s*</li>", re.DOTALL | re.IGNORECASE)
 WS_RE = re.compile(r"\s+")
 LEAD_RE = re.compile(r"^(?:\*\*|__)(.+?)(?:\*\*|__)[.:]?\s*", re.DOTALL)
+# Hanya potong di akhir kalimat sungguhan: "mis. 22:00" bukan batas kalimat.
+SENTENCE_END_RE = re.compile(r"([A-Za-z0-9]+)\.\s+(?=[A-Z])")
+ABBREVIATIONS = {"mis", "dsb", "dll", "dst", "no", "hal", "sdr", "ybs", "a.n"}
 
 
 def clean_text(value: str) -> str:
     text = TAG_RE.sub(" ", value or "")
     return WS_RE.sub(" ", html.unescape(text)).strip()
+
+
+def first_sentence(text: str) -> str:
+    text = text.strip()
+    for match in SENTENCE_END_RE.finditer(text):
+        if match.group(1).lower() in ABBREVIATIONS:
+            continue
+        head = text[: match.start(1) + len(match.group(1))].strip()
+        if head.count("(") != head.count(")"):
+            continue
+        return head
+    return text
 
 
 def bullets_from_html(description_html: str, limit: int = 4) -> list[str]:
@@ -45,7 +60,7 @@ def bullets_from_html(description_html: str, limit: int = 4) -> list[str]:
         if not text:
             continue
         stripped = LEAD_RE.sub("", text)
-        sentence = stripped.split(". ")[0].strip()
+        sentence = first_sentence(stripped)
         if sentence and len(sentence) <= 110:
             items.append(sentence)
         if len(items) >= limit:

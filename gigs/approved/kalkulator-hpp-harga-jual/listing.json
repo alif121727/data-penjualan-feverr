@@ -1,0 +1,56 @@
+{
+  "slug": "kalkulator-hpp-harga-jual",
+  "status": "ready",
+  "title": "Kalkulator HPP & Harga Jual — template Excel siap pakai",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "harga jual",
+    "hpp",
+    "kalkulator hpp",
+    "excel bisnis",
+    "margin keuntungan"
+  ],
+  "character_counts": {
+    "title": 55,
+    "description": 1160,
+    "tags": [
+      10,
+      3,
+      14,
+      12,
+      17
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Basic",
+      "price_usd": 35,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Standard",
+      "price_usd": 55,
+      "delivery_days": 4,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Premium",
+      "price_usd": 100,
+      "delivery_days": 6,
+      "revisions": 4
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-24T17:07:36+00:00"
+}

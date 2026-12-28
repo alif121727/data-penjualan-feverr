@@ -4,36 +4,37 @@ Tanggal: 2026-12-25. STATUS: **PASS** (siap direview pemilik, belum dipublikasik
 
 ## Yang diuji dan hasilnya
 
-| Pemeriksaan | Perintah | Hasil |
+| Pemeriksaan | Perintah / bukti | Hasil |
 | --- | --- | --- |
-| Validasi listing | `python3 scripts/validate_gigs.py --slug perapi-nama-file-massal` | PASS — 0 FAIL |
-| Panjang judul | validator | PASS — di dalam batas 10-80 karakter |
-| Panjang deskripsi | validator | PASS — di dalam 120-1200 karakter |
-| Tag | validator | PASS — 5 tag, semua ≤ 20 karakter |
-| Harga paket | validator | PASS — 25 < 40 < 70 USD |
+| Validasi listing | `python3 scripts/validate_gigs.py --slug perapi-nama-file-massal` | PASS — 0 FAIL, 0 WARN |
+| Panjang judul | validator | PASS — 47/80 karakter |
+| Panjang deskripsi | validator | PASS — 1167/1200 karakter |
+| Tag | validator | PASS — 5 tag, semua ≤ 20 karakter, tanpa duplikat |
+| Harga paket | validator | PASS — 25 < 40 < 70 USD, naik basic → premium, dalam 5-995 |
 | Waktu pengiriman & revisi | validator | PASS — 3/4/6 hari, 1/2/4 revisi |
-| Requirements | `brief.md` + `gig.json` | PASS — 4 pertanyaan spesifik (OS/Python, contoh nama, aturan penomoran, cadangan) |
-| FAQ | `gig.json` | PASS — 4 pasangan tanya-jawab spesifik produk |
-| Brief | `brief.md` | PASS — tanpa placeholder, memuat batas "hanya nama file, bukan isi" |
-| `listing.md` dibangun ulang | `python3 scripts/build_listing.py --slug perapi-nama-file-massal` | PASS — 3.482 karakter, validasi OK |
-| Cover & thumbnail | pemeriksaan berkas | PASS — `assets/gig-cover-1280x769.png`, `assets/gig-thumb-550x370.png` |
-| Tes repo | `python3 -m unittest discover -s tests` | PASS |
+| Requirements | validator | PASS — 4 pertanyaan spesifik produk |
+| FAQ | validator | PASS — 4 pasangan tanya-jawab |
+| Gambar cover | `make_gig_image.py` | PASS — 1280x769 PNG, 322590 B |
+| Thumbnail | idem | PASS — 550x370 PNG, 93103 B |
+| `listing.md` / `listing.json` | `build_listing.py` | PASS — dibangun setelah gambar final, snapshot validasi `OK` |
+| Tes produk asli | `python3 -m unittest discover -s tests` di salinan produk: **19 tes lulus** | PASS |
+| Kesesuaian butir manfaat | dicocokkan dengan `README.md` + `product.json` produk | PASS — semua butir ada di produk |
 
-## Perubahan pada hari ini
+## Bukti produk asli
+- Sumber: repo `alif121727/data-penjualan-gumroad`, `products/perapi-nama-file-massal` (produk tayang, Rp29.000, tidak diubah).
+- Berkas: `rapikan_nama.py`, `README.md`, `LICENSE.txt`, `DISCLAIMER.txt`, `tests/test_rapikan_nama.py`.
 
-- `brief.md` baru: pembeli sasaran (administrasi, arsip, fotografer), masalah rename manual,
-  isi paket, harga, requirements, batas cakupan, risiko.
-- `requirements` diganti dari set generik (termasuk pertanyaan "versi Excel" yang tidak relevan
-  untuk alat rename) menjadi 4 pertanyaan khusus.
-- `faq` diganti dari set generik menjadi 4 pertanyaan khusus (risiko nama rusak, subfolder,
-  isi file, daftar nama dari Excel).
+## Perbaikan yang dilakukan run ini
+- Deskripsi lama memuat 3 butir tanpa menyebut batas cakupan; sekarang menyebut nama berkas alat, versi Python, pratinjau vs `--apply`, aturan nama, sortir/filter, penanganan bentrok, dan `--undo`.
+- Tag lama sama dengan gig lain (`python`, `otomasi`, `skrip python`, `excel otomatis`, `alat kerja`); diganti `rename file`, `rapikan nama file`, `otomasi file`, `python`, `cli`.
+- Requirements lama generik; sekarang menyebut contoh nama berkas, aturan nama akhir, rekursif, dan ekstensi.
+- FAQ lama tidak menyebut undo; sekarang menjelaskan pratinjau, pembatalan, dan privasi berkas.
+- Cover baru memakai butir akurat (pratinjau, nomor urut/cari-ganti/awalan tanggal, undo) + "Mulai $25".
+- `metadata.gumroad_files` dilengkapi 5 berkas sesuai isi produk.
 
 ## Belum diuji (butuh akun Fiverr)
-- Pratinjau tampilan Gig di dashboard Fiverr — manual oleh pemilik.
+- Pratinjau Gig di dashboard Fiverr dan unggah cover — manual oleh pemilik.
 - Penerimaan order dan pengiriman hasil — butuh login dan keputusan pemilik.
 
 ## Catatan risiko
-- Perubahan nama file sulit dibalik: brief dan FAQ mewajibkan pratinjau dan menawarkan cadangan
-  nama lama sebelum eksekusi.
-- Paket Premium menjanjikan pemetaan dari Excel; ini harus dikerjakan manual per order, bukan
-  fitur otomatis penuh.
+- Alat hanya mengganti nama (stem) dan mempertahankan ekstensi. Jangan menjanjikan pemindahan isi berkas. Pembeli perlu salinan/backup untuk percobaan pertama.

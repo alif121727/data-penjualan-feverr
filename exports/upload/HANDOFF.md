@@ -35,8 +35,8 @@ di repo untuk membuatnya ulang dari `gigs/*/*/assets/` dan `dist/`.
 
 | Slug | Judul | Basic | Kategori | Payload |
 | --- | --- | --- | --- | --- |
-| `pembersih-data-csv` | Pembersih Data CSV — pasang & sesuaikan | $25 | Programming & Tech > Data Processing | [`0-payload.json`](pembersih-data-csv/0-payload.json) |
-| `perapi-nama-file-massal` | Perapi Nama File Massal — pasang & sesuaikan | $25 | Programming & Tech > Scripts & Utilities | [`0-payload.json`](perapi-nama-file-massal/0-payload.json) |
+| `pembersih-data-csv` | Pembersih Data CSV — rapikan data & hapus duplikat | $25 | Programming & Tech > Data Processing | [`0-payload.json`](pembersih-data-csv/0-payload.json) |
+| `perapi-nama-file-massal` | Perapi Nama File Massal — rename aman, ada undo | $25 | Programming & Tech > Software Development | [`0-payload.json`](perapi-nama-file-massal/0-payload.json) |
 | `video-reels-subtitle` | Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah | $35 | Video & Animation > Video Editing | [`0-payload.json`](video-reels-subtitle/0-payload.json) |
 | `desain-brand-kit-sosmed` | Desain Brand Kit & Template Sosmed Rapi Siap Pakai | $45 | Graphics & Design > Social Media Design | [`0-payload.json`](desain-brand-kit-sosmed/0-payload.json) |
 | `bisnis-laporan-penjualan-bulanan` | Laporan Penjualan Bulanan dari CSV ke Dashboard HTML | $45 | Programming & Tech > Data Processing & Management | [`0-payload.json`](bisnis-laporan-penjualan-bulanan/0-payload.json) |
@@ -45,6 +45,10 @@ di repo untuk membuatnya ulang dari `gigs/*/*/assets/` dan `dist/`.
 | `penggabung-pemecah-pdf` | Penggabung & Pemecah PDF — pasang & sesuaikan | $25 | Programming & Tech > Scripts & Utilities | [`0-payload.json`](penggabung-pemecah-pdf/0-payload.json) |
 | `kas-usaha-web-app` | Kas Usaha Web App + PWA — pasang & sesuaikan | $55 | Programming & Tech > Website Development | [`0-payload.json`](kas-usaha-web-app/0-payload.json) |
 | `omnidesk-ai` | OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan | $55 | Programming & Tech > Website Development | [`0-payload.json`](omnidesk-ai/0-payload.json) |
+| `generator-invoice-kwitansi-offline` | Generator Invoice & Kwitansi Offline — satu file HTML | $25 | Programming & Tech > Software Development | [`0-payload.json`](generator-invoice-kwitansi-offline/0-payload.json) |
+| `kalkulator-hpp-harga-jual` | Kalkulator HPP & Harga Jual — template Excel siap pakai | $35 | Programming & Tech > Software Development | [`0-payload.json`](kalkulator-hpp-harga-jual/0-payload.json) |
+| `pemeriksa-tautan-massal` | Pemeriksa Tautan Massal — temukan tautan mati & redirect | $25 | Programming & Tech > Software Development | [`0-payload.json`](pemeriksa-tautan-massal/0-payload.json) |
+| `rekap-absensi-jam-kerja` | Template Rekap Absensi & Jam Kerja — hitung lembur otomatis | $35 | Programming & Tech > Software Development | [`0-payload.json`](rekap-absensi-jam-kerja/0-payload.json) |
 
 ## Yang tidak boleh dilakukan
 

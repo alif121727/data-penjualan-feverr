@@ -10,13 +10,13 @@
   },
   "fiverr": {
     "gig_slug": "generator-invoice-kwitansi-offline",
-    "category": "Programming & Tech > Scripts & Utilities",
+    "category": "Programming & Tech > Software Development",
     "price_usd": {
       "basic": 25,
       "standard": 45,
       "premium": 80
     },
-    "status": "draft"
+    "status": "ready"
   },
   "exported_at": "2026-12-24T15:18:18+00:00"
 }

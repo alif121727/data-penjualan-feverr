@@ -1,24 +1,24 @@
 {
   "slug": "perapi-nama-file-massal",
-  "status": "draft",
-  "title": "Perapi Nama File Massal — pasang & sesuaikan",
-  "category": "Programming & Tech > Scripts & Utilities",
+  "status": "ready",
+  "title": "Perapi Nama File Massal — rename aman, ada undo",
+  "category": "Programming & Tech > Software Development",
   "tags": [
+    "rename file",
+    "rapikan nama file",
+    "otomasi file",
     "python",
-    "otomasi",
-    "skrip python",
-    "excel otomatis",
-    "alat kerja"
+    "cli"
   ],
   "character_counts": {
-    "title": 44,
-    "description": 958,
+    "title": 47,
+    "description": 1167,
     "tags": [
-      6,
-      7,
+      11,
+      17,
       12,
-      14,
-      10
+      6,
+      3
     ]
   },
   "packages": [
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T16:52:08+00:00"
+  "generated_at": "2026-12-24T17:36:08+00:00"
 }

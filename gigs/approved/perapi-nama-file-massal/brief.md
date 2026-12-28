@@ -2,58 +2,55 @@
 
 ## Ringkas
 - Slug: `perapi-nama-file-massal`
-- Jenis produk: alat Python siap pakai + jasa pemasangan dan penyesuaian
+- Jenis produk: skrip CLI Python satu file (penamaan ulang berkas massal)
 - Bahasa materi: Indonesia
 
 ## Pembeli yang dituju
-Staf administrasi, pengelola arsip dokumen, fotografer, dan guru/dosen yang menyimpan ratusan
-sampai ribuan berkas dengan nama berantakan hasil pindai atau unduhan massal. Mereka biasanya
-memakai Windows dan merapikan nama file satu per satu dengan klik kanan.
+Fotografer, staf administrasi, guru, dan pemilik usaha kecil yang menerima ratusan berkas
+dari kamera, pemindai, unduhan, atau ekspor aplikasi dengan nama berantakan.
 
 ## Masalah yang diselesaikan
-Nama file hasil pindai atau unduhan massal sering berurutan acak, mengandung spasi ganda, atau
-memuat nomor dokumen yang harus dipindah posisinya. Mengganti nama 300 file secara manual butuh
-satu sampai dua jam, mudah terlewat, dan rawan salah ketik. Kalau nama file dipakai sebagai kunci
-di sistem arsip, satu nama keliru membuat pencarian dokumen gagal.
+Nama seperti `IMG_2031.JPG`, `Dokumen (3).pdf`, atau `laporan fix FINAL.pdf` menyulitkan
+pencarian dan pengurutan. Mengganti nama satu per satu lambat, dan alat rename tanpa pratinjau
+berisiko merusak urutan atau menimpa berkas.
 
 ## Isi paket (deliverable)
-- Alat `rapi_nama.py` dengan tiga kemampuan: pratinjau tanpa mengubah apa pun, penomoran urut
-  (jumlah digit dan nomor awal bisa diatur), serta cari-ganti teks pada nama file
-- Pemasangan dan uji jalan pada folder contoh milik pembeli
-- Panduan pemakaian Bahasa Indonesia, termasuk contoh perintah aman (pratinjau lebih dulu)
-- Pendampingan singkat untuk pemakaian pertama
+- `rapikan_nama.py` — program utama, Python 3.8+, pustaka standar saja, tanpa internet.
+- `README.md`, `LICENSE.txt`, `DISCLAIMER.txt` — panduan, lisensi, batas tanggung jawab.
+- `tests/test_rapikan_nama.py` — 19 pengujian otomatis.
 
 ## Keunggulan dibanding cara manual
-- Tanpa `--apply` tidak ada file yang berubah; pembeli bisa membaca rencana perubahan lebih dulu
-- Aturan penomoran seragam, jadi urutan arsip konsisten antar batch
-- Berjalan lokal dan hanya menyentuh nama file, bukan isi berkas
+- Pratinjau lebih dulu; tanpa `--apply` tidak ada berkas yang berubah.
+- Aturan lengkap: cari-ganti, besar/kecil huruf, slug, awalan tanggal, awalan/akhiran, nomor urut.
+- Sortir nama/waktu ubah/ukuran, opsi rekursif, filter ekstensi, penanganan bentrok `-2`, `-3`.
+- Catatan rename di folder `.rapikan_nama` dan pembatalan lewat `--undo`.
 
 ## Tingkat harga (USD, harga paket)
-- Basic: `25` — pemasangan alat apa adanya, uji pada 1 folder contoh (≤100 file), 1 revisi, 3 hari
-- Standard: `40` — ditambah pola nama khusus (prefix/suffix, format tanggal, nomor urut), uji 3 folder, 2 revisi, 4 hari
-- Premium: `70` — ditambah aturan lanjutan (ekstensi berbeda, pemetaan nama dari daftar Excel) dan sesi tanya jawab 30 menit, 4 revisi, 6 hari
+- Basic: `25` — paket siap pakai, pemasangan, uji jalan, panduan (3 hari, 1 revisi).
+- Standard: `40` — ditambah penyesuaian aturan nama dengan data pembeli (4 hari, 2 revisi).
+- Premium: `70` — ditambah kustomisasi lanjutan, sesi tanya jawab 30 menit, dokumentasi tambahan
+  (6 hari, 4 revisi).
 
 ## Pengiriman dan revisi
-- Waktu pengiriman: 3 / 4 / 6 hari sesuai paket
-- Jumlah revisi: 1 / 2 / 4
-- Format hasil: ZIP berisi alat, contoh daftar nama sebelum-sesudah, panduan, dan catatan pemasangan
+- Waktu pengiriman: 3 / 4 / 6 hari sesuai paket. Revisi: 1 / 2 / 4.
+- Format hasil: paket berkas alat + hasil pratinjau pada salinan folder pembeli + panduan.
 
 ## Yang dibutuhkan dari pembeli (requirements)
-- Sistem operasi dan versi Python (atau minta dipasangkan sekalian)
-- Jumlah file dan contoh 10 nama file lama beserta nama tujuan yang diinginkan
-- Aturan penomoran: jumlah digit, nomor awal, dan apakah nomor ikut di depan atau di belakang
-- Apakah perlu cadangan otomatis (salinan nama lama) sebelum perubahan
-
-## Yang tidak termasuk
-- Mengubah isi dokumen, menggabungkan PDF, atau mengoreksi hasil pindai
-- Menyentuh file di luar folder yang disepakati
-- Berlangganan atau pemrosesan di cloud
+- Sistem operasi dan versi Python (minimal 3.8).
+- Contoh daftar nama berkas dan struktur folder.
+- Aturan nama akhir yang diinginkan.
+- Apakah subfolder ikut diproses dan ekstensi apa yang disentuh.
 
 ## Kata kunci penting
-rename massal, rapikan nama file, otomasi file, skrip python, arsip dokumen
+rename file, rapikan nama file, otomasi file, python, cli.
 
-## Risiko dan mitigasi
-- Salah pola bisa membuat nama file sulit dikembalikan: wajib pratinjau dan sepakati cadangan
-  nama lama sebelum `--apply`.
-- Folder pembeli bisa berisi file penting: batasi folder kerja dan minta konfirmasi daftar file
-  sebelum eksekusi.
+## Larangan dan catatan khusus
+- Tanpa klaim "terbaik/nomor 1", tanpa nama klien, tanpa data pribadi.
+- Tanpa tautan keluar Fiverr dan tanpa ajakan transaksi di luar Fiverr.
+- Jangan menjanjikan pemindahan isi berkas atau pengubahan ekstensi.
+
+## Hasil verifikasi (2026-12-25)
+- Sumber: produk tayang `alif121727/data-penjualan-gumroad` (`products/perapi-nama-file-massal`,
+  harga Gumroad Rp29.000 — tidak diubah).
+- `python3 -m unittest discover -s tests` di salinan produk: **19 tes lulus**.
+- Butir manfaat di `gig.json` dicocokkan dengan `README.md` dan berkas asli produk.

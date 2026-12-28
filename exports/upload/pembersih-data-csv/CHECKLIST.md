@@ -1,11 +1,11 @@
-# Checklist unggah — Pembersih Data CSV — pasang & sesuaikan
+# Checklist unggah — Pembersih Data CSV — rapikan data & hapus duplikat
 
 Slug: `pembersih-data-csv`
 
 Centang satu per satu di dashboard Fiverr (Creating a new Gig):
 
 - [ ] Buka Fiverr → Selling → Gigs → Create a new Gig.
-- [ ] Judul: salin dari `3-copy.md` bagian 1 (39 karakter).
+- [ ] Judul: salin dari `3-copy.md` bagian 1 (50 karakter).
 - [ ] Kategori: `Programming & Tech > Data Processing`.
 - [ ] Tag: salin bagian 3, tepat 5 tag.
 - [ ] Deskripsi: salin bagian 4.

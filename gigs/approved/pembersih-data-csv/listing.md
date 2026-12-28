@@ -1,15 +1,15 @@
-# Paket Listing Fiverr: Pembersih Data CSV — pasang & sesuaikan
+# Paket Listing Fiverr: Pembersih Data CSV — rapikan data & hapus duplikat
 
-- Status di repo: `draft`
+- Status di repo: `ready`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-24 16:52 UTC
+- Dibuat: 2026-12-24 17:07 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
-## 1. Judul (39/80 karakter)
+## 1. Judul (50/80 karakter)
 
 ```text
-Pembersih Data CSV — pasang & sesuaikan
+Pembersih Data CSV — rapikan data & hapus duplikat
 ```
 
 ## 2. Kategori
@@ -20,28 +20,27 @@ Pembersih Data CSV — pasang & sesuaikan
 
 - `data cleaning` (13/20)
 - `csv` (3/20)
-- `python` (6/20)
 - `rapikan data` (12/20)
-- `otomasi` (7/20)
+- `hapus duplikat` (14/20)
+- `excel` (5/20)
 
-## 4. Deskripsi (994/1200 karakter)
+## 4. Deskripsi (1196/1200 karakter)
 
 ```text
-Pembersih Data CSV sudah jadi dan teruji: alat perapi data siap pakai yang berjalan di komputer Anda sendiri.
+Data CSV dari aplikasi sering berantakan: spasi ganda, email campur huruf besar, nomor HP tidak seragam, baris duplikat, dan kolom kosong. Merapikannya manual di Excel lambat dan rawan.
 
-Saya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.
+Saya memasang alat Pembersih Data CSV yang sudah jadi dan teruji (21 pengujian otomatis lulus), lalu menyesuaikan aturan normalisasinya dengan data Anda.
 
 Yang Anda dapat:
-- Buang baris dan kolom kosong agar file lebih ringkas.
-- Header rapi — ubah nama kolom menjadi snake_case yang unik bila diinginkan.
-- Mode pratinjau — lihat hasil lebih dulu; file masukan tidak pernah ditimpa tanpa izin.
-- Pemasangan dan uji jalan di mesin Anda
-- Panduan pemakaian Bahasa Indonesia
-- Pendampingan singkat untuk pemakaian pertama
+- Skrip Python satu file pembersih_data_csv.py, contoh data kotor untuk latihan, README, dan lisensi
+- Buang spasi dan karakter tak terlihat, email jadi huruf kecil, nomor HP format +62, tanggal ISO 8601, nilai ya/tidak diseragamkan
+- Hapus duplikat per kolom kunci, buang baris/kolom kosong, header jadi snake_case, deteksi encoding dan delimiter
+- Laporan JSON (baris masuk/keluar, duplikat dibuang, sel dinormalisasi) dan mode pratinjau agar file asli tidak tertimpa
+- Pemasangan, uji jalan dengan data Anda, dan panduan Bahasa Indonesia
 
-Cara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.
+Cara kerja: kirim satu contoh CSV dan aturan yang Anda mau; saya pasang, jalankan, dan kirim hasilnya; Anda cek, saya perbaiki sesuai revisi paket.
 
-Batas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $80). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.
+Batas: bukan pembuatan tool baru dari nol. Berjalan offline (Python 3.9+) di Windows, macOS, Linux; tanpa langganan, tanpa upload ke pihak ketiga.
 ```
 
 ## 5. Paket
@@ -79,28 +78,28 @@ Paket + kustomisasi lanjutan + pendampingan
 
 ## 6. Requirements (ditanyakan ke pembeli)
 
-1. Sistem operasi dan versi Python yang terpasang (atau minta dipasangkan sekalian)
-2. 1-3 contoh file CSV asli (boleh dummy) + penjelasan singkat tiap kolom
-3. Kolom yang ingin dibuang, diganti nama, atau diwajibkan ada
-4. Format keluaran: CSV saja, CSV + ringkasan perubahan, atau XLSX
+1. Sebutkan sistem operasi dan versi Python yang dipakai (minimal Python 3.9)
+2. Lampirkan satu contoh file CSV (boleh data dummy) dan sebutkan kolom yang perlu dirapikan
+3. Sebutkan aturan yang diinginkan: format nomor HP, format tanggal, dan kolom kunci untuk hapus duplikat
+4. Ceritakan hasil akhir yang diinginkan (nama file keluaran dan isi laporan yang perlu)
 
 ## 7. FAQ
 
-**Alatnya sudah jadi atau dibuat dari nol?**
+**Apakah ini alat yang sudah jadi?**
 
-Sudah jadi dan teruji. Order ini untuk pemasangan, penyesuaian aturan header/kolom, dan uji pada data Anda.
+Ya. Pembersih Data CSV sudah selesai dan diuji (21 tes otomatis). Order di sini untuk pemasangan, penyesuaian aturan dengan data Anda, dan pendampingan pakai.
 
-**Apakah file asli saya bisa tertimpa?**
+**Data saya dikirim ke server?**
 
-Tidak. Mode bawaan hanya membaca; penulisan hasil butuh izin Anda dan tidak menimpa masukan secara diam-diam.
+Tidak. Alat berjalan di komputer Anda sendiri dan tidak mengunggah berkas ke pihak ketiga.
 
-**Data saya diunggah ke server?**
+**Format file hasilnya apa?**
 
-Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga.
+Satu file CSV bersih plus laporan JSON berisi jumlah baris masuk/keluar, duplikat yang dibuang, dan sel yang dinormalisasi.
 
-**Bisa untuk file Excel langsung?**
+**Berapa revisi yang saya dapat?**
 
-Fokus paket ini CSV. Untuk XLSX atau aturan lintas sheet, sebutkan saat order agar saya hitung sebagai penyesuaian.
+Basic 1 revisi, Standard 2 revisi, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket.
 
 ## 8. Gambar
 

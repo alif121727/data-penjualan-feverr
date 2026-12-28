@@ -4,34 +4,44 @@ Tanggal: 2026-12-25. STATUS: **PASS** (siap direview pemilik, belum dipublikasik
 
 ## Yang diuji dan hasilnya
 
-| Pemeriksaan | Perintah | Hasil |
+| Pemeriksaan | Perintah / bukti | Hasil |
 | --- | --- | --- |
-| Validasi listing | `python3 scripts/validate_gigs.py --slug pembersih-data-csv` | PASS — 0 FAIL |
-| Panjang judul | validator | PASS — di dalam batas 10-80 karakter |
-| Panjang deskripsi | validator | PASS — di dalam 120-1200 karakter |
-| Tag | validator | PASS — 5 tag, semua ≤ 20 karakter |
-| Harga paket | validator | PASS — 25 < 45 < 80 USD |
+| Validasi listing | `python3 scripts/validate_gigs.py --slug pembersih-data-csv` | PASS — 0 FAIL, 0 WARN |
+| Panjang judul | validator | PASS — 50/80 karakter |
+| Panjang deskripsi | validator | PASS — 1196/1200 karakter |
+| Tag | validator | PASS — 5 tag, semua ≤ 20 karakter, tanpa duplikat |
+| Harga paket | validator | PASS — 25 < 45 < 80 USD, dalam 5-995 |
 | Waktu pengiriman & revisi | validator | PASS — 3/4/6 hari, 1/2/4 revisi |
-| Requirements | `brief.md` + `gig.json` | PASS — 4 pertanyaan spesifik produk (OS/Python, contoh CSV, kolom, format keluaran) |
-| FAQ | `gig.json` | PASS — 4 pasangan tanya-jawab spesifik produk |
-| Brief | `brief.md` | PASS — tanpa placeholder, memuat pembeli, masalah, deliverable, batas, risiko |
-| `listing.md` dibangun ulang | `python3 scripts/build_listing.py --slug pembersih-data-csv` | PASS — 3.593 karakter, validasi OK |
-| Cover & thumbnail | pemeriksaan berkas | PASS — `assets/gig-cover-1280x769.png`, `assets/gig-thumb-550x370.png` |
-| Tes repo | `python3 -m unittest discover -s tests` | PASS |
+| Requirements | validator | PASS — 4 pertanyaan spesifik produk |
+| FAQ | validator | PASS — 4 pasangan tanya-jawab |
+| Gambar cover | `make_gig_image.py` | PASS — 1280x769 PNG, palet brand |
+| Thumbnail | idem | PASS — 550x370 PNG |
+| `listing.md` / `listing.json` dibangun ulang | `build_listing.py` | PASS — snapshot validasi `OK` |
+| Tes produk asli | `python3 -m unittest discover -s tests` di salinan `products/pembersih-data-csv` | PASS — 21 tes lulus |
+| Kesesuaian butir manfaat | dicocokkan dengan `README.md` + `product.json` produk | PASS — semua butir ada di produk |
 
-## Perubahan pada hari ini
+## Bukti produk asli
+- Sumber: repo `alif121727/data-penjualan-gumroad`, `products/pembersih-data-csv` (produk tayang, Rp29.000, tidak diubah).
+- Berkas: `pembersih_data_csv.py` (23.507 B), `contoh_data_kotor.csv`, `README.md`, `CARA-PAKAI.md`,
+  `LICENSE.txt`, `DISCLAIMER.txt`, `tests/test_pembersih_data_csv.py`, ZIP paket 14.214 B.
 
-- `brief.md` baru: pembeli sasaran, masalah, isi paket, keunggulan, harga, requirements, batas, risiko.
-- `requirements` diganti dari set generik hasil impor (3 pertanyaan yang sama untuk 15 Gig) menjadi
-  4 pertanyaan khusus pembersih CSV.
-- `faq` diganti dari set generik menjadi 4 pertanyaan khusus (file tertimpa, unggahan server, XLSX).
+## Perbaikan yang dilakukan run ini
+- Deskripsi lama hanya memuat 3 butir acak dari hasil impor dan menyebut "Panduan pemakaian" tanpa rincian;
+  sekarang memuat deliverable nyata (nama skrip, contoh data, laporan JSON, deteksi encoding) dan batas cakupan.
+- Tag lama memakai `python` + `otomasi` (generik); diganti istilah yang dicari pembeli: `data cleaning`,
+  `csv`, `rapikan data`, `hapus duplikat`, `excel`.
+- Requirements lama generik ("versi Python/Excel"); sekarang spesifik: versi Python minimal 3.9, aturan
+  normalisasi, kolom kunci duplikat.
+- Cover lama memakai butir manfaat dari kategori lain ("Laporan JSON dan CSV siap dibuka di Excel" sudah ada,
+  tetapi butir lain tidak menyebut fitur utama); cover baru menyebut 3 manfaat utama + "Mulai $25".
+- `metadata.gumroad_files` sebelumnya hanya 3 berkas; dilengkapi 7 berkas sesuai isi produk.
 
 ## Belum diuji (butuh akun Fiverr)
-- Pratinjau tampilan Gig di dashboard Fiverr — manual oleh pemilik.
+- Pratinjau Gig di dashboard Fiverr dan unggah cover — manual oleh pemilik.
 - Penerimaan order dan pengiriman hasil — butuh login dan keputusan pemilik.
 
 ## Catatan risiko
-- Klaim "tidak menimpa masukan" bergantung pada perilaku bawaan alat; panduan menegaskan pratinjau
-  wajib dijalankan dulu.
-- Fokus paket ini CSV; permintaan XLSX dicatat sebagai penyesuaian agar tidak jadi janji yang tidak
-  ditepati di paket Basic.
+- Klaim "21 pengujian otomatis lulus" diverifikasi di salinan repo produk, bukan di ZIP yang diunduh pembeli;
+  isi ZIP dicatat 14.214 B dan berisi paket yang sama menurut manifest.
+- Produk dijual juga di Gumroad dengan harga Rp29.000; Gig Fiverr adalah jasa pemasangan + penyesuaian,
+  bukan penjualan ulang berkas. Pemilik perlu memastikan tidak ada janji eksklusivitas di deskripsi.

@@ -9,7 +9,8 @@ Pemilik: `alif121727`. Bahasa materi: Indonesia. Mata uang listing: USD.
 
 | Dokumen | Isi |
 | --- | --- |
-| `AUDIT-REPORT.md` | Hasil audit lingkungan (Phase 0) |
+| [`STATUS.md`](STATUS.md) | Kondisi repo sekarang: katalog, blocker, prioritas |
+| [`reports/history/`](reports/history/README.md) | Riwayat fase 0-7 (7 laporan, isi utuh) |
 | `BUSINESS_PROFILE.md` | Identitas, palet warna, layanan yang dijual, batasan |
 | `BUSINESS_STRATEGY.md` | Sasaran 4 minggu + aturan produksi |
 | `GIG-CATALOG.md` | Status setiap Gig dan antrean berikutnya |
@@ -33,7 +34,7 @@ gigs/drafts|approved|published/<slug>/       draft -> siap -> tayang
 gigs/index.json               daftar Gig
 portfolio/websites|dashboards|ui-ux|automation|games/   proyek bukti kerja
 client-projects/              proyek pesanan klien (per ID)
-reports/{daily,weekly,monthly,quality,market-research}/
+reports/{daily,weekly,monthly,quality,market-research}/ + reports/history/   riwayat fase
 docs/                         checklist kualitas + dokumentasi integrasi
 data/                         hasil sync Fiverr (inbox, order, status)
 archive/                      materi yang sudah tidak dipakai
@@ -78,7 +79,7 @@ python3 scripts/promote_gig.py --slug <slug> --to live
 ## Tes
 
 ```bash
-python3 -m unittest discover -s tests                                      # 55 tes repo
+python3 -m unittest discover -s tests                                      # semua tes repo
 python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 tes portofolio
 ```
 
@@ -89,3 +90,12 @@ python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 
 - `www.fiverr.com` diblokir dari sandbox (403) → riset memakai MCP, bukan scraping.
 - Tidak ada `zip`/`unzip` di image; pakai modul `zipfile` Python.
 - Repo wajib privat: `data/inbox.json` dan `data/orders.json` dapat memuat data pembeli.
+
+## Ringkasan katalog (otomatis)
+
+<!-- BEGIN:GIG-SUMMARY (auto) -->
+Total: **21 Gig** (14 ready, 7 draft).
+<!-- END:GIG-SUMMARY -->
+
+Angka di atas dihasilkan dari `gigs/*/*/gig.json`. Jangan diedit tangan: jalankan `python3 scripts/check_docs.py --fix`.
+

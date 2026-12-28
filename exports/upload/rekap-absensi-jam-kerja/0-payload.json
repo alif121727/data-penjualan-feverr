@@ -1,0 +1,89 @@
+{
+  "slug": "rekap-absensi-jam-kerja",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:49:58+00:00",
+  "fiverr": {
+    "title": "Template Rekap Absensi & Jam Kerja — hitung lembur otomatis",
+    "category": "Programming & Tech > Software Development",
+    "tags": [
+      "rekap absensi",
+      "jam kerja",
+      "lembur otomatis",
+      "excel absensi",
+      "spreadsheet"
+    ],
+    "description": "Absensi di spreadsheet biasanya berakhir hitung manual: selisih jam masuk-keluar, potong istirahat, pisahkan lembur, lalu jumlahkan upah satu per satu. Untuk shift malam dan tarif berbeda, cara ini rawan salah.\n\nSaya memasang template ini dan menyesuaikan periode, jam normal, serta tarif upah dengan aturan Anda.\n\nYang Anda dapat:\n- Dua file Excel: versi KOSONG untuk data Anda dan versi CONTOH berisi data fiktif\n- Jam kerja otomatis (keluar - masuk - istirahat), termasuk shift melewati tengah malam seperti 22:00-06:00\n- Lembur otomatis di atas jam normal dengan pengali upah yang bisa diatur, plus upah reguler, lembur, dan total per karyawan\n- Rekap per periode: hadir, izin, sakit, cuti, alpha, total jam, lembur, upah, plus dropdown kode karyawan dan penanda kode asing\n- Pemasangan, uji jalan dengan contoh data Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim aturan shift, tarif, dan contoh data kehadiran; saya sesuaikan template lalu uji dengan data Anda; Anda cek, saya revisi sesuai paket.\n\nBatas: menghitung dari data yang Anda isi, bukan mesin absensi otomatis (fingerprint/aplikasi). Perubahan struktur besar dihitung order terpisah. Hasil berupa file XLSX.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 35,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 55,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 100,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sebutkan aplikasi yang dipakai: Microsoft Excel (versi berapa) atau Google Sheets",
+      "Jelaskan pola shift: jam masuk dan keluar, durasi istirahat, dan apakah ada shift melewati tengah malam",
+      "Sebutkan aturan upah: tarif per jam, pengali lembur, dan pembulatan upah yang dipakai",
+      "Lampirkan contoh data kehadiran satu periode (boleh data dummy tanpa nama asli)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah ini template yang sudah jadi?",
+        "answer": "Ya. Template Rekap Absensi & Jam Kerja sudah selesai dan pemeriksaan struktur serta hasil contohnya lulus. Order di sini untuk penyesuaian aturan shift, tarif, dan pendampingan pakai."
+      },
+      {
+        "question": "Bisa untuk shift malam?",
+        "answer": "Bisa. Shift yang melewati tengah malam, misalnya 22:00 sampai 06:00, dihitung 8 jam sesuai contoh di file CONTOH."
+      },
+      {
+        "question": "Data karyawan saya aman?",
+        "answer": "File tetap di komputer Anda; template tidak mengirim data ke mana pun. Sebaiknya kirim contoh dengan data dummy, bukan data asli."
+      },
+      {
+        "question": "Berapa revisi yang saya dapat?",
+        "answer": "Basic 1 revisi, Standard 2 revisi, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

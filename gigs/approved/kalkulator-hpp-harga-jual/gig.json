@@ -1,0 +1,101 @@
+{
+  "slug": "kalkulator-hpp-harga-jual",
+  "status": "ready",
+  "title": "Kalkulator HPP & Harga Jual — template Excel siap pakai",
+  "category": "Programming & Tech > Software Development",
+  "tags": [
+    "harga jual",
+    "hpp",
+    "kalkulator hpp",
+    "excel bisnis",
+    "margin keuntungan"
+  ],
+  "description": "Harga jual sering ditentukan dengan menebak atau meniru pesaing, sehingga laba tipis bahkan rugi karena biaya tenaga kerja, kemasan, dan overhead tidak ikut dihitung.\n\nSaya memasang template Kalkulator HPP & Harga Jual yang sudah jadi dan teruji, lalu menyesuaikannya dengan komponen biaya dan target margin usaha Anda.\n\nYang Anda dapat:\n- Dua file Excel: versi KOSONG untuk produk Anda dan versi CONTOH berisi data fiktif\n- HPP per unit otomatis dari bahan, tenaga kerja, kemasan, dan overhead; harga per satuan dihitung dari harga beli dan isi kemasan\n- Dua metode harga (margin dari harga jual atau markup dari HPP), pembulatan harga, laba per unit, margin aktual, dan status sesuai target\n- Simulasi diskon dan biaya marketplace, harga minimum untuk target margin, dasbor ringkasan, validasi input dengan pesan cek input\n- Pemasangan, uji jalan dengan data Anda, dan panduan Bahasa Indonesia\n\nCara kerja: sebutkan produk, komponen biaya, dan target margin; saya sesuaikan template, uji dengan contoh data Anda, lalu kirim panduan.\n\nBatas: membantu perhitungan, bukan jasa akuntansi. Hasil berupa file XLSX. Perubahan struktur besar dihitung order terpisah.",
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "Paket siap pakai + pemasangan",
+      "price_usd": 35,
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "Paket aplikasi lengkap",
+        "Pemasangan dan uji jalan",
+        "Panduan pemakaian"
+      ]
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "Paket + penyesuaian data kerja Anda",
+      "price_usd": 55,
+      "delivery_days": 4,
+      "revisions": 2,
+      "features": [
+        "Semua di Basic",
+        "Penyesuaian format/kolom sesuai data Anda",
+        "Uji pada contoh data Anda"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "Paket + kustomisasi lanjutan + pendampingan",
+      "price_usd": 100,
+      "delivery_days": 6,
+      "revisions": 4,
+      "features": [
+        "Semua di Standard",
+        "Kustomisasi fitur/format khusus",
+        "Sesi tanya jawab 30 menit",
+        "Dokumentasi tambahan"
+      ]
+    }
+  },
+  "requirements": [
+    "Sebutkan aplikasi yang dipakai: Microsoft Excel (versi berapa) atau Google Sheets",
+    "Sebutkan jenis usaha dan produk yang akan dihitung (misalnya makanan, kerajinan, atau jasa)",
+    "Jelaskan komponen biaya yang ingin dihitung: bahan, tenaga kerja, kemasan, overhead",
+    "Sebutkan target margin, metode harga (margin atau markup), dan biaya marketplace bila ada"
+  ],
+  "faq": [
+    {
+      "q": "Apakah ini template yang sudah jadi?",
+      "a": "Ya. Kalkulator HPP & Harga Jual sudah selesai dan pemeriksaan struktur serta hasil contohnya lulus. Order di sini untuk penyesuaian komponen biaya dan pendampingan pakai."
+    },
+    {
+      "q": "Bisa dipakai untuk banyak produk?",
+      "a": "Bisa. Satu baris untuk satu produk, dan dasbor menampilkan jumlah produk, rata-rata margin, serta produk yang masih di bawah target."
+    },
+    {
+      "q": "Apakah harga jual saya ditentukan di sini?",
+      "a": "Tidak. Template menghitung HPP, margin, dan harga minimum; keputusan harga akhir tetap milik Anda."
+    },
+    {
+      "q": "Berapa revisi yang saya dapat?",
+      "a": "Basic 1 revisi, Standard 2 revisi, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket."
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "metadata": {
+    "created_at": "2026-12-24T15:18:18+00:00",
+    "updated_at": "2026-12-24T17:07:26+00:00",
+    "source": "gumroad:kalkulator-hpp-harga-jual",
+    "source_url": "https://aliffadilah.gumroad.com/l/kalkulator-hpp-harga-jual",
+    "gumroad_price_idr_cents": 4900000,
+    "gumroad_published": true,
+    "gumroad_files": [
+      "Kalkulator-HPP-Harga-Jual-KOSONG.xlsx",
+      "Kalkulator-HPP-Harga-Jual-CONTOH.xlsx",
+      "README.md",
+      "CARA-PAKAI.md",
+      "LISENSI.txt",
+      "DISCLAIMER.txt",
+      "tests/check_workbook.py"
+    ],
+    "pricing_basis": "spreadsheet: $55 (median riset Fiverr)",
+    "verified_at": "2026-12-25T00:00:00+00:00",
+    "verified_tests": "tests/check_workbook.py lulus: struktur dua workbook OK, HPP/harga/margin/status contoh sesuai README"
+  }
+}

@@ -1,24 +1,24 @@
 {
   "slug": "pembersih-data-csv",
-  "status": "draft",
-  "title": "Pembersih Data CSV — pasang & sesuaikan",
+  "status": "ready",
+  "title": "Pembersih Data CSV — rapikan data & hapus duplikat",
   "category": "Programming & Tech > Data Processing",
   "tags": [
     "data cleaning",
     "csv",
-    "python",
     "rapikan data",
-    "otomasi"
+    "hapus duplikat",
+    "excel"
   ],
   "character_counts": {
-    "title": 39,
-    "description": 994,
+    "title": 50,
+    "description": 1196,
     "tags": [
       13,
       3,
-      6,
       12,
-      7
+      14,
+      5
     ]
   },
   "packages": [
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T16:52:08+00:00"
+  "generated_at": "2026-12-24T17:07:36+00:00"
 }

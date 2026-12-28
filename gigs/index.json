@@ -1,39 +1,21 @@
 {
   "gigs": [
     {
-      "slug": "audio-podcast-rapi",
-      "title": "Rapikan Audio Podcast — Noise, Level, dan Cue Sheet",
-      "status": "ready",
-      "added_at": "2026-12-26"
-    },
-    {
       "slug": "audit-kesehatan-spreadsheet",
       "title": "Audit Kesehatan Spreadsheet — pasang & sesuaikan",
       "status": "draft",
       "added_at": "2026-12-24"
     },
     {
-      "slug": "bisnis-laporan-penjualan-bulanan",
-      "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
-      "status": "ready",
-      "added_at": "2026-12-26"
-    },
-    {
-      "slug": "desain-brand-kit-sosmed",
-      "title": "Desain Brand Kit & Template Sosmed Rapi Siap Pakai",
-      "status": "ready",
-      "added_at": "2026-12-26"
-    },
-    {
       "slug": "generator-invoice-kwitansi-offline",
-      "title": "Generator Invoice & Kwitansi Offline — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Generator Invoice & Kwitansi Offline — satu file HTML",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
       "slug": "kalkulator-hpp-harga-jual",
-      "title": "Kalkulator HPP & Harga Jual — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Kalkulator HPP & Harga Jual — template Excel siap pakai",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -50,7 +32,7 @@
     },
     {
       "slug": "pembersih-data-csv",
-      "title": "Pembersih Data CSV — pasang & sesuaikan",
+      "title": "Pembersih Data CSV — rapikan data & hapus duplikat",
       "status": "ready",
       "added_at": "2026-12-24"
     },
@@ -68,8 +50,8 @@
     },
     {
       "slug": "pemeriksa-tautan-massal",
-      "title": "Pemeriksa Tautan Massal — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Pemeriksa Tautan Massal — temukan tautan mati & redirect",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -98,14 +80,14 @@
     },
     {
       "slug": "perapi-nama-file-massal",
-      "title": "Perapi Nama File Massal — pasang & sesuaikan",
+      "title": "Perapi Nama File Massal — rename aman, ada undo",
       "status": "ready",
       "added_at": "2026-12-24"
     },
     {
       "slug": "rekap-absensi-jam-kerja",
-      "title": "Template Rekap Absensi & Jam Kerja — pasang & sesuaikan",
-      "status": "draft",
+      "title": "Template Rekap Absensi & Jam Kerja — hitung lembur otomatis",
+      "status": "ready",
       "added_at": "2026-12-24"
     },
     {
@@ -113,12 +95,6 @@
       "title": "Skrip Python Otomasi Laporan Excel dan CSV Anda",
       "status": "ready",
       "added_at": "2026-12-24"
-    },
-    {
-      "slug": "video-reels-subtitle",
-      "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
-      "status": "ready",
-      "added_at": "2026-12-26"
     }
   ]
 }

@@ -34,3 +34,10 @@
 - Kit unggah Fiverr: `scripts/build_upload_kit.py` → `exports/upload/` (`0-payload.json`, `3-copy.md`, `CHECKLIST.md`, `1-cover.png`, `2-thumb.png`, `4-delivery/`, `RUNBOOK.md`, `HANDOFF.md`, `all-gigs.json`). PNG/ZIP di exports di-gitignore; dibuat ulang dari `gigs/*/assets` + `dist/`.
 - `scripts/mark_gig_live.py --slug --url` satu-satunya jalur ke status `live` (pindah ke `gigs/live/`, tulis URL+timestamp, update `gigs/index.json`, tolak non-fiverr.com, butuh `--force` untuk ganti URL).
 - `CLAUDE.md` (root) + `docs/fiverr/UPLOAD-INSTRUCTIONS.md` = instruksi untuk agen pengunggah (Claude). PR #11 masih OPEN untuk branch `ai/production-week-20261225`; `main` belum memuat pekerjaan FIVERR.
+
+## Catatan dari main (dipulihkan saat merge 2026-12-27)
+- Menarik berkas repo tanpa clone: `curl -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/<owner>/<repo>/tarball/main` → ekstrak ke `/tmp` (jangan pernah masuk repo). `contents/products/<slug>/product.json` untuk metadata per produk.
+- `node --test tests/` gagal di Node 24 karena argumen direktori diperlakukan sebagai berkas uji.
+- `first_sentence()` + `ABBREVIATIONS` punya tes regresi di `tests/test_operations.py`.
+- `listing.md` menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi: `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang + `build_listing` + `validate` OK.
+- Contoh data penjualan di dokumen tertentu bersifat fiktif, jangan dijual.

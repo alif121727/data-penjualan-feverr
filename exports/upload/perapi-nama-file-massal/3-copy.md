@@ -1,4 +1,4 @@
-# Teks Gig — Perapi Nama File Massal — pasang & sesuaikan
+# Teks Gig — Perapi Nama File Massal — rename aman, ada undo
 
 Slug: `perapi-nama-file-massal` · status repo: `ready`
 
@@ -7,43 +7,43 @@ Tempel berurutan sesuai formulir pembuatan Gig Fiverr.
 ## 1. Judul
 
 ```text
-Perapi Nama File Massal — pasang & sesuaikan
+Perapi Nama File Massal — rename aman, ada undo
 ```
 
 ## 2. Kategori
 
 ```text
-Programming & Tech > Scripts & Utilities
+Programming & Tech > Software Development
 ```
 
 ## 3. Tag pencarian
 
 ```text
+rename file
+rapikan nama file
+otomasi file
 python
-otomasi
-skrip python
-excel otomatis
-alat kerja
+cli
 ```
 
 ## 4. Deskripsi
 
 ```text
-Perapi Nama File Massal sudah jadi dan teruji: alat otomasi siap pakai yang berjalan di komputer Anda sendiri.
+Ratusan file dari kamera, hasil scan, unduhan, atau ekspor aplikasi biasanya bernama berantakan seperti IMG_2031.JPG atau Dokumen (3).pdf. Mengganti namanya satu per satu lambat dan rawan salah.
 
-Saya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.
+Saya memasang alat Perapi Nama File Massal yang sudah jadi dan teruji (19 pengujian otomatis lulus), lalu menyesuaikan aturan penamaan dengan kebutuhan Anda.
 
 Yang Anda dapat:
-- Pratinjau sebelum eksekusi: tanpa --apply tidak ada file yang berubah.
-- Nomor urut otomatis dengan jumlah digit dan nomor awal yang bisa diatur.
-- Cari dan ganti teks pada nama file.
-- Pemasangan dan uji jalan di mesin Anda
-- Panduan pemakaian Bahasa Indonesia
-- Pendampingan singkat untuk pemakaian pertama
+- rapikan_nama.py, satu file, Python 3.8+, tanpa pip install, tanpa internet
+- Pratinjau lebih dulu: tanpa --apply tidak ada berkas yang berubah
+- Aturan nama: cari-ganti teks, besar/kecil huruf, slug, awalan tanggal, awalan/akhiran, nomor urut
+- Sortir menurut nama, waktu ubah, atau ukuran; opsi rekursif dan filter ekstensi
+- Penanganan bentrok nama (-2, -3) dan catatan rename di folder .rapikan_nama agar bisa dibatalkan dengan --undo
+- Pemasangan, uji jalan pada salinan folder Anda, dan panduan Bahasa Indonesia
 
-Cara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.
+Cara kerja: kirim contoh nama file dan aturan yang diinginkan; saya pasang dan kirim hasil pratinjau; Anda cek, saya perbaiki sesuai revisi paket.
 
-Batas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $70). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.
+Batas: hanya mengganti nama berkas, tidak memindahkan isi atau mengubah ekstensi. Pembuatan alat baru dari nol di luar cakupan.
 ```
 
 ## 5. Paket harga
@@ -54,7 +54,7 @@ Batas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur baw
 - Deskripsi: Paket siap pakai + pemasangan
 - Pengiriman: 3 hari
 - Revisi: 1
-- Fitur: Paket aplikasi lengkap
+- Fitur: Paket alat lengkap
 - Fitur: Pemasangan dan uji jalan
 - Fitur: Panduan pemakaian
 
@@ -65,7 +65,7 @@ Batas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur baw
 - Pengiriman: 4 hari
 - Revisi: 2
 - Fitur: Semua di Basic
-- Fitur: Penyesuaian format/kolom sesuai data Anda
+- Fitur: Penyesuaian aturan/opsi sesuai data Anda
 - Fitur: Uji pada contoh data Anda
 
 ### Premium — $70
@@ -82,26 +82,26 @@ Batas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur baw
 ## 6. Pertanyaan untuk pembeli (requirements)
 
 ```text
-- Sistem operasi dan versi Python (atau minta dipasangkan sekalian)
-- Jumlah file dan contoh 10 nama lama beserta nama tujuan yang diinginkan
-- Aturan penomoran: jumlah digit, nomor awal, posisi nomor di depan/belakang
-- Apakah perlu cadangan nama lama sebelum perubahan dijalankan
+- Sebutkan sistem operasi dan versi Python Anda (minimal Python 3.8)
+- Lampirkan contoh daftar nama file (boleh disamarkan) dan struktur foldernya
+- Sebutkan aturan nama akhir yang diinginkan: awalan, nomor urut, huruf besar/kecil, atau teks yang diganti
+- Sebutkan apakah subfolder perlu ikut diproses dan jenis ekstensi yang disentuh
 ```
 
 ## 7. FAQ
 
-**Apakah ada risiko nama file rusak?**
+**Apakah nama file saya bisa kembali seperti semula?**
 
-Tidak, selama pratinjau dibaca dulu. Tanpa izin eksekusi, alat hanya menampilkan rencana perubahan.
+Bisa. Setiap eksekusi dengan --apply dicatat di folder .rapikan_nama, dan --undo membatalkan perubahan terakhir.
 
-**Bisa mengganti nama di banyak subfolder?**
+**Kalau saya salah aturan, file langsung berubah?**
 
-Bisa, dibatasi pada folder yang Anda sebutkan. Folder lain tidak disentuh.
+Tidak. Tanpa --apply alat hanya menampilkan pratinjau nama lama ke nama baru, jadi Anda bisa memeriksa dulu.
 
-**Apakah isi file ikut berubah?**
+**Apakah data file diunggah ke server Anda?**
 
-Tidak. Alat ini hanya mengubah nama file, bukan isi dokumen.
+Tidak. Alat berjalan di komputer Anda dan tidak mengirim berkas ke mana pun.
 
-**Bisa pakai daftar nama dari Excel?**
+**Berapa revisi yang saya dapat?**
 
-Bisa pada paket Premium: daftar nama dibaca dari Excel lalu dipetakan ke file sesuai urutan.
+Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian aturan yang masih dalam cakupan paket.

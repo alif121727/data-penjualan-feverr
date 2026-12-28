@@ -2,59 +2,60 @@
 
 ## Ringkas
 - Slug: `pembersih-data-csv`
-- Jenis produk: alat Python siap pakai + jasa pemasangan dan penyesuaian
+- Jenis produk: skrip CLI Python satu file (alat perapi data)
 - Bahasa materi: Indonesia
 
 ## Pembeli yang dituju
-Admin toko online, staf operasional, analis pemula, dan pemilik usaha kecil yang menerima
-ekspor CSV dari marketplace, sistem kasir, atau formulir daring lalu harus merapikannya setiap
-minggu. Biasanya mereka bekerja dengan Excel dan tidak ingin menulis skrip sendiri.
+Admin toko online, staf data, freelancer, dan pemilik usaha kecil yang menerima ekspor CSV
+dari aplikasi (marketplace, kasir, formulir) lalu mengolahnya di Excel atau Google Sheets.
 
 ## Masalah yang diselesaikan
-Ekspor CSV hampir selalu kotor: baris kosong di ekor file, kolom tanpa nama, header dengan spasi
-dan huruf besar-kecil campur, serta nilai ganda. Merapikannya manual di Excel memakan 20-40 menit
-per file, tidak konsisten antar minggu, dan rawan salah hapus kolom. Kalau file harus masuk ke
-dashboard atau alat analisis, satu header salah sudah cukup membuat unggahan gagal.
+Data CSV hasil ekspor biasanya kotor: spasi ganda, spasi di awal/akhir, BOM dan karakter tak
+terlihat, email campur huruf besar, nomor HP dengan format berbeda, tanggal tidak seragam,
+baris duplikat, serta kolom kosong. Membersihkannya manual di Excel memakan waktu dan rawan
+salah, terutama saat file berisi ribuan baris.
 
 ## Isi paket (deliverable)
-- Alat `pembersih_csv.py` yang menjalankan: buang baris/kolom kosong, rapikan header menjadi
-  snake_case unik, dan mode pratinjau sebelum menulis hasil
-- Pemasangan dan uji jalan di komputer pembeli (Windows, macOS, atau Linux)
-- Panduan pemakaian Bahasa Indonesia berisi contoh perintah dan penjelasan keluaran
-- Pendampingan singkat 1 sesi tulis untuk pemakaian pertama
-- Berkas hasil tidak pernah menimpa masukan tanpa izin tertulis dari pembeli
+- `pembersih_data_csv.py` (23 KB) — alat utama, satu file, tanpa dependensi tambahan.
+- `contoh_data_kotor.csv` — contoh data untuk latihan langsung.
+- `README.md` — panduan pemakaian dan aturan normalisasi tiap kolom.
+- `CARA-PAKAI.md` — langkah singkat dari pemasangan sampai hasil.
+- `LICENSE.txt` dan `DISCLAIMER.txt` — lisensi pemakaian dan batas tanggung jawab.
+- `tests/test_pembersih_data_csv.py` — 21 pengujian otomatis yang bisa dijalankan pembeli.
 
 ## Keunggulan dibanding cara manual
-- Satu perintah untuk file yang sama setiap minggu, hasilnya konsisten
-- Mode pratinjau: pembeli melihat perubahan sebelum file apa pun ditulis
-- Berjalan lokal; data tidak diunggah ke layanan pihak ketiga mana pun
+- Aturan normalisasi konsisten untuk semua file, tidak bergantung ketelitian tangan.
+- Mode pratinjau: file masukan tidak pernah ditimpa tanpa izin.
+- Laporan JSON berisi jumlah baris masuk/keluar, duplikat yang dibuang, dan sel yang dinormalisasi.
+- Deteksi otomatis encoding (UTF-8, CP1252, Latin-1) dan delimiter (koma, titik koma, tab, pipa).
 
 ## Tingkat harga (USD, harga paket)
-- Basic: `25` — pemasangan alat apa adanya, uji pada 1 contoh file, 1 revisi, 3 hari
-- Standard: `45` — ditambah penyesuaian aturan header/kolom untuk data pembeli, uji 3 file, 2 revisi, 4 hari
-- Premium: `80` — ditambah aturan khusus (pemisah, encoding, kolom wajib) dan sesi tanya jawab 30 menit, 4 revisi, 6 hari
+- Basic: `25` — paket siap pakai, pemasangan, uji jalan, panduan (3 hari, 1 revisi).
+- Standard: `45` — ditambah penyesuaian aturan/kolom dengan data pembeli (4 hari, 2 revisi).
+- Premium: `80` — ditambah kustomisasi lanjutan, sesi tanya jawab 30 menit, dokumentasi tambahan
+  (6 hari, 4 revisi).
 
 ## Pengiriman dan revisi
-- Waktu pengiriman: 3 / 4 / 6 hari sesuai paket
-- Jumlah revisi: 1 / 2 / 4
-- Format hasil: ZIP berisi alat, contoh sebelum-sesudah, panduan, dan catatan pemasangan
+- Waktu pengiriman: 3 / 4 / 6 hari sesuai paket.
+- Jumlah revisi: 1 / 2 / 4.
+- Format file hasil: CSV bersih + laporan JSON + panduan (dikirim sebagai paket file di order Fiverr).
 
 ## Yang dibutuhkan dari pembeli (requirements)
-- Sistem operasi dan versi Python yang terpasang (atau minta dipasangkan sekalian)
-- 1-3 contoh file CSV asli, boleh data dummy, beserta penjelasan singkat tiap kolom
-- Kolom yang ingin dibuang, diganti nama, atau diwajibkan
-- Format keluaran yang diinginkan: CSV saja, CSV + ringkasan perubahan, atau XLSX
-
-## Yang tidak termasuk
-- Membuat aplikasi baru dari nol atau dashboard web
-- Membersihkan data yang aturannya berubah tiap file tanpa pola yang jelas
-- Berlangganan, biaya per pemakaian, atau penyimpanan cloud
+- Sistem operasi dan versi Python (minimal 3.9).
+- Satu contoh CSV (boleh dummy) dan kolom yang perlu dirapikan.
+- Aturan yang diinginkan: format nomor HP, format tanggal, kolom kunci hapus duplikat.
+- Hasil akhir yang diinginkan: nama file keluaran dan isi laporan yang perlu.
 
 ## Kata kunci penting
-pembersih csv, rapikan data, data cleaning, csv ke excel, otomasi data, python
+data cleaning, rapikan CSV, hapus duplikat, normalisasi nomor HP, format tanggal ISO, excel.
 
-## Risiko dan mitigasi
-- Data pembeli bisa memuat informasi pribadi: minta versi dummy lebih dulu, dan tegaskan alat
-  berjalan lokal.
-- Aturan pembersihan bisa berbeda antar file: sepakati aturan tertulis di awal agar revisi
-  tidak melebar.
+## Larangan dan catatan khusus
+- Tanpa klaim "terbaik/nomor 1/pasti untung", tanpa nama klien, tanpa data pribadi.
+- Tanpa tautan keluar Fiverr dan tanpa ajakan transaksi di luar Fiverr.
+- Produk berjalan offline; jangan menjanjikan pemrosesan data di server kami.
+
+## Hasil verifikasi (2026-12-25)
+- Sumber: produk tayang `alif121727/data-penjualan-gumroad` (`products/pembersih-data-csv`,
+  harga Gumroad Rp29.000 — tidak diubah).
+- `python3 -m unittest discover -s tests` di salinan produk: **21 tes lulus**.
+- Isi paket dan butir manfaat di `gig.json` dicocokkan dengan README dan berkas asli produk.

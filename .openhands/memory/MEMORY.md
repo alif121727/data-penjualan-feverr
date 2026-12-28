@@ -41,3 +41,7 @@
 - `first_sentence()` + `ABBREVIATIONS` punya tes regresi di `tests/test_operations.py`.
 - `listing.md` menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi: `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang + `build_listing` + `validate` OK.
 - Contoh data penjualan di dokumen tertentu bersifat fiktif, jangan dijual.
+- 2026-12-27: PR #11 (FIVERR) sudah MERGE ke `main`. Branch lama `ai/production-week-20261225` selesai. Konflik diselesaikan: Gig pembersih-data-csv & perapi-nama-file-massal pakai versi main; file generated dari main lalu rebuild.
+- `gigs/index.json` TIDAK ikut ter-update otomatis saat gig baru dibuat di folder → pakai `gigs.index upsert` via `scripts/gig_paths.upsert_index` (promote_gig memakainya). check_docs.py memeriksa angka katalog + 127 tautan lokal.
+- `dist/` gitignored → `build_upload_kit.py` membangun ZIP produk lewat `build_product_package.py` bila belum ada. Clone bersih main → 14 Gig, limits 14/14.
+- Instruksi kerja Claude: `docs/fiverr/CLAUDE-PROMPT.md` (prompt salin-tempel, 14 Gig + harga) dan `docs/fiverr/UPLOAD-INSTRUCTIONS.md`.

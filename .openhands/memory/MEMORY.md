@@ -31,3 +31,6 @@
 - Produk `products/konverter-subtitle/` (alias `konverter-subtitle`): 29 tes, VERSION harus ada di berkas alat agar `build_product_package.py` tidak menghasilkan `-0.0.0.zip`. README pembeli bahasa Inggris + bagian `## Batas Produk (Limits)` (gate mencari substring `## Batas`).
 - Kategori resmi Fiverr terverifikasi: `Graphics & Design > Social Media Design`, `Video & Animation > Video Editing`, `Music & Audio > Audio Editing`, `Programming & Tech > Data Processing & Management`. `Scripts & Utilities` belum terverifikasi (6 Gig lama).
 - Fiverr MCP: 23 tool publik; tanpa tool tulis Gig. Tavily kena limit paket → pakai curl untuk halaman Fiverr.
+- Kit unggah Fiverr: `scripts/build_upload_kit.py` → `exports/upload/` (`0-payload.json`, `3-copy.md`, `CHECKLIST.md`, `1-cover.png`, `2-thumb.png`, `4-delivery/`, `RUNBOOK.md`, `HANDOFF.md`, `all-gigs.json`). PNG/ZIP di exports di-gitignore; dibuat ulang dari `gigs/*/assets` + `dist/`.
+- `scripts/mark_gig_live.py --slug --url` satu-satunya jalur ke status `live` (pindah ke `gigs/live/`, tulis URL+timestamp, update `gigs/index.json`, tolak non-fiverr.com, butuh `--force` untuk ganti URL).
+- `CLAUDE.md` (root) + `docs/fiverr/UPLOAD-INSTRUCTIONS.md` = instruksi untuk agen pengunggah (Claude). PR #11 masih OPEN untuk branch `ai/production-week-20261225`; `main` belum memuat pekerjaan FIVERR.

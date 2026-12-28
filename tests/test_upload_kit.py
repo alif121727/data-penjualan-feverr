@@ -133,6 +133,14 @@ class KitBuildTests(unittest.TestCase):
         self.assertIn("SHA256SUMS.txt", names)
         self.assertIn("pembersih-csv-1.0.0.zip", result["detail"][0]["delivery"])
 
+    def test_delivery_empty_when_product_absent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = make_repo(Path(tmp), gig_payload())
+            result = kit.build(root)
+            delivery = root / "exports" / "upload" / "uji-gig" / "4-delivery"
+        self.assertEqual(result["detail"][0]["delivery"], [])
+        self.assertFalse(delivery.exists())
+
     def test_missing_cover_is_reported(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = make_repo(Path(tmp), gig_payload(), with_cover=False)

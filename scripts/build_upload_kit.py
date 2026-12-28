@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -312,10 +313,25 @@ def checklist_markdown(gig: dict, delivery: list[str]) -> str:
     return "\n".join(lines)
 
 
+def ensure_package(product: str, root: Path) -> None:
+    """dist/ tidak disimpan di git, jadi bangun ZIP produk saat pertama dibutuhkan."""
+    if list((root / "dist").glob(f"{product}-*.zip")):
+        return
+    script = root / "scripts" / "build_product_package.py"
+    if not (root / "products" / product).is_dir() or not script.exists():
+        return
+    subprocess.run(
+        [sys.executable, str(script), "--slug", product, "--root", str(root)],
+        check=False,
+        capture_output=True,
+    )
+
+
 def delivery_files(gig: dict, root: Path, target: Path) -> list[str]:
     product = PRODUCT_OF.get(gig["slug"])
     if not product:
         return []
+    ensure_package(product, root)
     zips = sorted((root / "dist").glob(f"{product}-*.zip"))
     if not zips:
         return []

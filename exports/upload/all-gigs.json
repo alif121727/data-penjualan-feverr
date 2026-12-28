@@ -1,0 +1,893 @@
+{
+  "gig": 10,
+  "items": [
+    {
+      "slug": "pembersih-data-csv",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Pembersih Data CSV — pasang & sesuaikan",
+        "category": "Programming & Tech > Data Processing",
+        "tags": [
+          "data cleaning",
+          "csv",
+          "python",
+          "rapikan data",
+          "otomasi"
+        ],
+        "description": "Pembersih Data CSV sudah jadi dan teruji: alat perapi data siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Buang baris dan kolom kosong agar file lebih ringkas.\n- Header rapi — ubah nama kolom menjadi snake_case yang unik bila diinginkan.\n- Mode pratinjau — lihat hasil lebih dulu; file masukan tidak pernah ditimpa tanpa izin.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $80). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "Paket siap pakai + pemasangan",
+            "price_usd": 25,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Paket aplikasi lengkap",
+              "Pemasangan dan uji jalan",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Paket + penyesuaian data kerja Anda",
+            "price_usd": 45,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Basic",
+              "Penyesuaian format/kolom sesuai data Anda",
+              "Uji pada contoh data Anda"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Paket + kustomisasi lanjutan + pendampingan",
+            "price_usd": 80,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Semua di Standard",
+              "Kustomisasi fitur/format khusus",
+              "Sesi tanya jawab 30 menit",
+              "Dokumentasi tambahan"
+            ]
+          }
+        },
+        "requirements": [
+          "Sistem operasi dan versi Python yang terpasang (atau minta dipasangkan sekalian)",
+          "1-3 contoh file CSV asli (boleh dummy) + penjelasan singkat tiap kolom",
+          "Kolom yang ingin dibuang, diganti nama, atau diwajibkan ada",
+          "Format keluaran: CSV saja, CSV + ringkasan perubahan, atau XLSX"
+        ],
+        "faq": [
+          {
+            "question": "Alatnya sudah jadi atau dibuat dari nol?",
+            "answer": "Sudah jadi dan teruji. Order ini untuk pemasangan, penyesuaian aturan header/kolom, dan uji pada data Anda."
+          },
+          {
+            "question": "Apakah file asli saya bisa tertimpa?",
+            "answer": "Tidak. Mode bawaan hanya membaca; penulisan hasil butuh izin Anda dan tidak menimpa masukan secara diam-diam."
+          },
+          {
+            "question": "Data saya diunggah ke server?",
+            "answer": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+          },
+          {
+            "question": "Bisa untuk file Excel langsung?",
+            "answer": "Fokus paket ini CSV. Untuk XLSX atau aturan lintas sheet, sebutkan saat order agar saya hitung sebagai penyesuaian."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": [
+          "pembersih-csv-1.0.0.zip",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "perapi-nama-file-massal",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Perapi Nama File Massal — pasang & sesuaikan",
+        "category": "Programming & Tech > Scripts & Utilities",
+        "tags": [
+          "python",
+          "otomasi",
+          "skrip python",
+          "excel otomatis",
+          "alat kerja"
+        ],
+        "description": "Perapi Nama File Massal sudah jadi dan teruji: alat otomasi siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Pratinjau sebelum eksekusi: tanpa --apply tidak ada file yang berubah.\n- Nomor urut otomatis dengan jumlah digit dan nomor awal yang bisa diatur.\n- Cari dan ganti teks pada nama file.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $70). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "Paket siap pakai + pemasangan",
+            "price_usd": 25,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Paket aplikasi lengkap",
+              "Pemasangan dan uji jalan",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Paket + penyesuaian data kerja Anda",
+            "price_usd": 40,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Basic",
+              "Penyesuaian format/kolom sesuai data Anda",
+              "Uji pada contoh data Anda"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Paket + kustomisasi lanjutan + pendampingan",
+            "price_usd": 70,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Semua di Standard",
+              "Kustomisasi fitur/format khusus",
+              "Sesi tanya jawab 30 menit",
+              "Dokumentasi tambahan"
+            ]
+          }
+        },
+        "requirements": [
+          "Sistem operasi dan versi Python (atau minta dipasangkan sekalian)",
+          "Jumlah file dan contoh 10 nama lama beserta nama tujuan yang diinginkan",
+          "Aturan penomoran: jumlah digit, nomor awal, posisi nomor di depan/belakang",
+          "Apakah perlu cadangan nama lama sebelum perubahan dijalankan"
+        ],
+        "faq": [
+          {
+            "question": "Apakah ada risiko nama file rusak?",
+            "answer": "Tidak, selama pratinjau dibaca dulu. Tanpa izin eksekusi, alat hanya menampilkan rencana perubahan."
+          },
+          {
+            "question": "Bisa mengganti nama di banyak subfolder?",
+            "answer": "Bisa, dibatasi pada folder yang Anda sebutkan. Folder lain tidak disentuh."
+          },
+          {
+            "question": "Apakah isi file ikut berubah?",
+            "answer": "Tidak. Alat ini hanya mengubah nama file, bukan isi dokumen."
+          },
+          {
+            "question": "Bisa pakai daftar nama dari Excel?",
+            "answer": "Bisa pada paket Premium: daftar nama dibaca dari Excel lalu dipetakan ke file sesuai urutan."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": [
+          "rapi-nama-file-1.0.0.zip",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "video-reels-subtitle",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Edit Video Reels + Subtitle Rapi Vertikal Siap Unggah",
+        "category": "Video & Animation > Video Editing",
+        "tags": [
+          "video reels",
+          "subtitle srt",
+          "video editing",
+          "konten sosial",
+          "vertikal"
+        ],
+        "description": "Video vertikal rapi untuk Reels, TikTok, dan Shorts: potongan bersih, subtitle terbaca di layar ponsel, dan hook di tiga detik pertama.\n\nYang saya kerjakan: memotong bagian mati, menyeimbangkan suara, menambahkan subtitle yang sinkron, memberi judul pembuka, dan mengekspor sesuai kebutuhan platform.\n\nYang Anda terima: berkas MP4 1080x1920, berkas subtitle SRT dan VTT, serta satu berkas teks narasi untuk dipakai ulang sebagai caption.\n\nCocok untuk: penjual online yang merekam sendiri, kreator edukasi, dan pemilik usaha yang ingin kontennya terlihat lebih profesional tanpa kru.\n\nBatas: tanpa shooting, tanpa animasi 3D, dan tanpa music licensing. Materi mentah dari Anda.\n\nBonus: alat konverter subtitle (SRT/VTT/ASS) ikut Anda terima untuk dipakai ulang di video berikutnya.",
+        "packages": {
+          "basic": {
+            "name": "Satu Reels",
+            "description": "1 video sampai 60 detik + subtitle",
+            "price_usd": 35,
+            "delivery_days": 2,
+            "revisions": 1,
+            "features": [
+              "1 video vertikal 1080x1920",
+              "Subtitle sinkron + SRT",
+              "Alat konverter subtitle (SRT/VTT/ASS)"
+            ]
+          },
+          "standard": {
+            "name": "Tiga Reels",
+            "description": "3 video + hook + caption",
+            "price_usd": 75,
+            "delivery_days": 3,
+            "revisions": 2,
+            "features": [
+              "Semua di Satu Reels",
+              "3 video + judul hook",
+              "Teks caption siap tempel"
+            ]
+          },
+          "premium": {
+            "name": "Enam Reels",
+            "description": "6 video + motion text + thumbnail",
+            "price_usd": 140,
+            "delivery_days": 5,
+            "revisions": 3,
+            "features": [
+              "Semua di Tiga Reels",
+              "6 video + motion text",
+              "3 thumbnail 1280x720",
+              "Penyesuaian per platform"
+            ]
+          }
+        },
+        "requirements": [
+          "Berkas video mentah (MP4/MOV) lewat tautan unduhan, bukan lampiran chat",
+          "Target platform: Reels, TikTok, Shorts, atau ketiganya",
+          "Teks narasi atau poin utama bila ingin subtitle dibuat dari teks, bukan dari audio",
+          "Contoh video yang gayanya Anda suka (tautan)",
+          "Bagian yang wajib dipertahankan dan bagian yang boleh dipotong"
+        ],
+        "faq": [
+          {
+            "question": "Subtitle otomatis atau manual?",
+            "answer": "Saya buat dari audio lalu periksa manual kata per kata, karena subtitle otomatis sering salah pada istilah dan nama merek."
+          },
+          {
+            "question": "Bisa tambah musik?",
+            "answer": "Bisa memakai musik dari pustaka platform. Saya tidak menyertakan musik berbayar agar akun Anda tidak kena klaim."
+          },
+          {
+            "question": "Format akhir apa?",
+            "answer": "MP4 H.264 1080x1920, plus SRT dan VTT. Untuk premium ditambah thumbnail PNG."
+          },
+          {
+            "question": "Kalau video lebih dari 60 detik?",
+            "answer": "Paket basic dibatasi 60 detik. Video lebih panjang dihitung sebagai dua unit atau diarahkan ke paket berikutnya."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": [
+          "konverter-subtitle-1.0.0.zip",
+          "SHA256SUMS.txt"
+        ]
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "desain-brand-kit-sosmed",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Desain Brand Kit & Template Sosmed Rapi Siap Pakai",
+        "category": "Graphics & Design > Social Media Design",
+        "tags": [
+          "brand kit",
+          "template sosmed",
+          "feed instagram",
+          "branding",
+          "canva"
+        ],
+        "description": "Brand kit rapi untuk usaha kecil yang ingin feed-nya terlihat konsisten tanpa menyewa desainer bulanan.\n\nYang saya kerjakan: menyusun palet warna, tipografi, dan aturan jarak; membuat template feed, story, dan highlight cover; lalu merapikan semuanya dalam satu folder yang mudah dipakai ulang.\n\nFormat keluaran: PNG siap unggah ukuran 1080x1080 dan 1080x1920, berkas sumber SVG, plus satu halaman brand sheet berisi kode warna HEX, pasangan font, dan aturan pemakaian.\n\nCocok untuk: toko online, kedai, jasa lokal, personal brand yang baru mulai serius di Instagram.\n\nCara kerja: kirim logo (kalau ada), referensi warna, dan tiga contoh konten yang Anda suka; saya kirim draf pertama; Anda beri catatan; saya rapikan sesuai batas revisi paket.\n\nBatas: bukan pembuatan logo baru dari nol dan bukan ilustrasi custom. Foto produk tetap dari Anda.",
+        "packages": {
+          "basic": {
+            "name": "Starter Kit",
+            "description": "3 template feed + palet warna",
+            "price_usd": 45,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "3 template feed 1080x1080",
+              "Palet 5 warna (HEX)",
+              "PNG + SVG sumber"
+            ]
+          },
+          "standard": {
+            "name": "Brand Kit",
+            "description": "10 template + story + brand sheet",
+            "price_usd": 95,
+            "delivery_days": 5,
+            "revisions": 2,
+            "features": [
+              "Semua di Starter",
+              "10 template feed + 5 story",
+              "Brand sheet 1 halaman"
+            ]
+          },
+          "premium": {
+            "name": "Full Kit",
+            "description": "20 template + guideline + highlight cover",
+            "price_usd": 180,
+            "delivery_days": 7,
+            "revisions": 3,
+            "features": [
+              "Semua di Brand Kit",
+              "20 template + 5 highlight cover",
+              "Guideline 6 halaman",
+              "Sesi 30 menit"
+            ]
+          }
+        },
+        "requirements": [
+          "Nama usaha dan satu kalimat penjelasan usaha Anda",
+          "Logo (PNG/SVG) bila sudah ada; kalau belum, cukup nama usaha",
+          "2-3 referensi tampilan yang Anda suka (tautan atau tangkapan layar)",
+          "Warna yang wajib dipakai atau warna yang harus dihindari",
+          "Teks utama yang ingin tampil di template (promo, jam buka, kontak)"
+        ],
+        "faq": [
+          {
+            "question": "Bisa pakai Canva?",
+            "answer": "Bisa. Saya kirim PNG + SVG; untuk Canva saya sediakan panduan menaruh elemen agar ukuran dan jarak tetap sama."
+          },
+          {
+            "question": "Apakah termasuk logo baru?",
+            "answer": "Tidak. Paket ini merapikan tampilan dengan logo yang sudah ada. Pembuatan logo adalah order terpisah."
+          },
+          {
+            "question": "Berapa kali revisi?",
+            "answer": "Sesuai paket: 1, 2, atau 3 putaran. Catatan dikumpulkan sekali per putaran agar cepat selesai."
+          },
+          {
+            "question": "File apa saja yang saya terima?",
+            "answer": "PNG siap unggah, SVG sumber, satu halaman brand sheet, dan panduan pemakaian singkat dalam Bahasa Indonesia."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "bisnis-laporan-penjualan-bulanan",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
+        "category": "Programming & Tech > Data Processing & Management",
+        "tags": [
+          "laporan penjualan",
+          "dashboard html",
+          "analisis data",
+          "csv",
+          "bisnis"
+        ],
+        "description": "Ubah ekspor penjualan yang berserakan menjadi satu laporan bulanan yang bisa dibuka siapa saja di browser, tanpa langganan dan tanpa aplikasi tambahan.\n\nYang saya kerjakan: merapikan data CSV, menghitung total omzet, jumlah transaksi, produk terlaris, dan pertumbuhan antar bulan, lalu menyusunnya menjadi satu halaman HTML dengan tabel dan grafik sederhana yang bisa dicetak atau dikirim ke investor.\n\nYang Anda terima: berkas HTML mandiri yang bisa dibuka offline, ringkasan angka dalam CSV, dan catatan asumsi perhitungan agar angkanya bisa dipertanggungjawabkan.\n\nCocok untuk: pemilik toko online, kedai, dan usaha jasa yang mencatat penjualan di spreadsheet.\n\nBatas: bukan pembukuan pajak dan bukan audit. Data mentah tetap milik Anda.",
+        "packages": {
+          "basic": {
+            "name": "Satu Bulan",
+            "description": "1 bulan data jadi 1 halaman HTML",
+            "price_usd": 45,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Rapikan CSV 1 bulan",
+              "Total omzet + jumlah transaksi",
+              "HTML mandiri"
+            ]
+          },
+          "standard": {
+            "name": "Tiga Bulan",
+            "description": "3 bulan + perbandingan",
+            "price_usd": 90,
+            "delivery_days": 5,
+            "revisions": 2,
+            "features": [
+              "Semua di Satu Bulan",
+              "Perbandingan 3 bulan",
+              "Produk terlaris per bulan"
+            ]
+          },
+          "premium": {
+            "name": "Setahun",
+            "description": "12 bulan + rekomendasi + template",
+            "price_usd": 170,
+            "delivery_days": 7,
+            "revisions": 3,
+            "features": [
+              "Semua di Tiga Bulan",
+              "12 bulan tren",
+              "Rekomendasi 1 halaman",
+              "Template laporan"
+            ]
+          }
+        },
+        "requirements": [
+          "Berkas CSV ekspor penjualan (tanggal, produk, jumlah, harga)",
+          "Penjelasan singkat tiap kolom bila nama kolom tidak jelas",
+          "Periode yang ingin dilaporkan",
+          "Mata uang dan format angka yang biasa dipakai",
+          "Apakah laporan akan dibagikan ke pihak lain"
+        ],
+        "faq": [
+          {
+            "question": "Data saya aman?",
+            "answer": "Data hanya dipakai untuk order ini, tidak diunggah ke layanan lain, dan tidak disimpan setelah order selesai."
+          },
+          {
+            "question": "Bisa dari Excel, bukan CSV?",
+            "answer": "Bisa. Simpan dulu sebagai CSV, atau kirim XLSX dan saya sesuaikan pada paket Standard ke atas."
+          },
+          {
+            "question": "Apakah laporan bisa dibuka di ponsel?",
+            "answer": "Bisa. Halaman HTML responsif dan bisa dibuka offline dari berkas, tanpa server."
+          },
+          {
+            "question": "Apakah termasuk pembukuan pajak?",
+            "answer": "Tidak. Ini laporan penjualan untuk pengambilan keputusan, bukan dokumen pajak atau audit."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "audio-podcast-rapi",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Rapikan Audio Podcast — Noise, Level, dan Cue Sheet",
+        "category": "Music & Audio > Audio Editing",
+        "tags": [
+          "podcast editing",
+          "audio editing",
+          "noise removal",
+          "mixing",
+          "cue sheet"
+        ],
+        "description": "Rekaman podcast yang bersih dan enak didengar: noise ditekan, level antar pembicara diseimbangkan, dan bagian penting ditandai agar pendengar mudah melompat.\n\nYang saya kerjakan: membuang jeda panjang dan salah ucap, menormalkan volume, menekan desis ruangan, menyamakan keras-suara antar pembicara, lalu membuat cue sheet berisi penanda waktu dan topik.\n\nYang Anda terima: MP3 192 kbps siap unggah, berkas cue sheet dan daftar bab, serta catatan teknis singkat tentang apa yang diubah.\n\nCocok untuk: podcaster mandiri, pengajar yang merekam kuliah, dan tim kecil yang merekam rapat mingguan untuk diarsipkan.\n\nBatas: tanpa perbaikan rusak berat, tanpa menghilangkan gema ruangan besar sepenuhnya, dan tanpa jingle atau musik berbayar.",
+        "packages": {
+          "basic": {
+            "name": "Rapi 15 Menit",
+            "description": "Sampai 15 menit, noise + level",
+            "price_usd": 40,
+            "delivery_days": 2,
+            "revisions": 1,
+            "features": [
+              "Sampai 15 menit audio",
+              "Noise + level rata",
+              "MP3 192 kbps"
+            ]
+          },
+          "standard": {
+            "name": "Rapi 45 Menit",
+            "description": "Sampai 45 menit + cue sheet",
+            "price_usd": 85,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Rapi 15 Menit",
+              "Sampai 45 menit",
+              "Cue sheet + daftar bab"
+            ]
+          },
+          "premium": {
+            "name": "Rapi 90 Menit",
+            "description": "Sampai 90 menit + 3 klip promosi",
+            "price_usd": 160,
+            "delivery_days": 6,
+            "revisions": 3,
+            "features": [
+              "Semua di Rapi 45 Menit",
+              "Sampai 90 menit + WAV",
+              "3 klip promosi 30 detik"
+            ]
+          }
+        },
+        "requirements": [
+          "Berkas audio mentah WAV atau MP3 lewat tautan unduhan",
+          "Jumlah pembicara dan siapa saja yang berbicara",
+          "Bagian yang ingin dibuang (jeda, salah ucap, topik sensitif)",
+          "Target platform: Spotify, YouTube, atau arsip internal",
+          "Apakah perlu penanda bab dan klip promosi"
+        ],
+        "faq": [
+          {
+            "question": "Bisa menghilangkan suara kipas atau AC?",
+            "answer": "Sebagian besar bisa ditekan. Desis tipis hilang; suara kipas yang sangat kencang hanya berkurang, tidak hilang total."
+          },
+          {
+            "question": "Cue sheet itu apa?",
+            "answer": "Daftar penanda waktu berisi topik tiap bagian, sehingga pendengar atau editor video tahu di menit berapa pembahasan dimulai."
+          },
+          {
+            "question": "Apakah audio asli saya ubah permanen?",
+            "answer": "Tidak. Saya bekerja pada salinan dan mengirim hasil terpisah; berkas asli Anda tetap utuh."
+          },
+          {
+            "question": "Bisa untuk musik, bukan podcast?",
+            "answer": "Bisa untuk rekaman akustik sederhana. Pencampuran lagu banyak instrumen termasuk pekerjaan berbeda dan dibahas lebih dulu."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "skrip-otomasi-laporan",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Skrip Python Otomasi Laporan Excel dan CSV Anda",
+        "category": "Programming & Tech > Software Development > Scripts & Utilities",
+        "tags": [
+          "python",
+          "otomasi laporan",
+          "excel otomatis",
+          "csv ke excel",
+          "skrip python"
+        ],
+        "description": "Banyak rekap bulanan masih dikerjakan manual: unduh data, salin, hitung, rapikan format. Prosesnya lambat dan rawan salah ketik.\n\nSaya membuat skrip Python yang mengubah file CSV atau Excel Anda menjadi rekap siap pakai. Satu perintah, hasil sama setiap bulan.\n\nYang Anda dapat:\n- Skrip Python yang jalan di Windows, macOS, atau Linux\n- File Excel hasil rekap (data bersih + ringkasan per bulan)\n- Laporan HTML ringkas dengan grafik omzet\n- Panduan pemakaian bahasa Indonesia\n- Data contoh dan hasil uji di file Anda\n\nCara kerja: kirim contoh data dan bentuk rekap yang biasa Anda pakai. Saya tulis skripnya, uji di data Anda, lalu kirim hasilnya untuk diperiksa.\n\nData diproses di komputer Anda sendiri, tanpa langganan dan tanpa upload ke server pihak ketiga. Butuh gabungan banyak file atau format khusus? Pilih paket Premium.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "1 skrip CSV ke Excel + panduan",
+            "price_usd": 25,
+            "delivery_days": 3,
+            "revisions": 2,
+            "features": [
+              "1 file masukan CSV",
+              "Output XLSX 2 sheet",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Skrip + laporan HTML grafik",
+            "price_usd": 45,
+            "delivery_days": 4,
+            "revisions": 3,
+            "features": [
+              "2 format masukan",
+              "Output XLSX + HTML",
+              "Grafik omzet per bulan",
+              "Data contoh"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Multi-file + dokumentasi lengkap",
+            "price_usd": 85,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Gabung banyak file",
+              "Format rekap khusus",
+              "Dokumentasi + komentar kode",
+              "Sesi tanya jawab 30 menit"
+            ]
+          }
+        },
+        "requirements": [
+          "Lampirkan 1 contoh file data (boleh data dummy) dan jelaskan sumber datanya",
+          "Jelaskan bentuk rekap yang Anda butuhkan (kolom, perhitungan, periode)",
+          "Sebutkan sistem operasi yang dipakai (Windows/macOS/Linux)",
+          "Apakah hasil harus XLSX, PDF, atau keduanya?"
+        ],
+        "faq": [
+          {
+            "question": "Apakah saya perlu bisa coding?",
+            "answer": "Tidak. Skrip dijalankan dengan satu perintah, dan saya sertakan panduan bergambar singkat."
+          },
+          {
+            "question": "Data saya aman?",
+            "answer": "Ya. Skrip berjalan lokal di komputer Anda; data tidak dikirim ke server mana pun. File contoh yang Anda kirim hanya dipakai untuk pengujian."
+          },
+          {
+            "question": "Bisa pakai Excel saya yang rumusnya rumit?",
+            "answer": "Untuk rumus atau format khusus, pilih paket Premium agar penyesuaian dan dokumentasi ikut dikerjakan."
+          },
+          {
+            "question": "Bagaimana kalau format saya berubah nanti?",
+            "answer": "Skrip diberi catatan bagian mana yang perlu disesuaikan. Revisi dalam masa order gratis sesuai paket."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "penggabung-pemecah-pdf",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Penggabung & Pemecah PDF — pasang & sesuaikan",
+        "category": "Programming & Tech > Scripts & Utilities",
+        "tags": [
+          "python",
+          "otomasi",
+          "generate pdf",
+          "dokumen",
+          "skrip python"
+        ],
+        "description": "Penggabung & Pemecah PDF sudah jadi dan teruji: alat pembuat dokumen siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- info — jumlah halaman, ukuran berkas, metadata, dan ukuran halaman.\n- gabung — gabungkan beberapa PDF sesuai urutan yang Anda tentukan.\n- --outline — buat bookmark per berkas masukan saat menggabung.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $80). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "Paket siap pakai + pemasangan",
+            "price_usd": 25,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Paket aplikasi lengkap",
+              "Pemasangan dan uji jalan",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Paket + penyesuaian data kerja Anda",
+            "price_usd": 45,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Basic",
+              "Penyesuaian format/kolom sesuai data Anda",
+              "Uji pada contoh data Anda"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Paket + kustomisasi lanjutan + pendampingan",
+            "price_usd": 80,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Semua di Standard",
+              "Kustomisasi fitur/format khusus",
+              "Sesi tanya jawab 30 menit",
+              "Dokumentasi tambahan"
+            ]
+          }
+        },
+        "requirements": [
+          "Sebutkan sistem operasi dan versi Python/Excel yang dipakai",
+          "Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya",
+          "Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)"
+        ],
+        "faq": [
+          {
+            "question": "Apakah ini produk baru atau alat yang sudah jadi?",
+            "answer": "Ini Penggabung & Pemecah PDF, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+          },
+          {
+            "question": "Data saya dikirim ke server?",
+            "answer": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+          },
+          {
+            "question": "Bisa minta fitur tambahan?",
+            "answer": "Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "kas-usaha-web-app",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "Kas Usaha Web App + PWA — pasang & sesuaikan",
+        "category": "Programming & Tech > Website Development",
+        "tags": [
+          "web app",
+          "aplikasi web",
+          "self hosted",
+          "python",
+          "dashboard"
+        ],
+        "description": "Kas Usaha Web App + PWA sudah jadi dan teruji: aplikasi web siap pasang yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- index.html , styles.css , core.js , app.js — aplikasi lengkap tanpa build step.\n- manifest.webmanifest + sw.js — PWA dan cache offline.\n- icons/ — ikon 192, 512, maskable, Apple touch, dan favicon.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $160). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "Paket siap pakai + pemasangan",
+            "price_usd": 55,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Paket aplikasi lengkap",
+              "Pemasangan dan uji jalan",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Paket + penyesuaian data kerja Anda",
+            "price_usd": 90,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Basic",
+              "Penyesuaian format/kolom sesuai data Anda",
+              "Uji pada contoh data Anda"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Paket + kustomisasi lanjutan + pendampingan",
+            "price_usd": 160,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Semua di Standard",
+              "Kustomisasi fitur/format khusus",
+              "Sesi tanya jawab 30 menit",
+              "Dokumentasi tambahan"
+            ]
+          }
+        },
+        "requirements": [
+          "Sebutkan sistem operasi dan versi Python/Excel yang dipakai",
+          "Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya",
+          "Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)"
+        ],
+        "faq": [
+          {
+            "question": "Apakah ini produk baru atau alat yang sudah jadi?",
+            "answer": "Ini Kas Usaha Web App + PWA, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+          },
+          {
+            "question": "Data saya dikirim ke server?",
+            "answer": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+          },
+          {
+            "question": "Bisa minta fitur tambahan?",
+            "answer": "Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    },
+    {
+      "slug": "omnidesk-ai",
+      "status": "ready",
+      "generated_at": "2026-12-28T00:59:04+00:00",
+      "fiverr": {
+        "title": "OmniDesk AI — Ruang Kerja Lokal — pasang & sesuaikan",
+        "category": "Programming & Tech > Website Development",
+        "tags": [
+          "web app",
+          "aplikasi web",
+          "self hosted",
+          "python",
+          "dashboard"
+        ],
+        "description": "OmniDesk AI — Ruang Kerja Lokal sudah jadi dan teruji: aplikasi web siap pasang yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Asisten AI lokal\n- Jawaban dokumen dengan sumber\n- Workflow yang benar-benar bekerja\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $160). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+        "packages": {
+          "basic": {
+            "name": "Basic",
+            "description": "Paket siap pakai + pemasangan",
+            "price_usd": 55,
+            "delivery_days": 3,
+            "revisions": 1,
+            "features": [
+              "Paket aplikasi lengkap",
+              "Pemasangan dan uji jalan",
+              "Panduan pemakaian"
+            ]
+          },
+          "standard": {
+            "name": "Standard",
+            "description": "Paket + penyesuaian data kerja Anda",
+            "price_usd": 90,
+            "delivery_days": 4,
+            "revisions": 2,
+            "features": [
+              "Semua di Basic",
+              "Penyesuaian format/kolom sesuai data Anda",
+              "Uji pada contoh data Anda"
+            ]
+          },
+          "premium": {
+            "name": "Premium",
+            "description": "Paket + kustomisasi lanjutan + pendampingan",
+            "price_usd": 160,
+            "delivery_days": 6,
+            "revisions": 4,
+            "features": [
+              "Semua di Standard",
+              "Kustomisasi fitur/format khusus",
+              "Sesi tanya jawab 30 menit",
+              "Dokumentasi tambahan"
+            ]
+          }
+        },
+        "requirements": [
+          "Sebutkan sistem operasi dan versi Python/Excel yang dipakai",
+          "Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya",
+          "Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)"
+        ],
+        "faq": [
+          {
+            "question": "Apakah ini produk baru atau alat yang sudah jadi?",
+            "answer": "Ini OmniDesk AI — Ruang Kerja Lokal, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+          },
+          {
+            "question": "Data saya dikirim ke server?",
+            "answer": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+          },
+          {
+            "question": "Bisa minta fitur tambahan?",
+            "answer": "Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu."
+          }
+        ],
+        "images": {
+          "cover": "1-cover.png",
+          "thumb": "2-thumb.png"
+        },
+        "delivery_files": []
+      },
+      "limits_check": {
+        "ok": true,
+        "issues": []
+      }
+    }
+  ]
+}

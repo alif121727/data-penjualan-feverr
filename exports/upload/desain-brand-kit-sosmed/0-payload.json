@@ -1,0 +1,90 @@
+{
+  "slug": "desain-brand-kit-sosmed",
+  "status": "ready",
+  "generated_at": "2026-12-28T00:59:04+00:00",
+  "fiverr": {
+    "title": "Desain Brand Kit & Template Sosmed Rapi Siap Pakai",
+    "category": "Graphics & Design > Social Media Design",
+    "tags": [
+      "brand kit",
+      "template sosmed",
+      "feed instagram",
+      "branding",
+      "canva"
+    ],
+    "description": "Brand kit rapi untuk usaha kecil yang ingin feed-nya terlihat konsisten tanpa menyewa desainer bulanan.\n\nYang saya kerjakan: menyusun palet warna, tipografi, dan aturan jarak; membuat template feed, story, dan highlight cover; lalu merapikan semuanya dalam satu folder yang mudah dipakai ulang.\n\nFormat keluaran: PNG siap unggah ukuran 1080x1080 dan 1080x1920, berkas sumber SVG, plus satu halaman brand sheet berisi kode warna HEX, pasangan font, dan aturan pemakaian.\n\nCocok untuk: toko online, kedai, jasa lokal, personal brand yang baru mulai serius di Instagram.\n\nCara kerja: kirim logo (kalau ada), referensi warna, dan tiga contoh konten yang Anda suka; saya kirim draf pertama; Anda beri catatan; saya rapikan sesuai batas revisi paket.\n\nBatas: bukan pembuatan logo baru dari nol dan bukan ilustrasi custom. Foto produk tetap dari Anda.",
+    "packages": {
+      "basic": {
+        "name": "Starter Kit",
+        "description": "3 template feed + palet warna",
+        "price_usd": 45,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "3 template feed 1080x1080",
+          "Palet 5 warna (HEX)",
+          "PNG + SVG sumber"
+        ]
+      },
+      "standard": {
+        "name": "Brand Kit",
+        "description": "10 template + story + brand sheet",
+        "price_usd": 95,
+        "delivery_days": 5,
+        "revisions": 2,
+        "features": [
+          "Semua di Starter",
+          "10 template feed + 5 story",
+          "Brand sheet 1 halaman"
+        ]
+      },
+      "premium": {
+        "name": "Full Kit",
+        "description": "20 template + guideline + highlight cover",
+        "price_usd": 180,
+        "delivery_days": 7,
+        "revisions": 3,
+        "features": [
+          "Semua di Brand Kit",
+          "20 template + 5 highlight cover",
+          "Guideline 6 halaman",
+          "Sesi 30 menit"
+        ]
+      }
+    },
+    "requirements": [
+      "Nama usaha dan satu kalimat penjelasan usaha Anda",
+      "Logo (PNG/SVG) bila sudah ada; kalau belum, cukup nama usaha",
+      "2-3 referensi tampilan yang Anda suka (tautan atau tangkapan layar)",
+      "Warna yang wajib dipakai atau warna yang harus dihindari",
+      "Teks utama yang ingin tampil di template (promo, jam buka, kontak)"
+    ],
+    "faq": [
+      {
+        "question": "Bisa pakai Canva?",
+        "answer": "Bisa. Saya kirim PNG + SVG; untuk Canva saya sediakan panduan menaruh elemen agar ukuran dan jarak tetap sama."
+      },
+      {
+        "question": "Apakah termasuk logo baru?",
+        "answer": "Tidak. Paket ini merapikan tampilan dengan logo yang sudah ada. Pembuatan logo adalah order terpisah."
+      },
+      {
+        "question": "Berapa kali revisi?",
+        "answer": "Sesuai paket: 1, 2, atau 3 putaran. Catatan dikumpulkan sekali per putaran agar cepat selesai."
+      },
+      {
+        "question": "File apa saja yang saya terima?",
+        "answer": "PNG siap unggah, SVG sumber, satu halaman brand sheet, dan panduan pemakaian singkat dalam Bahasa Indonesia."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

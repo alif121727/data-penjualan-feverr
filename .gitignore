@@ -4,3 +4,5 @@ __pycache__/
 .env
 products/*/assets/tmp/
 dist/
+exports/upload/**/*.png
+exports/upload/**/4-delivery/*.zip

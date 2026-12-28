@@ -1,0 +1,92 @@
+{
+  "slug": "perapi-nama-file-massal",
+  "status": "ready",
+  "generated_at": "2026-12-28T00:59:04+00:00",
+  "fiverr": {
+    "title": "Perapi Nama File Massal — pasang & sesuaikan",
+    "category": "Programming & Tech > Scripts & Utilities",
+    "tags": [
+      "python",
+      "otomasi",
+      "skrip python",
+      "excel otomatis",
+      "alat kerja"
+    ],
+    "description": "Perapi Nama File Massal sudah jadi dan teruji: alat otomasi siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Pratinjau sebelum eksekusi: tanpa --apply tidak ada file yang berubah.\n- Nomor urut otomatis dengan jumlah digit dan nomor awal yang bisa diatur.\n- Cari dan ganti teks pada nama file.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $70). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 40,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 70,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sistem operasi dan versi Python (atau minta dipasangkan sekalian)",
+      "Jumlah file dan contoh 10 nama lama beserta nama tujuan yang diinginkan",
+      "Aturan penomoran: jumlah digit, nomor awal, posisi nomor di depan/belakang",
+      "Apakah perlu cadangan nama lama sebelum perubahan dijalankan"
+    ],
+    "faq": [
+      {
+        "question": "Apakah ada risiko nama file rusak?",
+        "answer": "Tidak, selama pratinjau dibaca dulu. Tanpa izin eksekusi, alat hanya menampilkan rencana perubahan."
+      },
+      {
+        "question": "Bisa mengganti nama di banyak subfolder?",
+        "answer": "Bisa, dibatasi pada folder yang Anda sebutkan. Folder lain tidak disentuh."
+      },
+      {
+        "question": "Apakah isi file ikut berubah?",
+        "answer": "Tidak. Alat ini hanya mengubah nama file, bukan isi dokumen."
+      },
+      {
+        "question": "Bisa pakai daftar nama dari Excel?",
+        "answer": "Bisa pada paket Premium: daftar nama dibaca dari Excel lalu dipetakan ke file sesuai urutan."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": [
+      "rapi-nama-file-1.0.0.zip",
+      "SHA256SUMS.txt"
+    ]
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "skrip-otomasi-laporan",
+  "status": "ready",
+  "generated_at": "2026-12-28T00:59:04+00:00",
+  "fiverr": {
+    "title": "Skrip Python Otomasi Laporan Excel dan CSV Anda",
+    "category": "Programming & Tech > Software Development > Scripts & Utilities",
+    "tags": [
+      "python",
+      "otomasi laporan",
+      "excel otomatis",
+      "csv ke excel",
+      "skrip python"
+    ],
+    "description": "Banyak rekap bulanan masih dikerjakan manual: unduh data, salin, hitung, rapikan format. Prosesnya lambat dan rawan salah ketik.\n\nSaya membuat skrip Python yang mengubah file CSV atau Excel Anda menjadi rekap siap pakai. Satu perintah, hasil sama setiap bulan.\n\nYang Anda dapat:\n- Skrip Python yang jalan di Windows, macOS, atau Linux\n- File Excel hasil rekap (data bersih + ringkasan per bulan)\n- Laporan HTML ringkas dengan grafik omzet\n- Panduan pemakaian bahasa Indonesia\n- Data contoh dan hasil uji di file Anda\n\nCara kerja: kirim contoh data dan bentuk rekap yang biasa Anda pakai. Saya tulis skripnya, uji di data Anda, lalu kirim hasilnya untuk diperiksa.\n\nData diproses di komputer Anda sendiri, tanpa langganan dan tanpa upload ke server pihak ketiga. Butuh gabungan banyak file atau format khusus? Pilih paket Premium.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "1 skrip CSV ke Excel + panduan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 2,
+        "features": [
+          "1 file masukan CSV",
+          "Output XLSX 2 sheet",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Skrip + laporan HTML grafik",
+        "price_usd": 45,
+        "delivery_days": 4,
+        "revisions": 3,
+        "features": [
+          "2 format masukan",
+          "Output XLSX + HTML",
+          "Grafik omzet per bulan",
+          "Data contoh"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Multi-file + dokumentasi lengkap",
+        "price_usd": 85,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Gabung banyak file",
+          "Format rekap khusus",
+          "Dokumentasi + komentar kode",
+          "Sesi tanya jawab 30 menit"
+        ]
+      }
+    },
+    "requirements": [
+      "Lampirkan 1 contoh file data (boleh data dummy) dan jelaskan sumber datanya",
+      "Jelaskan bentuk rekap yang Anda butuhkan (kolom, perhitungan, periode)",
+      "Sebutkan sistem operasi yang dipakai (Windows/macOS/Linux)",
+      "Apakah hasil harus XLSX, PDF, atau keduanya?"
+    ],
+    "faq": [
+      {
+        "question": "Apakah saya perlu bisa coding?",
+        "answer": "Tidak. Skrip dijalankan dengan satu perintah, dan saya sertakan panduan bergambar singkat."
+      },
+      {
+        "question": "Data saya aman?",
+        "answer": "Ya. Skrip berjalan lokal di komputer Anda; data tidak dikirim ke server mana pun. File contoh yang Anda kirim hanya dipakai untuk pengujian."
+      },
+      {
+        "question": "Bisa pakai Excel saya yang rumusnya rumit?",
+        "answer": "Untuk rumus atau format khusus, pilih paket Premium agar penyesuaian dan dokumentasi ikut dikerjakan."
+      },
+      {
+        "question": "Bagaimana kalau format saya berubah nanti?",
+        "answer": "Skrip diberi catatan bagian mana yang perlu disesuaikan. Revisi dalam masa order gratis sesuai paket."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

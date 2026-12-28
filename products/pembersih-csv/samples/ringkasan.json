@@ -1,0 +1,22 @@
+{
+  "baris_masuk": 5,
+  "baris_keluar": 3,
+  "kolom_masuk": 6,
+  "kolom_keluar": 3,
+  "baris_kosong_dibuang": 2,
+  "kolom_kosong_dibuang": 3,
+  "header_diubah": [
+    {
+      "dari": "No Pesanan",
+      "menjadi": "no_pesanan"
+    },
+    {
+      "dari": "Nama Pembeli",
+      "menjadi": "nama_pembeli"
+    },
+    {
+      "dari": "Total",
+      "menjadi": "total"
+    }
+  ]
+}

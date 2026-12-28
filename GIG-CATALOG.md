@@ -4,7 +4,7 @@ Diperbarui: 2026-12-25. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig
 Status: `draft` -> `ready` (lolos validasi, menunggu publikasi manual) -> `live` (tayang di Fiverr).
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **17 Gig** (10 ready, 7 draft).
+Total: **21 Gig** (14 ready, 7 draft).
 <!-- END:GIG-SUMMARY -->
 
 ## Daftar Gig
@@ -14,8 +14,12 @@ Total: **17 Gig** (10 ready, 7 draft).
 | --- | --- | --- | --- | --- | --- |
 | `kas-usaha-web-app` | ready | $55 | $90 | $160 | Gumroad |
 | `omnidesk-ai` | ready | $55 | $90 | $160 | Gumroad |
+| `bisnis-laporan-penjualan-bulanan` | ready | $45 | $90 | $170 | - |
+| `desain-brand-kit-sosmed` | ready | $45 | $95 | $180 | - |
+| `audio-podcast-rapi` | ready | $40 | $85 | $160 | - |
 | `kalkulator-hpp-harga-jual` | ready | $35 | $55 | $100 | Gumroad |
 | `rekap-absensi-jam-kerja` | ready | $35 | $55 | $100 | Gumroad |
+| `video-reels-subtitle` | ready | $35 | $75 | $140 | - |
 | `generator-invoice-kwitansi-offline` | ready | $25 | $45 | $80 | Gumroad |
 | `pembersih-data-csv` | ready | $25 | $45 | $80 | Gumroad |
 | `pemeriksa-tautan-massal` | ready | $25 | $45 | $80 | Gumroad |

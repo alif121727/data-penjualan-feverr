@@ -1,0 +1,84 @@
+{
+  "slug": "penggabung-pemecah-pdf",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:50:45+00:00",
+  "fiverr": {
+    "title": "Penggabung & Pemecah PDF — pasang & sesuaikan",
+    "category": "Programming & Tech > Scripts & Utilities",
+    "tags": [
+      "python",
+      "otomasi",
+      "generate pdf",
+      "dokumen",
+      "skrip python"
+    ],
+    "description": "Penggabung & Pemecah PDF sudah jadi dan teruji: alat pembuat dokumen siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- info — jumlah halaman, ukuran berkas, metadata, dan ukuran halaman.\n- gabung — gabungkan beberapa PDF sesuai urutan yang Anda tentukan.\n- --outline — buat bookmark per berkas masukan saat menggabung.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $80). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 45,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 80,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sebutkan sistem operasi dan versi Python/Excel yang dipakai",
+      "Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya",
+      "Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah ini produk baru atau alat yang sudah jadi?",
+        "answer": "Ini Penggabung & Pemecah PDF, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+      },
+      {
+        "question": "Data saya dikirim ke server?",
+        "answer": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+      },
+      {
+        "question": "Bisa minta fitur tambahan?",
+        "answer": "Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "pemeriksa-tautan-massal",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:50:45+00:00",
+  "fiverr": {
+    "title": "Pemeriksa Tautan Massal — temukan tautan mati & redirect",
+    "category": "Programming & Tech > Software Development",
+    "tags": [
+      "cek tautan mati",
+      "broken link",
+      "cek redirect",
+      "seo",
+      "python"
+    ],
+    "description": "Tautan mati dan redirect berantai membuat pengunjung kehilangan halaman tujuan dan menurunkan mutu situs. Memeriksa ratusan tautan satu per satu dengan klik tidak realistis.\n\nSaya memasang alat Pemeriksa Tautan Massal yang sudah jadi dan teruji (20 pengujian otomatis lulus), lalu menyesuaikan opsinya dengan daftar tautan Anda.\n\nYang Anda dapat:\n- cek_tautan.py, satu file, Python 3.10+, tanpa pip install\n- Input TXT, CSV kolom url, sitemap XML, atau URL sitemap yang diunduh otomatis; duplikat dibuang\n- Pemeriksaan paralel: jumlah pekerja, timeout, dan percobaan ulang bisa diatur\n- Hasil dikelompokkan: ok, redirect, broken, error (DNS, timeout, SSL, URL tidak valid)\n- Laporan CSV dan HTML siap dibuka di browser; kode keluar 0/1/2 untuk cron\n- Pemasangan, uji jalan dengan daftar tautan Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim satu contoh daftar tautan; saya jalankan, kirim contoh laporan, lalu setel opsi sesuai kebutuhan; Anda cek dan saya perbaiki sesuai revisi paket.\n\nBatas: bukan pembuatan crawler penjelajah situs. Alat memeriksa tautan yang Anda berikan atau yang tercantum di sitemap.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket alat lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 45,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian aturan/opsi sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 80,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sebutkan sistem operasi dan versi Python Anda (minimal Python 3.10)",
+      "Lampirkan contoh daftar tautan (TXT, CSV, atau URL sitemap) yang ingin diperiksa",
+      "Sebutkan opsi yang dibutuhkan: jumlah pekerja, timeout, dan format laporan (CSV, HTML, atau keduanya)",
+      "Ceritakan cara pemeriksaan akan dipakai: manual, cron harian, atau bagian dari alur kerja lain"
+    ],
+    "faq": [
+      {
+        "question": "Apakah alat ini menjelajah seluruh isi situs saya?",
+        "answer": "Tidak. Alat memeriksa tautan yang Anda masukkan atau yang tercantum di sitemap. Penjelajahan seluruh halaman butuh alat crawler dan di luar cakupan paket."
+      },
+      {
+        "question": "Perlu langganan atau API berbayar?",
+        "answer": "Tidak. Hanya Python 3.10 atau lebih baru, tanpa pip install. Internet hanya dipakai untuk mengakses tautan yang diperiksa."
+      },
+      {
+        "question": "Bagaimana hasil pekerjaannya dikirim?",
+        "answer": "Paket alat, contoh laporan CSV/HTML dari data Anda, dan panduan Bahasa Indonesia, diunggah sebagai berkas di order Fiverr."
+      },
+      {
+        "question": "Berapa revisi yang saya dapat?",
+        "answer": "Basic 1, Standard 2, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

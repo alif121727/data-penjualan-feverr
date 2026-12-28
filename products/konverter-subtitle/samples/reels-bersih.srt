@@ -1,0 +1,31 @@
+1
+00:00:00,500 --> 00:00:01,400
+Halo, ini contoh subtitle yang belum rapi,
+
+2
+00:00:01,400 --> 00:00:02,300
+kalimatnya panjang sekali dan barisnya
+
+3
+00:00:02,300 --> 00:00:03,200
+melebihi batas aman di layar ponsel
+
+4
+00:00:03,200 --> 00:00:04,550
+Kedua, waktu mulai baris ini menempel ke
+
+5
+00:00:04,550 --> 00:00:05,900
+baris sebelumnya
+
+6
+00:00:05,900 --> 00:00:06,100
+Nah
+
+7
+00:00:09,400 --> 00:00:14,000
+Contoh baris yang tampil terlalu lama dan
+
+8
+00:00:14,000 --> 00:00:18,600
+tumpang tindih dengan baris berikutnya

@@ -9,7 +9,7 @@ tanggalnya.
 ## Katalog Gig
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **17 Gig** (10 ready, 7 draft).
+Total: **21 Gig** (14 ready, 7 draft).
 <!-- END:GIG-SUMMARY -->
 
 Rincian per Gig: [`GIG-CATALOG.md`](GIG-CATALOG.md).

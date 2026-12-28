@@ -1,0 +1,90 @@
+{
+  "slug": "bisnis-laporan-penjualan-bulanan",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:50:45+00:00",
+  "fiverr": {
+    "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
+    "category": "Programming & Tech > Data Processing & Management",
+    "tags": [
+      "laporan penjualan",
+      "dashboard html",
+      "analisis data",
+      "csv",
+      "bisnis"
+    ],
+    "description": "Ubah ekspor penjualan yang berserakan menjadi satu laporan bulanan yang bisa dibuka siapa saja di browser, tanpa langganan dan tanpa aplikasi tambahan.\n\nYang saya kerjakan: merapikan data CSV, menghitung total omzet, jumlah transaksi, produk terlaris, dan pertumbuhan antar bulan, lalu menyusunnya menjadi satu halaman HTML dengan tabel dan grafik sederhana yang bisa dicetak atau dikirim ke investor.\n\nYang Anda terima: berkas HTML mandiri yang bisa dibuka offline, ringkasan angka dalam CSV, dan catatan asumsi perhitungan agar angkanya bisa dipertanggungjawabkan.\n\nCocok untuk: pemilik toko online, kedai, dan usaha jasa yang mencatat penjualan di spreadsheet.\n\nBatas: bukan pembukuan pajak dan bukan audit. Data mentah tetap milik Anda.",
+    "packages": {
+      "basic": {
+        "name": "Satu Bulan",
+        "description": "1 bulan data jadi 1 halaman HTML",
+        "price_usd": 45,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Rapikan CSV 1 bulan",
+          "Total omzet + jumlah transaksi",
+          "HTML mandiri"
+        ]
+      },
+      "standard": {
+        "name": "Tiga Bulan",
+        "description": "3 bulan + perbandingan",
+        "price_usd": 90,
+        "delivery_days": 5,
+        "revisions": 2,
+        "features": [
+          "Semua di Satu Bulan",
+          "Perbandingan 3 bulan",
+          "Produk terlaris per bulan"
+        ]
+      },
+      "premium": {
+        "name": "Setahun",
+        "description": "12 bulan + rekomendasi + template",
+        "price_usd": 170,
+        "delivery_days": 7,
+        "revisions": 3,
+        "features": [
+          "Semua di Tiga Bulan",
+          "12 bulan tren",
+          "Rekomendasi 1 halaman",
+          "Template laporan"
+        ]
+      }
+    },
+    "requirements": [
+      "Berkas CSV ekspor penjualan (tanggal, produk, jumlah, harga)",
+      "Penjelasan singkat tiap kolom bila nama kolom tidak jelas",
+      "Periode yang ingin dilaporkan",
+      "Mata uang dan format angka yang biasa dipakai",
+      "Apakah laporan akan dibagikan ke pihak lain"
+    ],
+    "faq": [
+      {
+        "question": "Data saya aman?",
+        "answer": "Data hanya dipakai untuk order ini, tidak diunggah ke layanan lain, dan tidak disimpan setelah order selesai."
+      },
+      {
+        "question": "Bisa dari Excel, bukan CSV?",
+        "answer": "Bisa. Simpan dulu sebagai CSV, atau kirim XLSX dan saya sesuaikan pada paket Standard ke atas."
+      },
+      {
+        "question": "Apakah laporan bisa dibuka di ponsel?",
+        "answer": "Bisa. Halaman HTML responsif dan bisa dibuka offline dari berkas, tanpa server."
+      },
+      {
+        "question": "Apakah termasuk pembukuan pajak?",
+        "answer": "Tidak. Ini laporan penjualan untuk pengambilan keputusan, bukan dokumen pajak atau audit."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

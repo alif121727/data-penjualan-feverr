@@ -1,0 +1,89 @@
+{
+  "slug": "audio-podcast-rapi",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:50:45+00:00",
+  "fiverr": {
+    "title": "Rapikan Audio Podcast — Noise, Level, dan Cue Sheet",
+    "category": "Music & Audio > Audio Editing",
+    "tags": [
+      "podcast editing",
+      "audio editing",
+      "noise removal",
+      "mixing",
+      "cue sheet"
+    ],
+    "description": "Rekaman podcast yang bersih dan enak didengar: noise ditekan, level antar pembicara diseimbangkan, dan bagian penting ditandai agar pendengar mudah melompat.\n\nYang saya kerjakan: membuang jeda panjang dan salah ucap, menormalkan volume, menekan desis ruangan, menyamakan keras-suara antar pembicara, lalu membuat cue sheet berisi penanda waktu dan topik.\n\nYang Anda terima: MP3 192 kbps siap unggah, berkas cue sheet dan daftar bab, serta catatan teknis singkat tentang apa yang diubah.\n\nCocok untuk: podcaster mandiri, pengajar yang merekam kuliah, dan tim kecil yang merekam rapat mingguan untuk diarsipkan.\n\nBatas: tanpa perbaikan rusak berat, tanpa menghilangkan gema ruangan besar sepenuhnya, dan tanpa jingle atau musik berbayar.",
+    "packages": {
+      "basic": {
+        "name": "Rapi 15 Menit",
+        "description": "Sampai 15 menit, noise + level",
+        "price_usd": 40,
+        "delivery_days": 2,
+        "revisions": 1,
+        "features": [
+          "Sampai 15 menit audio",
+          "Noise + level rata",
+          "MP3 192 kbps"
+        ]
+      },
+      "standard": {
+        "name": "Rapi 45 Menit",
+        "description": "Sampai 45 menit + cue sheet",
+        "price_usd": 85,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Rapi 15 Menit",
+          "Sampai 45 menit",
+          "Cue sheet + daftar bab"
+        ]
+      },
+      "premium": {
+        "name": "Rapi 90 Menit",
+        "description": "Sampai 90 menit + 3 klip promosi",
+        "price_usd": 160,
+        "delivery_days": 6,
+        "revisions": 3,
+        "features": [
+          "Semua di Rapi 45 Menit",
+          "Sampai 90 menit + WAV",
+          "3 klip promosi 30 detik"
+        ]
+      }
+    },
+    "requirements": [
+      "Berkas audio mentah WAV atau MP3 lewat tautan unduhan",
+      "Jumlah pembicara dan siapa saja yang berbicara",
+      "Bagian yang ingin dibuang (jeda, salah ucap, topik sensitif)",
+      "Target platform: Spotify, YouTube, atau arsip internal",
+      "Apakah perlu penanda bab dan klip promosi"
+    ],
+    "faq": [
+      {
+        "question": "Bisa menghilangkan suara kipas atau AC?",
+        "answer": "Sebagian besar bisa ditekan. Desis tipis hilang; suara kipas yang sangat kencang hanya berkurang, tidak hilang total."
+      },
+      {
+        "question": "Cue sheet itu apa?",
+        "answer": "Daftar penanda waktu berisi topik tiap bagian, sehingga pendengar atau editor video tahu di menit berapa pembahasan dimulai."
+      },
+      {
+        "question": "Apakah audio asli saya ubah permanen?",
+        "answer": "Tidak. Saya bekerja pada salinan dan mengirim hasil terpisah; berkas asli Anda tetap utuh."
+      },
+      {
+        "question": "Bisa untuk musik, bukan podcast?",
+        "answer": "Bisa untuk rekaman akustik sederhana. Pencampuran lagu banyak instrumen termasuk pekerjaan berbeda dan dibahas lebih dulu."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

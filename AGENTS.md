@@ -56,3 +56,9 @@ Panduan agen untuk repo ini: bisnis jasa digital **ALIF DIGITAL STUDIO** di Five
 `brief.md` lengkap → `gig.json` lolos validator (OK) → `listing.md`/`listing.json`
 dibangun ulang → cover + thumb ada → status `ready` → tercatat di `GIG-CATALOG.md`
 dan `reports/summary.md`.
+
+## Mengunggah Gig (agen pengunggah)
+
+Fiverr MCP tidak punya tool tulis Gig. Langkah unggah ada di `docs/fiverr/UPLOAD-INSTRUCTIONS.md`,
+data siap pakai di `exports/upload/` (dibuat ulang dengan `python3 scripts/build_upload_kit.py`).
+Setelah publish, wajib `python3 scripts/mark_gig_live.py --slug <slug> --url <URL>`.

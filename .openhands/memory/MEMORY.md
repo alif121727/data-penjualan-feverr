@@ -15,35 +15,29 @@
 - Urutan build yang benar: `validate` → `make_gig_image` → `build_listing` → `validate` lagi, supaya snapshot `validation` di `listing.json` = OK (build sebelum gambar menulis WARN permanen di listing.json).
 - State mingguan: issue `[Fiverr Factory] YYYY-Www`. W52 = issue **#1** (dibuat 2026-12-24, Kamis). `gh` CLI belum login → pakai `curl` + `$GITHUB_TOKEN`.
 - Working tree `MEMORY.md` sering tertimpa memori proyek Gumroad (repo sebelah) → `git checkout -- .openhands/memory/MEMORY.md` dulu.
-- Log run: `.openhands/memory/2026-12-24.md`, `.openhands/memory/2026-12-25.md`.
+- Log run: `.openhands/memory/2026-12-24.md`, `2026-12-25.md`.
+- Produksi minggu 25–31 Des 2026: jadwal `config/production-schedule.json`; runner `scripts/production_run.py --date <hari>`. Branch `ai/production-week-20261225`.
+- Gate produk: `check_products.py` (>=8 tes/produk) + `build_product_package.py` → `dist/*.zip` + `SHA256SUMS` (dist/ di-gitignore). Bukti ZIP: ekstrak ke folder kosong, tes ulang, pakai di samples.
+- Suite repo kini ~87 tes (`python3 -m unittest discover -s tests`).
+- Automation harian produksi: `Produksi Mingguan ALIF Studio (25-31 Des 2026)`, id `bade1b4a-c2e5-4cc3-b4fb-0b38038e1207`, cron `0 0 * * *` Asia/Jakarta, timeout 1800s (server menolak >1800), preset prompt, repo ref `ai/production-week-20261225`. Uji dispatch: COMPLETED 181s, commit `16b746d`. API: `POST /api/automation/v1/preset/prompt`, `POST /{id}/dispatch`, `GET /{id}/runs`.
+- Automation lama `Fiverr Product Factory` id `6d644771-a23e-4553-a28a-2ce2ab22b7ef` (00.31 WIB) promptnya masih struktur lama (`products/index.json`, `products/<slug>/gig.json`) → minta keputusan owner: nonaktifkan atau perbarui.
+- Tenggat automation: `window.start/end/deadline` = 2026-12-25 / 2026-12-31 / 2027-01-02 (2 hari setelah minggu kerja). `production_run.py` menolak tanggal setelah tenggat (exit 3) dan punya mode penutupan 1-2 Jan (tanpa promosi Gig/produk). Prompt automation memuat self-disable via PATCH `{"enabled": false}` pada 2027-01-02.
+- Blocker kuota: cron produksi memang jalan tepat 00.00 WIB (terbukti run 2026-12-25T17:00Z & 26T17:00Z) tetapi **SKIPPED** dengan `daily_sandbox_limit` (Usage limit reached). Automation hourly `Repo Watch` (id 1b1bab21-…) punya 30/55 run SKIPPED karena hal sama → kuota sandbox harian akun habis sebelum 00.00 WIB. Perlu naik kuota (/settings/quota) atau matikan automation hourly.
+- Katalog Gig per 26 Des: 10 `ready` (Programming 6, Desain 1, Video 1, Audio 1, Bisnis 1) + 11 `draft`. Gig tema baru: `desain-brand-kit-sosmed`, `video-reels-subtitle`, `audio-podcast-rapi`, `bisnis-laporan-penjualan-bulanan`.
+- Harga Gig ditentukan dari riset Fiverr MCP (`market_research.py --brief ... --slug ...`): median 26 Des design $120/45 gig, video $30/31, audio $45/22, bisnis $30/38.
+- `scripts/build_publish_sheet.py` → `docs/fiverr/PUBLISH-SHEET.md` + `publish-sheet.csv` (pengganti "upload": Fiverr MCP tak punya tool tulis Gig). Tes menjaga lembar tetap sinkron dengan isi repo.
+- Skill/produk tema non-programming belum ada; jangan janjikan produk pada Gig Desain/Video/Audio/Bisnis sebelum dibangun.
+- Super prompt FIVERR (27 Des): kontrol proyek di `docs/control/` (README memetakan 12 folder ke struktur nyata). Backlog 16 ide berbobot; Batch 1 = laporan-penjualan-html, konverter-subtitle, skrip otomasi, otomasi Excel, reels.
+- Produk `products/konverter-subtitle/` (alias `konverter-subtitle`): 29 tes, VERSION harus ada di berkas alat agar `build_product_package.py` tidak menghasilkan `-0.0.0.zip`. README pembeli bahasa Inggris + bagian `## Batas Produk (Limits)` (gate mencari substring `## Batas`).
+- Kategori resmi Fiverr terverifikasi: `Graphics & Design > Social Media Design`, `Video & Animation > Video Editing`, `Music & Audio > Audio Editing`, `Programming & Tech > Data Processing & Management`. `Scripts & Utilities` belum terverifikasi (6 Gig lama).
+- Fiverr MCP: 23 tool publik; tanpa tool tulis Gig. Tavily kena limit paket → pakai curl untuk halaman Fiverr.
+- Kit unggah Fiverr: `scripts/build_upload_kit.py` → `exports/upload/` (`0-payload.json`, `3-copy.md`, `CHECKLIST.md`, `1-cover.png`, `2-thumb.png`, `4-delivery/`, `RUNBOOK.md`, `HANDOFF.md`, `all-gigs.json`). PNG/ZIP di exports di-gitignore; dibuat ulang dari `gigs/*/assets` + `dist/`.
+- `scripts/mark_gig_live.py --slug --url` satu-satunya jalur ke status `live` (pindah ke `gigs/live/`, tulis URL+timestamp, update `gigs/index.json`, tolak non-fiverr.com, butuh `--force` untuk ganti URL).
+- `CLAUDE.md` (root) + `docs/fiverr/UPLOAD-INSTRUCTIONS.md` = instruksi untuk agen pengunggah (Claude). PR #11 masih OPEN untuk branch `ai/production-week-20261225`; `main` belum memuat pekerjaan FIVERR.
 
-## Verifikasi produk & promosi (2026-12-25)
-- Produk sumber: repo privat `alif121727/data-penjualan-gumroad`. Baca tanpa clone penuh lewat
-  `curl -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/.../tarball/main` → ekstrak ke
-  `/tmp` (jangan pernah masuk repo). `contents/products/<slug>/product.json` untuk metadata per produk.
-- `tests/check_workbook.py` butuh `openpyxl` (tidak terpasang di image) → `pip install openpyxl` hanya untuk QA,
-  jangan dijadikan dependensi skrip repo. Produk `pembersih-data-csv` memakai unittest murni (21 tes).
-- Bug lama `bullets_from_html` memotong kalimat di `". "` (mis. "…(mis") → sudah diperbaiki dengan
-  `first_sentence()` + `ABBREVIATIONS`; ada tes regresi di `tests/test_operations.py`.
-- Syarat naik ke `ready` (dipakai 2026-12-25): `brief.md` lengkap + butir manfaat dicocokkan dengan produk asli
-  + `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang dengan butir akurat + build_listing + validate OK.
-- Draft hasil impor massal punya cacat berulang: tag generik (`python`, `laporan excel`) untuk produk Excel,
-  requirements generik, cover dengan butir manfaat kategori lain. Perbaiki per gig saat verifikasi.
-- Status per 2026-12-25: 17 Gig (7 ready: kalkulator-hpp-harga-jual, kas-usaha-web-app, omnidesk-ai,
-  pembersih-data-csv, penggabung-pemecah-pdf, rekap-absensi-jam-kerja, skrip-otomasi-laporan; 10 draft).
-- `GIG-CATALOG.md` harus dibuat ulang dari state `gig.json` (versi lama tidak sinkron dengan folder).
-
-## Verifikasi & promosi (2026-12-25, run ketiga)
-- Verifikasi produk pakai node juga: `node --test tests/test_core.js` (7 tes) untuk produk HTML;
-  `node --test tests/` gagal karena Node 24 memperlakukan argumen direktori sebagai berkas uji.
-- `promote_gig.py` hanya memindahkan folder + `gigs/index.json`; `services/<slug>.json` (kategori,
-  harga, status) harus diperbarui manual agar cocok.
-- Urutan final: `validate` → `make_gig_image` → `build_listing` → `promote` → `build_listing` lagi
-  (listing.md menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi).
-- Status per 2026-12-25 (setelah run ketiga): 17 Gig = **10 ready, 7 draft**. Draft yang belum
-  diverifikasi: audit-kesehatan-spreadsheet, pencatat-kas-usaha, pembuat-backup-zip-terjadwal,
-  pemeriksa-duplikat-file, pengarsip-otomatis-folder, pengoptimal-gambar-massal, generator-slip-gaji
-  (fiktif, jangan dijual).
-- Butuh `openpyxl` untuk QA `audit-kesehatan-spreadsheet` (`tests/test_workbook.py` atau
-  `tests/test_audit_xlsx.py`) → `pip install openpyxl` hanya sementara, bukan dependensi repo.
-
+## Catatan dari main (dipulihkan saat merge 2026-12-27)
+- Menarik berkas repo tanpa clone: `curl -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/<owner>/<repo>/tarball/main` → ekstrak ke `/tmp` (jangan pernah masuk repo). `contents/products/<slug>/product.json` untuk metadata per produk.
+- `node --test tests/` gagal di Node 24 karena argumen direktori diperlakukan sebagai berkas uji.
+- `first_sentence()` + `ABBREVIATIONS` punya tes regresi di `tests/test_operations.py`.
+- `listing.md` menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi: `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang + `build_listing` + `validate` OK.
+- Contoh data penjualan di dokumen tertentu bersifat fiktif, jangan dijual.

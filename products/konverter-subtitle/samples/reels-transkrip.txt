@@ -1,0 +1,4 @@
+Halo, ini contoh subtitle yang belum rapi, kalimatnya panjang sekali dan barisnya melebihi batas aman di layar ponsel
+Kedua, waktu mulai baris ini menempel ke baris sebelumnya
+Nah
+Contoh baris yang tampil terlalu lama dan tumpang tindih dengan baris berikutnya

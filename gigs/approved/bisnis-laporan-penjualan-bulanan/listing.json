@@ -1,0 +1,56 @@
+{
+  "slug": "bisnis-laporan-penjualan-bulanan",
+  "status": "ready",
+  "title": "Laporan Penjualan Bulanan dari CSV ke Dashboard HTML",
+  "category": "Programming & Tech > Data Processing & Management",
+  "tags": [
+    "laporan penjualan",
+    "dashboard html",
+    "analisis data",
+    "csv",
+    "bisnis"
+  ],
+  "character_counts": {
+    "title": 52,
+    "description": 740,
+    "tags": [
+      17,
+      14,
+      13,
+      3,
+      6
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Satu Bulan",
+      "price_usd": 45,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Tiga Bulan",
+      "price_usd": 90,
+      "delivery_days": 5,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Setahun",
+      "price_usd": 170,
+      "delivery_days": 7,
+      "revisions": 3
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-26T20:17:04+00:00"
+}

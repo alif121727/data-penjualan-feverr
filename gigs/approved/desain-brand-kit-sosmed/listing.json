@@ -1,0 +1,56 @@
+{
+  "slug": "desain-brand-kit-sosmed",
+  "status": "draft",
+  "title": "Desain Brand Kit & Template Sosmed Rapi Siap Pakai",
+  "category": "Graphics & Design > Social Media Design",
+  "tags": [
+    "brand kit",
+    "template sosmed",
+    "feed instagram",
+    "branding",
+    "canva"
+  ],
+  "character_counts": {
+    "title": 50,
+    "description": 844,
+    "tags": [
+      9,
+      15,
+      14,
+      8,
+      5
+    ]
+  },
+  "packages": [
+    {
+      "tier": "basic",
+      "name": "Starter Kit",
+      "price_usd": 45,
+      "delivery_days": 3,
+      "revisions": 1
+    },
+    {
+      "tier": "standard",
+      "name": "Brand Kit",
+      "price_usd": 95,
+      "delivery_days": 5,
+      "revisions": 2
+    },
+    {
+      "tier": "premium",
+      "name": "Full Kit",
+      "price_usd": 180,
+      "delivery_days": 7,
+      "revisions": 3
+    }
+  ],
+  "images": {
+    "cover": "assets/gig-cover-1280x769.png",
+    "thumb": "assets/gig-thumb-550x370.png"
+  },
+  "validation": {
+    "level": "OK",
+    "issues": []
+  },
+  "generated_at": "2026-12-26T20:13:06+00:00"
+}

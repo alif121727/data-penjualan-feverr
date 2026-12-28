@@ -14,6 +14,9 @@ Pemilik: `alif121727`. Bahasa materi: Indonesia. Mata uang listing: USD.
 | `BUSINESS_PROFILE.md` | Identitas, palet warna, layanan yang dijual, batasan |
 | `BUSINESS_STRATEGY.md` | Sasaran 4 minggu + aturan produksi |
 | `GIG-CATALOG.md` | Status setiap Gig dan antrean berikutnya |
+| `docs/production-week.md` | Jadwal produksi 1 minggu (25-31 Des 2026) + cara menjalankan |
+| `products/` | Alat siap kirim ke pembeli (kode + tes + README + contoh data) |
+| `docs/fiverr/PUBLISH-SHEET.md` | Urutan publikasi Gig manual di dashboard Fiverr (per tema, dengan harga) |
 | `docs/integrations/fiverr.md` | Kemampuan & batas Fiverr MCP |
 | `reports/market-research/` | Laporan riset pasar (data publik Fiverr) |
 | `reports/quality/` | Laporan QA per Gig |
@@ -36,6 +39,7 @@ docs/                         checklist kualitas + dokumentasi integrasi
 data/                         hasil sync Fiverr (inbox, order, status)
 archive/                      materi yang sudah tidak dipakai
 scripts/  tests/
+reports/production/           laporan produksi harian dari jadwal mingguan
 ```
 
 ## Alur membuat Gig
@@ -90,7 +94,7 @@ python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 
 ## Ringkasan katalog (otomatis)
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **17 Gig** (10 ready, 7 draft).
+Total: **21 Gig** (14 ready, 7 draft).
 <!-- END:GIG-SUMMARY -->
 
 Angka di atas dihasilkan dari `gigs/*/*/gig.json`. Jangan diedit tangan: jalankan `python3 scripts/check_docs.py --fix`.

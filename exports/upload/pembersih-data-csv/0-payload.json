@@ -1,0 +1,92 @@
+{
+  "slug": "pembersih-data-csv",
+  "status": "ready",
+  "generated_at": "2026-12-28T01:50:45+00:00",
+  "fiverr": {
+    "title": "Pembersih Data CSV — rapikan data & hapus duplikat",
+    "category": "Programming & Tech > Data Processing",
+    "tags": [
+      "data cleaning",
+      "csv",
+      "rapikan data",
+      "hapus duplikat",
+      "excel"
+    ],
+    "description": "Data CSV dari aplikasi sering berantakan: spasi ganda, email campur huruf besar, nomor HP tidak seragam, baris duplikat, dan kolom kosong. Merapikannya manual di Excel lambat dan rawan.\n\nSaya memasang alat Pembersih Data CSV yang sudah jadi dan teruji (21 pengujian otomatis lulus), lalu menyesuaikan aturan normalisasinya dengan data Anda.\n\nYang Anda dapat:\n- Skrip Python satu file pembersih_data_csv.py, contoh data kotor untuk latihan, README, dan lisensi\n- Buang spasi dan karakter tak terlihat, email jadi huruf kecil, nomor HP format +62, tanggal ISO 8601, nilai ya/tidak diseragamkan\n- Hapus duplikat per kolom kunci, buang baris/kolom kosong, header jadi snake_case, deteksi encoding dan delimiter\n- Laporan JSON (baris masuk/keluar, duplikat dibuang, sel dinormalisasi) dan mode pratinjau agar file asli tidak tertimpa\n- Pemasangan, uji jalan dengan data Anda, dan panduan Bahasa Indonesia\n\nCara kerja: kirim satu contoh CSV dan aturan yang Anda mau; saya pasang, jalankan, dan kirim hasilnya; Anda cek, saya perbaiki sesuai revisi paket.\n\nBatas: bukan pembuatan tool baru dari nol. Berjalan offline (Python 3.9+) di Windows, macOS, Linux; tanpa langganan, tanpa upload ke pihak ketiga.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 25,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 45,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 80,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Sebutkan sistem operasi dan versi Python yang dipakai (minimal Python 3.9)",
+      "Lampirkan satu contoh file CSV (boleh data dummy) dan sebutkan kolom yang perlu dirapikan",
+      "Sebutkan aturan yang diinginkan: format nomor HP, format tanggal, dan kolom kunci untuk hapus duplikat",
+      "Ceritakan hasil akhir yang diinginkan (nama file keluaran dan isi laporan yang perlu)"
+    ],
+    "faq": [
+      {
+        "question": "Apakah ini alat yang sudah jadi?",
+        "answer": "Ya. Pembersih Data CSV sudah selesai dan diuji (21 tes otomatis). Order di sini untuk pemasangan, penyesuaian aturan dengan data Anda, dan pendampingan pakai."
+      },
+      {
+        "question": "Data saya dikirim ke server?",
+        "answer": "Tidak. Alat berjalan di komputer Anda sendiri dan tidak mengunggah berkas ke pihak ketiga."
+      },
+      {
+        "question": "Format file hasilnya apa?",
+        "answer": "Satu file CSV bersih plus laporan JSON berisi jumlah baris masuk/keluar, duplikat yang dibuang, dan sel yang dinormalisasi."
+      },
+      {
+        "question": "Berapa revisi yang saya dapat?",
+        "answer": "Basic 1 revisi, Standard 2 revisi, Premium 4 revisi untuk penyesuaian yang masih dalam cakupan paket."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": [
+      "pembersih-csv-1.0.0.zip",
+      "SHA256SUMS.txt"
+    ]
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

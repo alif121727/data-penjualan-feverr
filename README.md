@@ -94,7 +94,7 @@ python3 -m unittest discover -s portfolio/automation/laporan-excel/tests   # 13 
 ## Ringkasan katalog (otomatis)
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **21 Gig** (14 ready, 7 draft).
+Total: **21 Gig** (16 ready, 5 draft).
 <!-- END:GIG-SUMMARY -->
 
 Angka di atas dihasilkan dari `gigs/*/*/gig.json`. Jangan diedit tangan: jalankan `python3 scripts/check_docs.py --fix`.

@@ -1,0 +1,89 @@
+{
+  "slug": "pencatat-kas-usaha",
+  "status": "ready",
+  "generated_at": "2026-12-29T17:05:35+00:00",
+  "fiverr": {
+    "title": "Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan",
+    "category": "Programming & Tech > Software Development",
+    "tags": [
+      "buku kas excel",
+      "catat kas usaha",
+      "piutang usaha",
+      "laporan kas",
+      "cicilan piutang"
+    ],
+    "description": "Pencatat Kas Usaha Secara Mudah sudah jadi dan teruji: alat Excel siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Dasbor ringkasan keuangan dan grafik.\n- Penjualan dan piutang dengan ID tagihan serta status otomatis.\n- Riwayat pembayaran terpisah: catat setiap cicilan pada tanggal uang benar-benar diterima.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $100). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 35,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 55,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 100,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Aplikasi yang dipakai: Microsoft Excel (versi berapa), LibreOffice, atau Google Sheets",
+      "Jenis usaha dan contoh 5-10 transaksi (boleh disamarkan), termasuk penjualan yang dibayar mencicil",
+      "Apakah ada pajak atau biaya platform yang perlu dihitung terpisah dari nilai penjualan",
+      "Format tanggal dan mata uang yang biasa dipakai di pembukuan Anda"
+    ],
+    "faq": [
+      {
+        "question": "Apakah ini aplikasi akuntansi lengkap?",
+        "answer": "Bukan. Workbook mencatat penjualan, piutang, dan penerimaan pembayaran; neraca, laporan laba-rugi formal, dan pajak di luar cakupan."
+      },
+      {
+        "question": "Bisa dipakai di Google Sheets?",
+        "answer": "Bisa dibuka, tetapi sebagian pemformatan dan grafik berubah. Untuk pemakaian harian disarankan Excel atau LibreOffice; panduan memuat langkah pemetaan ulang."
+      },
+      {
+        "question": "Bagaimana bila pelanggan mencicil beberapa kali?",
+        "answer": "Setiap cicilan dicatat sebagai baris tersendiri di sheet Riwayat Pembayaran dengan ID tagihan yang sama; status piutang dihitung ulang otomatis."
+      },
+      {
+        "question": "Data kas usaha saya dikirim ke server?",
+        "answer": "Tidak. Workbook milik Anda dan tersimpan di komputer sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

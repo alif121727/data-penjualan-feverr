@@ -4,21 +4,21 @@
   "title": "Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan",
   "category": "Programming & Tech > Software Development",
   "tags": [
-    "excel otomatis",
-    "spreadsheet",
-    "laporan excel",
-    "python",
-    "otomasi"
+    "buku kas excel",
+    "catat kas usaha",
+    "piutang usaha",
+    "laporan kas",
+    "cicilan piutang"
   ],
   "character_counts": {
     "title": 52,
     "description": 976,
     "tags": [
       14,
-      11,
+      15,
       13,
-      6,
-      7
+      11,
+      15
     ]
   },
   "packages": [
@@ -52,5 +52,5 @@
     "level": "OK",
     "issues": []
   },
-  "generated_at": "2026-12-24T15:20:05+00:00"
+  "generated_at": "2026-12-29T17:03:23+00:00"
 }

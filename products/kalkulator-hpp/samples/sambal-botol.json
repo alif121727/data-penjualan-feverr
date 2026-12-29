@@ -1,0 +1,11 @@
+{
+  "nama": "Sambal Bawang Botol 200 ml",
+  "hasil_unit": 40,
+  "komponen": [
+    {"nama": "Bahan baku cabai & bawang", "jenis": "per_batch", "biaya": 180000},
+    {"nama": "Botol + label", "jenis": "per_unit", "biaya": 1200},
+    {"nama": "Tenaga kerja 4 jam", "jenis": "per_batch", "biaya": 100000},
+    {"nama": "Kemasan karton", "jenis": "per_unit", "biaya": 350},
+    {"nama": "Gas & listrik", "jenis": "per_batch", "biaya": 25000}
+  ]
+}

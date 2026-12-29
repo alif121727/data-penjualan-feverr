@@ -1,14 +1,14 @@
 {
   "slug": "pencatat-kas-usaha",
-  "status": "draft",
+  "status": "ready",
   "title": "Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan",
   "category": "Programming & Tech > Software Development",
   "tags": [
-    "excel otomatis",
-    "spreadsheet",
-    "laporan excel",
-    "python",
-    "otomasi"
+    "buku kas excel",
+    "catat kas usaha",
+    "piutang usaha",
+    "laporan kas",
+    "cicilan piutang"
   ],
   "description": "Pencatat Kas Usaha Secara Mudah sudah jadi dan teruji: alat Excel siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Dasbor ringkasan keuangan dan grafik.\n- Penjualan dan piutang dengan ID tagihan serta status otomatis.\n- Riwayat pembayaran terpisah: catat setiap cicilan pada tanggal uang benar-benar diterima.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $100). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
   "packages": {
@@ -51,22 +51,27 @@
     }
   },
   "requirements": [
-    "Sebutkan sistem operasi dan versi Python/Excel yang dipakai",
-    "Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya",
-    "Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)"
+    "Aplikasi yang dipakai: Microsoft Excel (versi berapa), LibreOffice, atau Google Sheets",
+    "Jenis usaha dan contoh 5-10 transaksi (boleh disamarkan), termasuk penjualan yang dibayar mencicil",
+    "Apakah ada pajak atau biaya platform yang perlu dihitung terpisah dari nilai penjualan",
+    "Format tanggal dan mata uang yang biasa dipakai di pembukuan Anda"
   ],
   "faq": [
     {
-      "q": "Apakah ini produk baru atau alat yang sudah jadi?",
-      "a": "Ini Pencatat Kas Usaha Secara Mudah, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya."
+      "q": "Apakah ini aplikasi akuntansi lengkap?",
+      "a": "Bukan. Workbook mencatat penjualan, piutang, dan penerimaan pembayaran; neraca, laporan laba-rugi formal, dan pajak di luar cakupan."
     },
     {
-      "q": "Data saya dikirim ke server?",
-      "a": "Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga."
+      "q": "Bisa dipakai di Google Sheets?",
+      "a": "Bisa dibuka, tetapi sebagian pemformatan dan grafik berubah. Untuk pemakaian harian disarankan Excel atau LibreOffice; panduan memuat langkah pemetaan ulang."
     },
     {
-      "q": "Bisa minta fitur tambahan?",
-      "a": "Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu."
+      "q": "Bagaimana bila pelanggan mencicil beberapa kali?",
+      "a": "Setiap cicilan dicatat sebagai baris tersendiri di sheet Riwayat Pembayaran dengan ID tagihan yang sama; status piutang dihitung ulang otomatis."
+    },
+    {
+      "q": "Data kas usaha saya dikirim ke server?",
+      "a": "Tidak. Workbook milik Anda dan tersimpan di komputer sendiri; tidak ada unggahan otomatis ke pihak ketiga."
     }
   ],
   "images": {
@@ -75,7 +80,7 @@
   },
   "metadata": {
     "created_at": "2026-12-24T15:18:18+00:00",
-    "updated_at": "",
+    "updated_at": "2026-12-29T17:05:03+00:00",
     "source": "gumroad:pencatat-kas-usaha",
     "source_url": "https://aliffadilah.gumroad.com/l/pencatat-kas-usaha",
     "gumroad_price_idr_cents": 4900000,

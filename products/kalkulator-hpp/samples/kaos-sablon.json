@@ -1,0 +1,11 @@
+{
+  "nama": "Kaos Sablon Dewasa",
+  "hasil_unit": 24,
+  "komponen": [
+    {"nama": "Kain & jahit", "jenis": "per_unit", "biaya": 42000},
+    {"nama": "Sablon dua sisi", "jenis": "per_unit", "biaya": 8500},
+    {"nama": "Plastik & label", "jenis": "per_unit", "biaya": 1200},
+    {"nama": "Setup screen", "jenis": "per_batch", "biaya": 150000},
+    {"nama": "Tenaga kerja press", "jenis": "per_batch", "biaya": 90000}
+  ]
+}

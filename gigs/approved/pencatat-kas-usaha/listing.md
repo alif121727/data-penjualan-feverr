@@ -2,7 +2,7 @@
 
 - Status di repo: `draft`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-24 15:20 UTC
+- Dibuat: 2026-12-29 17:03 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -18,11 +18,11 @@ Pencatat Kas Usaha Secara Mudah — pasang & sesuaikan
 
 ## 3. Tag pencarian (5/5)
 
-- `excel otomatis` (14/20)
-- `spreadsheet` (11/20)
-- `laporan excel` (13/20)
-- `python` (6/20)
-- `otomasi` (7/20)
+- `buku kas excel` (14/20)
+- `catat kas usaha` (15/20)
+- `piutang usaha` (13/20)
+- `laporan kas` (11/20)
+- `cicilan piutang` (15/20)
 
 ## 4. Deskripsi (976/1200 karakter)
 
@@ -79,23 +79,28 @@ Paket + kustomisasi lanjutan + pendampingan
 
 ## 6. Requirements (ditanyakan ke pembeli)
 
-1. Sebutkan sistem operasi dan versi Python/Excel yang dipakai
-2. Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya
-3. Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)
+1. Aplikasi yang dipakai: Microsoft Excel (versi berapa), LibreOffice, atau Google Sheets
+2. Jenis usaha dan contoh 5-10 transaksi (boleh disamarkan), termasuk penjualan yang dibayar mencicil
+3. Apakah ada pajak atau biaya platform yang perlu dihitung terpisah dari nilai penjualan
+4. Format tanggal dan mata uang yang biasa dipakai di pembukuan Anda
 
 ## 7. FAQ
 
-**Apakah ini produk baru atau alat yang sudah jadi?**
+**Apakah ini aplikasi akuntansi lengkap?**
 
-Ini Pencatat Kas Usaha Secara Mudah, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya.
+Bukan. Workbook mencatat penjualan, piutang, dan penerimaan pembayaran; neraca, laporan laba-rugi formal, dan pajak di luar cakupan.
 
-**Data saya dikirim ke server?**
+**Bisa dipakai di Google Sheets?**
 
-Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga.
+Bisa dibuka, tetapi sebagian pemformatan dan grafik berubah. Untuk pemakaian harian disarankan Excel atau LibreOffice; panduan memuat langkah pemetaan ulang.
 
-**Bisa minta fitur tambahan?**
+**Bagaimana bila pelanggan mencicil beberapa kali?**
 
-Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu.
+Setiap cicilan dicatat sebagai baris tersendiri di sheet Riwayat Pembayaran dengan ID tagihan yang sama; status piutang dihitung ulang otomatis.
+
+**Data kas usaha saya dikirim ke server?**
+
+Tidak. Workbook milik Anda dan tersimpan di komputer sendiri; tidak ada unggahan otomatis ke pihak ketiga.
 
 ## 8. Gambar
 

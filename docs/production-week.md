@@ -109,6 +109,7 @@ secara manual setiap hari — atau lewat cron di mesin sendiri:
 | Tanggal | Gig ready | Produk | Tes produk | ZIP |
 | --- | --- | --- | --- | --- |
 | 2026-12-25 | 2/2 | `pembersih-csv`, `rapi-nama-file` | 16 + 12 lulus | 2 ZIP + `SHA256SUMS` |
+| 2026-12-30 | 2/2 | `kalkulator-hpp` | 28 lulus | 1 ZIP + `SHA256SUMS` |
 
 Produk hari 1 sudah diverifikasi dengan cara yang sama seperti pembeli akan memakainya: ZIP
 diekstrak ke folder kosong, tes dijalankan ulang (`Ran 16 tests ... OK`, `Ran 12 tests ... OK`),

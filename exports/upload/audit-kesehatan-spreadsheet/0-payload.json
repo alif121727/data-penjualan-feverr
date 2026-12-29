@@ -1,0 +1,89 @@
+{
+  "slug": "audit-kesehatan-spreadsheet",
+  "status": "ready",
+  "generated_at": "2026-12-29T17:05:35+00:00",
+  "fiverr": {
+    "title": "Audit Kesehatan Spreadsheet — pasang & sesuaikan",
+    "category": "Programming & Tech > Software Development",
+    "tags": [
+      "audit excel",
+      "cek spreadsheet",
+      "temuan formula",
+      "skor excel",
+      "rapikan workbook"
+    ],
+    "description": "Audit Kesehatan Spreadsheet sudah jadi dan teruji: alat Excel siap pakai yang berjalan di komputer Anda sendiri.\n\nSaya tidak menjual janji prototipe. Yang Anda terima adalah paket yang sudah ada, saya pasang, saya sesuaikan dengan data kerja Anda, lalu kita uji bersama.\n\nYang Anda dapat:\n- Skor kesehatan 0–100 dengan nilai A–D dan ringkasan per sheet.\n- Lokasi presisi dalam format Sheet!Sel plus contoh sel.\n- Saran perbaikan berbahasa Indonesia untuk setiap temuan.\n- Pemasangan dan uji jalan di mesin Anda\n- Panduan pemakaian Bahasa Indonesia\n- Pendampingan singkat untuk pemakaian pertama\n\nCara kerja: kirim kebutuhan dan satu contoh data (boleh dummy); saya kirim hasil pasang beserta panduan; Anda uji dan beri catatan; saya perbaiki sesuai batas revisi paket.\n\nBatas: bukan pembuatan aplikasi baru dari nol. Perubahan besar di luar fitur bawaan dihitung sebagai order terpisah (mulai $100). Tanpa langganan, tanpa cloud, tanpa biaya per pemakaian.",
+    "packages": {
+      "basic": {
+        "name": "Basic",
+        "description": "Paket siap pakai + pemasangan",
+        "price_usd": 35,
+        "delivery_days": 3,
+        "revisions": 1,
+        "features": [
+          "Paket aplikasi lengkap",
+          "Pemasangan dan uji jalan",
+          "Panduan pemakaian"
+        ]
+      },
+      "standard": {
+        "name": "Standard",
+        "description": "Paket + penyesuaian data kerja Anda",
+        "price_usd": 55,
+        "delivery_days": 4,
+        "revisions": 2,
+        "features": [
+          "Semua di Basic",
+          "Penyesuaian format/kolom sesuai data Anda",
+          "Uji pada contoh data Anda"
+        ]
+      },
+      "premium": {
+        "name": "Premium",
+        "description": "Paket + kustomisasi lanjutan + pendampingan",
+        "price_usd": 100,
+        "delivery_days": 6,
+        "revisions": 4,
+        "features": [
+          "Semua di Standard",
+          "Kustomisasi fitur/format khusus",
+          "Sesi tanya jawab 30 menit",
+          "Dokumentasi tambahan"
+        ]
+      }
+    },
+    "requirements": [
+      "Versi Python (minimal 3.9) dan sistem operasi yang dipakai (Windows/macOS/Linux)",
+      "Lampirkan satu workbook .xlsx contoh (boleh data dummy) atau daftar nama sheet dan kolomnya",
+      "Sebutkan bagian yang paling dicurigai bermasalah: tanggal, angka terbaca teks, stok, atau rekap",
+      "Bila sheet lebih dari 10, sebutkan sheet mana yang harus diprioritaskan"
+    ],
+    "faq": [
+      {
+        "question": "Apakah alat ini memperbaiki workbook saya?",
+        "answer": "Tidak. Alat menilai dan memberi daftar temuan berisi lokasi Sheet!Sel serta saran perbaikan; perbaikan isi tetap Anda atau tim Anda yang lakukan."
+      },
+      {
+        "question": "Jenis berkas apa yang bisa diaudit?",
+        "answer": "Hanya .xlsx. File .xls lawas, Google Sheets, dan berkas berproteksi kata sandi perlu dikonversi atau dibuka lebih dahulu."
+      },
+      {
+        "question": "Skor 0-100 itu bisa dipercaya?",
+        "answer": "Skor dihitung dari bobot temuan yang tetap dan sama untuk setiap berkas, sehingga bisa dibandingkan sebelum dan sesudah perbaikan."
+      },
+      {
+        "question": "Apakah data workbook saya dikirim ke server?",
+        "answer": "Tidak. Alat berjalan offline di komputer Anda; berkas tidak diunggah ke mana pun."
+      }
+    ],
+    "images": {
+      "cover": "1-cover.png",
+      "thumb": "2-thumb.png"
+    },
+    "delivery_files": []
+  },
+  "limits_check": {
+    "ok": true,
+    "issues": []
+  }
+}

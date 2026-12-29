@@ -4,7 +4,7 @@ Diperbarui: 2026-12-25. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig
 Status: `draft` -> `ready` (lolos validasi, menunggu publikasi manual) -> `live` (tayang di Fiverr).
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->
-Total: **21 Gig** (14 ready, 7 draft).
+Total: **21 Gig** (16 ready, 5 draft).
 <!-- END:GIG-SUMMARY -->
 
 ## Daftar Gig
@@ -17,7 +17,9 @@ Total: **21 Gig** (14 ready, 7 draft).
 | `bisnis-laporan-penjualan-bulanan` | ready | $45 | $90 | $170 | - |
 | `desain-brand-kit-sosmed` | ready | $45 | $95 | $180 | - |
 | `audio-podcast-rapi` | ready | $40 | $85 | $160 | - |
+| `audit-kesehatan-spreadsheet` | ready | $35 | $55 | $100 | Gumroad |
 | `kalkulator-hpp-harga-jual` | ready | $35 | $55 | $100 | Gumroad |
+| `pencatat-kas-usaha` | ready | $35 | $55 | $100 | Gumroad |
 | `rekap-absensi-jam-kerja` | ready | $35 | $55 | $100 | Gumroad |
 | `video-reels-subtitle` | ready | $35 | $75 | $140 | - |
 | `generator-invoice-kwitansi-offline` | ready | $25 | $45 | $80 | Gumroad |
@@ -26,8 +28,6 @@ Total: **21 Gig** (14 ready, 7 draft).
 | `penggabung-pemecah-pdf` | ready | $25 | $45 | $80 | Gumroad |
 | `perapi-nama-file-massal` | ready | $25 | $40 | $70 | Gumroad |
 | `skrip-otomasi-laporan` | ready | $25 | $45 | $85 | portofolio |
-| `audit-kesehatan-spreadsheet` | draft | $35 | $55 | $100 | Gumroad |
-| `pencatat-kas-usaha` | draft | $35 | $55 | $100 | Gumroad |
 | `pembuat-backup-zip-terjadwal` | draft | $25 | $40 | $70 | Gumroad |
 | `pemeriksa-duplikat-file` | draft | $25 | $40 | $70 | Gumroad |
 | `pengarsip-otomatis-folder` | draft | $25 | $40 | $70 | Gumroad |
@@ -56,10 +56,12 @@ Catatan: Fiverr MCP tidak punya tool tulis Gig, jadi publikasi tetap manual di d
 
 Dibuat oleh `scripts/import_gumroad.py`; harga dari basis kategori riset Fiverr, bukan harga Gumroad.
 Rincian: [`reports/history/GUMROAD-TO-FIVERR-REPORT.md`](reports/history/GUMROAD-TO-FIVERR-REPORT.md).
-7 draft sisa masih memakai butir manfaat hasil impor otomatis (tag generik, requirements umum) dan
-**belum diverifikasi** terhadap produk aslinya; verifikasi dilakukan per batch pada run berikutnya sebelum naik ke `ready`
-(sisa: `audit-kesehatan-spreadsheet`, `pencatat-kas-usaha`, `pembuat-backup-zip-terjadwal`,
-`pemeriksa-duplikat-file`, `pengarsip-otomatis-folder`, `pengoptimal-gambar-massal`, `generator-slip-gaji`).
+Dari 9 draft hasil konversi, 2 sudah naik ke `ready` pada 2026-12-30 dengan brief, requirements/FAQ
+spesifik, dan QA PASS (`audit-kesehatan-spreadsheet`, `pencatat-kas-usaha`). 5 draft sisa masih
+memakai butir manfaat hasil impor otomatis (tag generik, requirements umum) dan **belum diverifikasi**
+terhadap produk aslinya; verifikasi dilakukan per batch pada run berikutnya sebelum naik ke `ready`
+(sisa: `pembuat-backup-zip-terjadwal`, `pemeriksa-duplikat-file`, `pengarsip-otomatis-folder`,
+`pengoptimal-gambar-massal`, `generator-slip-gaji`).
 
 ### 3. Contoh format
 

@@ -2,7 +2,7 @@
 
 - Status di repo: `draft`
 - Hasil validasi: `OK`
-- Dibuat: 2026-12-24 15:20 UTC
+- Dibuat: 2026-12-29 17:03 UTC
 
 Tempel tiap blok ke kolom yang sesuai di halaman pembuatan Gig Fiverr.
 
@@ -18,11 +18,11 @@ Audit Kesehatan Spreadsheet — pasang & sesuaikan
 
 ## 3. Tag pencarian (5/5)
 
-- `excel otomatis` (14/20)
-- `spreadsheet` (11/20)
-- `laporan excel` (13/20)
-- `python` (6/20)
-- `otomasi` (7/20)
+- `audit excel` (11/20)
+- `cek spreadsheet` (15/20)
+- `temuan formula` (14/20)
+- `skor excel` (10/20)
+- `rapikan workbook` (16/20)
 
 ## 4. Deskripsi (956/1200 karakter)
 
@@ -79,23 +79,28 @@ Paket + kustomisasi lanjutan + pendampingan
 
 ## 6. Requirements (ditanyakan ke pembeli)
 
-1. Sebutkan sistem operasi dan versi Python/Excel yang dipakai
-2. Lampirkan satu contoh data (boleh data dummy) beserta penjelasan kolomnya
-3. Ceritakan hasil akhir yang Anda inginkan (format file dan isi laporan)
+1. Versi Python (minimal 3.9) dan sistem operasi yang dipakai (Windows/macOS/Linux)
+2. Lampirkan satu workbook .xlsx contoh (boleh data dummy) atau daftar nama sheet dan kolomnya
+3. Sebutkan bagian yang paling dicurigai bermasalah: tanggal, angka terbaca teks, stok, atau rekap
+4. Bila sheet lebih dari 10, sebutkan sheet mana yang harus diprioritaskan
 
 ## 7. FAQ
 
-**Apakah ini produk baru atau alat yang sudah jadi?**
+**Apakah alat ini memperbaiki workbook saya?**
 
-Ini Audit Kesehatan Spreadsheet, alat yang sudah selesai dan diuji. Order di Fiverr untuk pemasangan, penyesuaian, dan pendampingan pakainya.
+Tidak. Alat menilai dan memberi daftar temuan berisi lokasi Sheet!Sel serta saran perbaikan; perbaikan isi tetap Anda atau tim Anda yang lakukan.
 
-**Data saya dikirim ke server?**
+**Jenis berkas apa yang bisa diaudit?**
 
-Tidak. Alat berjalan di komputer Anda sendiri; tidak ada unggahan otomatis ke pihak ketiga.
+Hanya .xlsx. File .xls lawas, Google Sheets, dan berkas berproteksi kata sandi perlu dikonversi atau dibuka lebih dahulu.
 
-**Bisa minta fitur tambahan?**
+**Skor 0-100 itu bisa dipercaya?**
 
-Bisa untuk penyesuaian kecil. Perubahan besar di luar fitur bawaan saya hitung terpisah dan saya sampaikan lebih dulu.
+Skor dihitung dari bobot temuan yang tetap dan sama untuk setiap berkas, sehingga bisa dibandingkan sebelum dan sesudah perbaikan.
+
+**Apakah data workbook saya dikirim ke server?**
+
+Tidak. Alat berjalan offline di komputer Anda; berkas tidak diunggah ke mana pun.
 
 ## 8. Gambar
 

@@ -1,6 +1,6 @@
 # GIG-CATALOG
 
-Diperbarui: 2026-12-25. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig; kelayakan ditentukan `scripts/validate_gigs.py`.
+Diperbarui: 2026-12-31. Sumber kebenaran: `gigs/index.json` + `gig.json` per Gig; kelayakan ditentukan `scripts/validate_gigs.py`.
 Status: `draft` -> `ready` (lolos validasi, menunggu publikasi manual) -> `live` (tayang di Fiverr).
 
 <!-- BEGIN:GIG-SUMMARY (auto) -->

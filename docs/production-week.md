@@ -110,6 +110,12 @@ secara manual setiap hari — atau lewat cron di mesin sendiri:
 | --- | --- | --- | --- | --- |
 | 2026-12-25 | 2/2 | `pembersih-csv`, `rapi-nama-file` | 16 + 12 lulus | 2 ZIP + `SHA256SUMS` |
 | 2026-12-30 | 2/2 | `kalkulator-hpp` | 28 lulus | 1 ZIP + `SHA256SUMS` |
+| 2026-12-31 | 1/1 | — (tidak dijadwalkan) | — | — |
+
+Slot 26–29 Desember tidak menghasilkan laporan produksi: cron berjalan tetapi di-skip karena kuota
+sandbox harian. Rincian target vs hasil ada di
+[`reports/production/ringkasan-minggu-20261225-20261231.md`](../reports/production/ringkasan-minggu-20261225-20261231.md).
+Usulan Gig minggu berikutnya: [`docs/briefs/usulan-gig-2027-01-04.md`](briefs/usulan-gig-2027-01-04.md).
 
 Produk hari 1 sudah diverifikasi dengan cara yang sama seperti pembeli akan memakainya: ZIP
 diekstrak ke folder kosong, tes dijalankan ulang (`Ran 16 tests ... OK`, `Ran 12 tests ... OK`),

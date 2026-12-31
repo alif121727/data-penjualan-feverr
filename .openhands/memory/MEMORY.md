@@ -1,44 +1,81 @@
-# Memori proyek: data-penjualan-feverr
+# User memory — Gumroad & sales data
 
-- Repo privat `alif121727/data-penjualan-feverr` (Fiverr), dibuat 2026-12-24.
-- Fiverr MCP `https://mcp.fiverr.com/mcp`: anonim OK (~23-25 tool); tool login butuh OAuth.
-- `auth.fiverr.com` .well-known diblokir (403) dari sandbox → OAuth harus lewat browser pemilik.
-- MCP Fiverr tidak punya tool tulis Gig; publikasi manual di dashboard.
-- MCP server terdaftar di user settings OpenHands (`agent_settings_diff.mcp_config`).
-- Skrip utama: `scripts/{fiverr_mcp,sync_fiverr,new_product,validate_gigs,build_listing,make_gig_image}.py`.
-- Tes: `python3 -m unittest discover -s tests` (35 tes, stub MCP lokal di `tests/mcp_stub.py`).
-- Gambar Gig dirender Chromium headless (`/usr/bin/chromium`), bukan Pillow (tidak terpasang).
-- Alur: inbox/*.md → new_product → gig.json → validate (OK) → build_listing → gambar → status ready → publish manual.
-- Jangan ubah `data/*.json` manual; jangan simpan token; repo wajib privat (ada PII inbox/order).
-- Saat ini MCP anonim menyediakan 23 tool (termasuk tool attachment); tool login tetap butuh OAuth lewat browser pemilik.
-- Username GitHub pemilik (`alif121727`) **bukan** username Fiverr: `list_seller_gigs` menjawab 404. Jangan menebak username Fiverr.
-- Urutan build yang benar: `validate` → `make_gig_image` → `build_listing` → `validate` lagi, supaya snapshot `validation` di `listing.json` = OK (build sebelum gambar menulis WARN permanen di listing.json).
-- State mingguan: issue `[Fiverr Factory] YYYY-Www`. W52 = issue **#1** (dibuat 2026-12-24, Kamis). `gh` CLI belum login → pakai `curl` + `$GITHUB_TOKEN`.
-- Working tree `MEMORY.md` sering tertimpa memori proyek Gumroad (repo sebelah) → `git checkout -- .openhands/memory/MEMORY.md` dulu.
-- Log run: `.openhands/memory/2026-12-24.md`, `2026-12-25.md`.
-- Produksi minggu 25–31 Des 2026: jadwal `config/production-schedule.json`; runner `scripts/production_run.py --date <hari>`. Branch `ai/production-week-20261225`.
-- Gate produk: `check_products.py` (>=8 tes/produk) + `build_product_package.py` → `dist/*.zip` + `SHA256SUMS` (dist/ di-gitignore). Bukti ZIP: ekstrak ke folder kosong, tes ulang, pakai di samples.
-- Suite repo kini ~87 tes (`python3 -m unittest discover -s tests`).
-- Automation harian produksi: `Produksi Mingguan ALIF Studio (25-31 Des 2026)`, id `bade1b4a-c2e5-4cc3-b4fb-0b38038e1207`, cron `0 0 * * *` Asia/Jakarta, timeout 1800s (server menolak >1800), preset prompt, repo ref `ai/production-week-20261225`. Uji dispatch: COMPLETED 181s, commit `16b746d`. API: `POST /api/automation/v1/preset/prompt`, `POST /{id}/dispatch`, `GET /{id}/runs`.
-- Automation lama `Fiverr Product Factory` id `6d644771-a23e-4553-a28a-2ce2ab22b7ef` (00.31 WIB) promptnya masih struktur lama (`products/index.json`, `products/<slug>/gig.json`) → minta keputusan owner: nonaktifkan atau perbarui.
-- Tenggat automation: `window.start/end/deadline` = 2026-12-25 / 2026-12-31 / 2027-01-02 (2 hari setelah minggu kerja). `production_run.py` menolak tanggal setelah tenggat (exit 3) dan punya mode penutupan 1-2 Jan (tanpa promosi Gig/produk). Prompt automation memuat self-disable via PATCH `{"enabled": false}` pada 2027-01-02.
-- Blocker kuota: cron produksi memang jalan tepat 00.00 WIB (terbukti run 2026-12-25T17:00Z & 26T17:00Z) tetapi **SKIPPED** dengan `daily_sandbox_limit` (Usage limit reached). Automation hourly `Repo Watch` (id 1b1bab21-…) punya 30/55 run SKIPPED karena hal sama → kuota sandbox harian akun habis sebelum 00.00 WIB. Perlu naik kuota (/settings/quota) atau matikan automation hourly.
-- Katalog Gig per 31 Des (akhir minggu produksi): 21 Gig — **16 `ready`**, 5 `draft`. Suite repo **172 tes OK**; gate produk 4/4 (`pembersih-csv` 16, `rapi-nama-file` 12, `kalkulator-hpp` 28, `konverter-subtitle` 29). Ringkasan: `reports/production/ringkasan-minggu-20261225-20261231.md`; usulan Gig berikutnya: `docs/briefs/usulan-gig-2027-01-04.md`.
-- Slot produksi 26–29 Des tidak berjalan (kuota sandbox) → 5 Gig masih draft tanpa `brief.md`; jangan promosikan tanpa brief + QA PASS. `docs/briefs/` dibuat baru 2026-12-31 (sebelumnya tidak ada di checkout).
-- Harga Gig ditentukan dari riset Fiverr MCP (`market_research.py --brief ... --slug ...`): median 26 Des design $120/45 gig, video $30/31, audio $45/22, bisnis $30/38.
-- `scripts/build_publish_sheet.py` → `docs/fiverr/PUBLISH-SHEET.md` + `publish-sheet.csv` (pengganti "upload": Fiverr MCP tak punya tool tulis Gig). Tes menjaga lembar tetap sinkron dengan isi repo.
-- Skill/produk tema non-programming belum ada; jangan janjikan produk pada Gig Desain/Video/Audio/Bisnis sebelum dibangun.
-- Super prompt FIVERR (27 Des): kontrol proyek di `docs/control/` (README memetakan 12 folder ke struktur nyata). Backlog 16 ide berbobot; Batch 1 = laporan-penjualan-html, konverter-subtitle, skrip otomasi, otomasi Excel, reels.
-- Produk `products/konverter-subtitle/` (alias `konverter-subtitle`): 29 tes, VERSION harus ada di berkas alat agar `build_product_package.py` tidak menghasilkan `-0.0.0.zip`. README pembeli bahasa Inggris + bagian `## Batas Produk (Limits)` (gate mencari substring `## Batas`).
-- Kategori resmi Fiverr terverifikasi: `Graphics & Design > Social Media Design`, `Video & Animation > Video Editing`, `Music & Audio > Audio Editing`, `Programming & Tech > Data Processing & Management`. `Scripts & Utilities` belum terverifikasi (6 Gig lama).
-- Fiverr MCP: 23 tool publik; tanpa tool tulis Gig. Tavily kena limit paket → pakai curl untuk halaman Fiverr.
-- Kit unggah Fiverr: `scripts/build_upload_kit.py` → `exports/upload/` (`0-payload.json`, `3-copy.md`, `CHECKLIST.md`, `1-cover.png`, `2-thumb.png`, `4-delivery/`, `RUNBOOK.md`, `HANDOFF.md`, `all-gigs.json`). PNG/ZIP di exports di-gitignore; dibuat ulang dari `gigs/*/assets` + `dist/`.
-- `scripts/mark_gig_live.py --slug --url` satu-satunya jalur ke status `live` (pindah ke `gigs/live/`, tulis URL+timestamp, update `gigs/index.json`, tolak non-fiverr.com, butuh `--force` untuk ganti URL).
-- `CLAUDE.md` (root) + `docs/fiverr/UPLOAD-INSTRUCTIONS.md` = instruksi untuk agen pengunggah (Claude). PR #11 masih OPEN untuk branch `ai/production-week-20261225`; `main` belum memuat pekerjaan FIVERR.
+## Toko & repo
+- Store https://aliffadilah.gumroad.com, user id `2434410823867`. Token hanya dari secret `GUMROAD_ACCESS_TOKEN` (token lama bocor, dicabut 2026-12-09).
+- Repo privat `alif121727/data-penjualan-gumroad`, kerja di `/workspace/project/data-penjualan-gumroad`. `scripts/sync_gumroad.py` menulis `data/*.json` + `reports/summary.md`; jangan edit `data/` manual. `data/sales.json` berisi PII → repo wajib privat.
+- `scripts/check_no_secrets.py --all` sebelum commit. `scripts/export_product_data.py` mengisi `products/<slug>/product.json` + `products/index.json`. `scripts/audit_affiliate_packages.py` menulis `PACKAGE-MANIFEST.json` + laporan audit.
+- Kebijakan owner: run yang membuat/menerbitkan produk langsung commit+push ke `main` (data, reports, memory, cover, gallery, produk). Commit: `feat(products): <nama> (<harga>)`.
 
-## Catatan dari main (dipulihkan saat merge 2026-12-27)
-- Menarik berkas repo tanpa clone: `curl -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/<owner>/<repo>/tarball/main` → ekstrak ke `/tmp` (jangan pernah masuk repo). `contents/products/<slug>/product.json` untuk metadata per produk.
-- `node --test tests/` gagal di Node 24 karena argumen direktori diperlakukan sebagai berkas uji.
-- `first_sentence()` + `ABBREVIATIONS` punya tes regresi di `tests/test_operations.py`.
-- `listing.md` menulis "Status di repo" dari `gig.json`, jadi harus dibangun ulang setelah promosi: `reports/quality/YYYY-MM-DD-qa-<slug>.md` + cover dirender ulang + `build_listing` + `validate` OK.
-- Contoh data penjualan di dokumen tertentu bersifat fiktif, jangan dijual.
+## Produk (18 per 2026-12-23 UTC, semua tayang)
+| Slug | Harga | ID |
+|---|---|---|
+| pencatat-kas-usaha | 49.000 | `HllcNv_QwfbXXYEh2bqnbw==` |
+| gvtod (studio-agen-ai) | 49.000 | `VDs4m6AOKe-hsYp74AOVog==` |
+| generator-invoice-kwitansi-offline | 59.000 | `D_LVtzTsNWbwaKrS04og9g==` |
+| kalkulator-hpp-harga-jual | 49.000 | `fkOr5QFOiBDBKRWcBOeEyA==` |
+| perapi-nama-file-massal | 29.000 | `GEFO49VEbc2lBJgzRiSYGg==` |
+| pembersih-data-csv | 29.000 | `wxFs_BhdnId9nPGZWih_Cw==` |
+| pemeriksa-duplikat-file | 29.000 | `hEw6CCKX6MoOQ27lIVe8Kg==` |
+| kas-usaha-web-app | 79.000 | `IsSQnBjQ4szVwvFL6rS_AQ==` |
+| pemeriksa-tautan-massal | 29.000 | `-6lNqJvw5Czo3zc2Mw4WcA==` |
+| rekap-absensi-jam-kerja | 39.000 | `G31Mpm-QsGwJ60fx_u0W5A==` |
+| pengarsip-otomatis-folder | 29.000 | `o7IcN3hdw8zZeJlpp3p97g==` |
+| pembuat-backup-zip-terjadwal | 49.000 | `ai8jgPWQmKuje8nm_8L69A==` |
+| omnidesk-ai | 149.000 | `3zxmgQS-BqVOT2Eg63fdKA==` |
+| analisis-pemakaian-disk | 59.000 | `l8pYCvQSQpSsCvX8ScE0Pg==` |
+| pembuat-daftar-harga-html | 59.000 | `KbpouDKgfMV67aOwWjn6CA==` |
+| pengoptimal-gambar-massal | 59.000 | `ZEaibX71ER4thtPYtebluQ==` |
+| penggabung-pemecah-pdf | 59.000 | `BadsNMQIYdQbVlgpfal0Ew==` |
+| audit-kesehatan-spreadsheet | 79.000 | `hAiuidugC5optBVQbA7b9Q==` |
+| penggabung-pemecah-pdf | 59.000 | `BadsNMQIYdQbVlgpfal0Ew==` |
+- Harga lama diturunkan owner (10 produk < floor Rp50.000). Jangan ubah harga/produk lama.
+- `studio-agen-ai` tidak punya paket lokal → tidak masuk `products/index.json`; audit melewatinya.
+
+## Gumroad API (v2)
+- `price` satuan sen; untuk IDR wajib `price_currency_type=idr` (param `currency` diabaikan → divalidasi USD).
+- Upload: `POST /v2/files/presign` (`filename`, `file_size`) → flat `upload_id`, `key`, `file_url`, `parts[]`; PUT bytes ke `parts[0].presigned_url`, ambil header `ETag`; `POST /v2/files/complete` dengan form array `parts[][part_number]` + `parts[][etag]`; attach `files[][url]` via `PUT /v2/products/:id`.
+- `PUT /v2/products/:id` mengganti seluruh koleksi `files`/`tags` bila dikirim → sertakan ulang yang ada.
+- Draft: `POST /v2/products` + `draft=true` → `published:false` (halaman draft bisa HTTP 200; cek API). Publish: `PUT /v2/products/:id/enable` (POST 404).
+- Cover/thumb hanya dari URL publik: `scripts/attach_cover.py --product-id <id> --cover <png> --thumb <png>` (upload tmpfiles.org). Cover baru masuk urutan akhir; jadikan utama dengan `PUT cover_ids[]`. `GET` menaruh thumbnail di `thumbnail_url`; cover di `covers[]` + `main_cover_id`.
+- Setelah ganti `files[][url]`, `files[].size` bisa `null`; verifikasi lewat unduhan `files[].url` (bandingkan SHA-256).
+- Product ID bisa berawalan `-` → pakai `--product-id=<id>`.
+- `GET /v2/products` bisa mengembalikan hanya 10 produk terbaru (perilaku berubah 2026-12-21); `sync_gumroad.py` menambal lewat `add_unlisted_products()` (refetch per ID dari snapshot lama, buang `deleted`). Produk di luar halaman pertama sering punya `files: null` walau file terpasang → verifikasi lampiran lewat `file_info.Size` (> 0), bukan panjang array `files`.
+- Tag `produktivitas` dinormalisasi Gumroad jadi `produktivitás` (quirk).
+
+## Aset & lingkungan
+- `scripts/make_cover.py --title ... --slug ... --motif invoice|code|sheet|generic|web|absensi|arsip|backup|desk --eyebrow ...` → cover 1280×720 + thumb 600×600. `--price` opsional; cover terbaru tanpa badge harga (badge netral "FILE SIAP PAKAI"). Motif `code`/`sheet`/`csv` memakai mockup produk lain → untuk produk baru pakai `generic` + `--eyebrow` khusus.
+- Galeri: `docs/gumroad/guides/data/<slug>.json` + `scripts/make_product_gallery.py --slug <slug>` → 3 slide 1280×900 di `assets/gallery/<slug>/` (butuh Chromium di `/usr/bin/chromium`). Motif `pdf` (2026-12-23) merender daftar berkas + perintah gabung, motif `audit` (2026-12-24) merender kartu skor + tabel temuan; motif `generic` panelnya kosong → hindari untuk produk baru.
+- Tidak ada `zip`/`unzip` di image; pakai `python3 -m zipfile` atau modul `zipfile`. Pillow/openpyxl dipasang via `pip install`.
+- `MEMORY.md` di working tree kadang kembali ke versi lama → `git checkout -- .openhands/memory/MEMORY.md` sebelum menambah catatan.
+
+## Standar produk
+- Brief dulu: target pengguna, masalah, alternatif, fitur wajib, harga, risiko. "Final" = fitur lengkap, edge case, tes lulus, dokumentasi + sample + lisensi/disclaimer, cover, QA end-to-end. Tanpa TODO/placeholder.
+- Harga baru ≥ Rp50.000 (floor). Bahasa Indonesia. Bukan ebook/kursus/jasa. Maks 5 produk baru/minggu, 1 publish/run.
+- QA sebelum publish: tes paket lulus (juga dari ZIP hasil unduhan), audit paket tidak FAIL, `check_no_secrets.py --all`, `check_affiliate_docs.py`, produk lama tidak berubah.
+
+## Automation
+- `Gumroad Product Factory (Harian 7x/minggu)` id `ff704c18-7dcd-41d5-bf43-0cb237828d5e`, cron `1 0 * * *` Asia/Jakarta, timeout 1800s.
+- State di issue `[Product Factory] YYYY-Www` (jangan duplikat); ringkasan di UI + komentar issue; tutup issue hari Minggu.
+- W50 (#1) & W51 (#2) ditutup. W52 issue **#3** (OPEN).
+
+## Storefront
+- `storefront/profile.html` (halaman profil kustom live) kini **18 kartu** (=18 produk tayang), sumber cover memakai `covers[0]` dari `data/products.json` (URL `public-files.gumroad.com`, semua HTTP 200). Hitungan yang harus ikut berubah saat menambah kartu: eyebrow hero, trust-list, float-pill, section-note katalog, chip filter (Semua/keuangan/dokumen/file/ai), dan `catalog-count`. Deploy: `gumroad pages push profile storefront/profile.html` (CLI `~/.local/bin/gumroad`) — **belum di-deploy**, menunggu approval.
+- Harga di storefront dilokalkan Gumroad sesuai mata uang pengunjung.
+
+## Afiliasi & status publikasi
+- Program affiliate **NOT ACTIVATED**. Owner memilih **Gumroad Affiliates global 10%** (account-wide, dashboard: Analytics → Affiliates → matikan "Opt out"). Direct 35% hanya 4 kandidat (Kalkulator, Backup, Generator, Kas Web); OmniDesk dikecualikan; produk Rp29.000 tidak ditawarkan. Tidak ada API untuk toggle global.
+- Laporan: `docs/gumroad/AFFILIATE-READINESS-REMEDIATION-REPORT.md`, `FINAL-PUBLICATION-CANDIDATE-REPORT.md`, `reports/gumroad-live-sync-2026-12-18.md`. `check_affiliate_docs.py`: 13 produk affiliate, 27 docs, snapshot ≥13 produk tayang.
+- Cover live produk lama masih cover lama (endpoint cover butuh URL publik); upload dashboard belum dilakukan.
+- Payout pertama masih review Gumroad; identitas/payout tidak disentuh agen.
+
+## W52 (2026-12-21 s/d 27)
+- Run 1 Senin: issue #3, dua draft `analisis-pemakaian-disk` + `pembuat-daftar-harga-html` (Rp59.000). Run 2 Selasa: keduanya ditemukan **sudah tayang** (diaktifkan di luar run; QA ulang lulus, unduhan identik) dan `pengoptimal-gambar-massal` dibuat + **diterbitkan** (33 tes, ZIP 47.406 B SHA `b3509233…`). Run 3 Rabu: `penggabung-pemecah-pdf` dibuat + **diterbitkan** (39 tes, ZIP 17.656 B SHA `65410be5…`). Run 4 Kamis: `audit-kesehatan-spreadsheet` (Rp79.000) dibuat + **diterbitkan** (56 tes, ZIP 42.583 B SHA `89c16e64…`, 21 pemeriksaan, motif galeri baru `audit`).
+- Status minggu: **5/5** produk baru — batas tercapai, tidak ada produk baru lagi sampai W53. Run tambahan Kamis malam (21.3x WIB): maintenance — verifikasi 18 produk live + refresh `storefront/profile.html` ke 18 kartu (deploy belum).
+- Run 5 Jumat (00.0x WIB): maintenance read-only — `audit_live_products.py` 8 PASS / 9 WARN (semua `price_below_floor` produk lama) / 0 FAIL, 18/18 halaman HTTP 200, 16 tes repo OK. Rencana W53 ditulis di `docs/briefs/w53-candidates.md` (Pembanding Dua Versi XLSX Rp79.000, Penggabung Banyak XLSX Rp69.000, Konverter XLSX→CSV per Sheet Rp59.000). Riset pasar web tidak tersedia (Tavily kuota habis).
+- Run 5b Jumat (00.1x WIB, lanjutan run paralel): 15 slide galeri di-attach ke 5 produk W52 (`attach_gallery.py`, 5 ID W52 ditambahkan) → semua 18 produk kini `covers=4`, `main_cover_id` tetap, `file_match=True`. `products/index.json` disegarkan; 2 produk yang tercatat `published=false` kini `true`.
+- Detail: `.openhands/memory/2026-12-21.md`, `2026-12-22.md`, `2026-12-23.md`, `2026-12-24.md`, `2026-12-25.md`.
+
+## W53 (2026-12-28 s/d 2027-01-03)
+- Run 1 Kamis 31 Des (00.0x WIB): issue W52 #3 ditutup, issue **#4** W53 dibuat. Produk 1 rencana W53 `pembanding-dua-versi-xlsx` (**Pembanding Dua Versi XLSX**, Rp79.000) dibuat + **diterbitkan**: 75 tes OK (juga dari salinan ZIP), ZIP 65.402 B SHA `9caa7e0f…`, 16 berkas, unduhan Gumroad identik. Kuota minggu: **1/5**.
+- Motif baru: cover `diff` (`make_cover.py`) dan galeri `diff` (`make_product_gallery.py`) — kartu merah/hijau baris "Lama → Baru"; dipakai pertama di produk ini.
+- Detail: `.openhands/memory/2026-12-31.md`.

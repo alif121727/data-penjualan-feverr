@@ -106,7 +106,15 @@ Tidak ada pekerjaan yang diklaim selesai padahal belum.
 ## Status automation
 
 Automation `Produksi Mingguan ALIF Studio (kerja 25-31 Des 2026, tenggat 2 Jan 2027)`
-(`bade1b4a-c2e5-4cc3-b4fb-0b38038e1207`, cron `0 0 * * *` Asia/Jakarta) dinonaktifkan lewat
-`PATCH /api/automation/v1/bade1b4a-c2e5-4cc3-b4fb-0b38038e1207 {"enabled": false}` setelah
-laporan dan komentar issue #12 terkirim. Hasil percobaan tunggal itu tercatat di
-`.openhands/memory/2027-01-02.md` dan di komentar terakhir issue #12.
+(`bade1b4a-c2e5-4cc3-b4fb-0b38038e1207`, cron `0 0 * * *` Asia/Jakarta) **dinonaktifkan berhasil**
+setelah laporan ini dan komentar issue #12 terkirim:
+
+```
+PATCH /api/automation/v1/bade1b4a-c2e5-4cc3-b4fb-0b38038e1207 {"enabled": false}
+→ HTTP 200, enabled = false, state = INACTIVE, next_run_at = null
+```
+
+Satu percobaan, tidak ada percobaan ulang. Tenggat 2027-01-02 23:59 WIB tercapai, jadi tidak ada
+run produksi berikutnya. Pekerjaan lanjutan (5 Gig `draft` + 4 produk jadwal) memerlukan jadwal
+minggu baru dengan automation baru; automation ini tidak dihidupkan lagi.
+
